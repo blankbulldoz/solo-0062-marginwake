@@ -1,0 +1,18 @@
+{
+  "samples": [
+    {
+      "source": "east",
+      "tick": 35,
+      "epoch": "boot-a",
+      "total": 3500,
+      "bad": 21
+    },
+    {
+      "source": "east",
+      "tick": 30,
+      "epoch": "boot-a",
+      "total": 3000,
+      "bad": 18
+    }
+  ]
+}

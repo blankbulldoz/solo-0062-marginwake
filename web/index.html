@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>裕刻 · 发布准入工作台</title>
+  <link rel="stylesheet" href="/ui/layout.css">
+  <link rel="stylesheet" href="/ui/operations.css">
+  <script type="module" src="/ui/main.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="frame mast-row">
+    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>裕刻</strong><span class="mast-label">发布准入工作台</span></div>
+    <button class="metal" id="import-toggle" aria-expanded="false" aria-controls="import-panel">导入数据</button>
+  </div>
+</header>
+<main class="frame">
+  <p id="status" role="status" aria-live="polite" hidden></p>
+  <section id="import-panel" class="import-sheet" hidden aria-label="导入数据">
+    <form id="import-form">
+      <label>导入类型<select name="kind"><option value="contract">工作区契约</option><option value="samples">累计观测批次</option><option value="verify">发布凭证复算</option></select></label>
+      <label>JSON 文件<input name="file" type="file" accept=".json,application/json" required></label>
+      <button class="dark">读取文件</button>
+    </form>
+  </section>
+  <section class="context" aria-labelledby="workspace-title">
+    <div class="context-title"><p class="eyebrow">服务目标 · 误差预算</p><h1 id="workspace-title">观测工作区</h1></div>
+    <form id="assessment-form" class="assessment-form">
+      <label>工作区<select id="workspace" name="workspace" required></select></label>
+      <label>结束分钟<input name="end" type="number" min="1" max="10000000" value="60" required></label>
+      <label>观测水位<input type="number" name="revision" id="revision" min="0" placeholder="最新"></label>
+      <button class="dark">核算</button>
+    </form>
+  </section>
+  <section id="empty" class="sheet empty" hidden><h2>等待核算输入</h2><p>导入工作区契约和累计观测，或选择已存在的工作区及结束分钟。</p></section>
+  <div id="results" hidden>
+    <section id="verdict" class="decision sheet" aria-labelledby="verdict-title"></section>
+    <section id="windows" class="window-grid" aria-label="各核算窗口"></section>
+    <section class="sheet coverage" aria-labelledby="coverage-title">
+      <div class="sheet-head"><div><h2 id="coverage-title">采集覆盖</h2><p id="coverage-caption"></p></div><ul class="legend" aria-label="图例"><li><i class="present"></i>已覆盖</li><li><i class="lost"></i>缺测</li><li><i class="exempt"></i>已豁免</li></ul></div>
+      <div id="coverage-rows"></div>
+      <div id="trace" hidden></div>
+    </section>
+    <div class="lower">
+      <section class="sheet pad" aria-labelledby="contrast-title">
+        <h2 id="contrast-title">水位对照</h2><p class="section-note">在同一结束分钟观察证据变化。</p>
+        <form id="contrast-form" class="inline-form">
+          <label>起始水位<input name="origin" type="number" min="0" value="1" required></label>
+          <label>对照水位<input name="target" type="number" min="1" value="2" required></label>
+          <button class="metal">对照</button>
+        </form><div id="contrast-result"></div>
+      </section>
+      <section class="sheet pad" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">发布依据</h2><p class="section-note">使用当前水位固定本次判断，供接班复算。</p>
+        <form id="seal-form" class="inline-form">
+          <label>变更编号<input name="change" placeholder="如 CHG-782" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,63}" maxlength="64" required></label><button class="metal">封存</button>
+        </form><div id="evidence-list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

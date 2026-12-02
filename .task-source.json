@@ -1,0 +1,2604 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "基础设施",
+  "project_subdirection": "SRE & Ops",
+  "supported_task_types": [
+    "功能开发",
+    "功能优化",
+    "质量保障",
+    "技术讨论",
+    "部署运维"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "可从计数边界、发布裁决和固定证据拓展恢复预测、灰度对照和预算占用等新运维动作。",
+      "source_anchors": [
+        "marginwake/report.py",
+        "marginwake/gate.py",
+        "marginwake/coverage.py",
+        "marginwake/readings.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "真实工作流和浏览器走查通过，基线冻结后没有找到可作为独立题目的已复现契约缺陷。",
+      "source_anchors": [
+        "marginwake/verification.py"
+      ]
+    },
+    "代码重构": {
+      "status": "unsupported",
+      "reason": "指标子计算和 HTTP 编排已分责；没有独立的内部重构需求能在现有样例上证明实质取舍。",
+      "source_anchors": [
+        "marginwake/service.py",
+        "marginwake/report.py",
+        "marginwake/windows.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "已有观测追加、固定维护豁免和点状燃烧流程，可迭代修订、口径比较或连续值守判断，并保留此前的证据。",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/contract.py",
+        "marginwake/burn.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "unsupported",
+      "reason": "当前后端使用标准库和 SQLite，暂无已验证的目标版本或需要保真的迁移场景。",
+      "source_anchors": [
+        "marginwake/database.py",
+        "marginwake/__main__.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "窗口采用保守计数界并决定是否可放行，能从独立可行观测校验归属与裁决。",
+      "source_anchors": [
+        "marginwake/windows.py",
+        "marginwake/coverage.py",
+        "marginwake/budget.py",
+        "marginwake/gate.py"
+      ]
+    },
+    "项目维护": {
+      "status": "unsupported",
+      "reason": "README 已覆盖当前样例和证据复算，独立维护场景未达到实质判断要求；换机交付本质属于部署运维。",
+      "source_anchors": [
+        "README.md",
+        "marginwake/evidence.py"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "真实覆盖缺口和跨界证据支持成本受限的采集取舍分析。",
+      "source_anchors": [
+        "marginwake/segments.py",
+        "marginwake/roster.py",
+        "marginwake/coverage.py",
+        "marginwake/burn.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "unsupported",
+      "reason": "内置缺口和重启均有明确追查路径，目前没有另一宗含多种可检验解释的实际现象；与技术讨论共享席位。",
+      "source_anchors": [
+        "marginwake/trace.py",
+        "marginwake/compare.py"
+      ]
+    },
+    "部署运维": {
+      "status": "supported",
+      "reason": "状态文件和可信水位可以作为真实换机的两个约束，对证据保全和接管放行开展可验证的运维演练。",
+      "source_anchors": [
+        "marginwake/database.py",
+        "marginwake/service.py",
+        "marginwake/evidence.py",
+        "marginwake/readings.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "unsupported",
+      "reason": "当前实际输入限于仓内样例和工作区文件，未发现与既有质量保障、讨论及部署运维独立的产物。",
+      "source_anchors": [
+        "marginwake/demo.py",
+        "marginwake/verification.py"
+      ]
+    }
+  },
+  "entities": [
+    {
+      "id": "roster",
+      "label": "名册参与区间",
+      "relations": [
+        "roster.observed_in.register"
+      ],
+      "invariants": [
+        "相邻的参与区间可合并，重叠名册登记拒绝"
+      ]
+    },
+    {
+      "id": "waiver",
+      "label": "维护豁免",
+      "relations": [
+        "waiver.observed_in.coverage"
+      ],
+      "invariants": [
+        "只扣指定源，重合豁免不能重复扣除"
+      ]
+    },
+    {
+      "id": "identity",
+      "label": "采集点身份",
+      "relations": [
+        "identity.observed_in.ingest"
+      ],
+      "invariants": [
+        "原始点唯一，其他同批点不能生效"
+      ]
+    },
+    {
+      "id": "arrival",
+      "label": "观测批次",
+      "relations": [
+        "arrival.observed_in.ingest"
+      ],
+      "invariants": [
+        "只追加真实新增点，无新增保持水位"
+      ]
+    },
+    {
+      "id": "epoch",
+      "label": "进程代次",
+      "relations": [
+        "epoch.observed_in.trace"
+      ],
+      "invariants": [
+        "跨代差不能用于预算，代次离开后不可重用"
+      ]
+    },
+    {
+      "id": "delay",
+      "label": "补采",
+      "relations": [
+        "delay.observed_in.compare"
+      ],
+      "invariants": [
+        "超跨度不能采信，补点按相邻对重新计量"
+      ]
+    },
+    {
+      "id": "corner",
+      "label": "窗口边界差量",
+      "relations": [
+        "corner.observed_in.budget"
+      ],
+      "invariants": [
+        "部分差量可覆盖分钟但事件只能取得界"
+      ]
+    },
+    {
+      "id": "zero",
+      "label": "无流量",
+      "relations": [
+        "zero.observed_in.budget"
+      ],
+      "invariants": [
+        "覆盖充足与有请求是不同事实"
+      ]
+    },
+    {
+      "id": "traffic",
+      "label": "流量权重",
+      "relations": [
+        "traffic.observed_in.budget"
+      ],
+      "invariants": [
+        "汇总实际好坏计数，不平均各源错误率"
+      ]
+    },
+    {
+      "id": "burn",
+      "label": "燃烧信号",
+      "relations": [
+        "burn.observed_in.burn"
+      ],
+      "invariants": [
+        "两窗同一水位且各有可证明结论才活跃"
+      ]
+    },
+    {
+      "id": "gate",
+      "label": "发布裁决",
+      "relations": [
+        "gate.observed_in.preview"
+      ],
+      "invariants": [
+        "明确退回证据可独立生效，放行要求同时通过"
+      ]
+    },
+    {
+      "id": "watermark",
+      "label": "观测水位",
+      "relations": [
+        "watermark.observed_in.compare"
+      ],
+      "invariants": [
+        "旧视图按提交版次读取，事件分钟可落在旧窗口内"
+      ]
+    },
+    {
+      "id": "sign",
+      "label": "确认时的发布依据",
+      "relations": [
+        "sign.observed_in.seal"
+      ],
+      "invariants": [
+        "只有最新核算能获新凭证，已存在重试可直接读取"
+      ]
+    },
+    {
+      "id": "packet",
+      "label": "凭证整体性",
+      "relations": [
+        "packet.observed_in.verify"
+      ],
+      "invariants": [
+        "报告摘要和凭证标识绑定日期轴和水位"
+      ]
+    },
+    {
+      "id": "replay",
+      "label": "旧凭证复算",
+      "relations": [
+        "replay.observed_in.verify"
+      ],
+      "invariants": [
+        "报告从原承诺水位重算且比较内容"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "arrival",
+      "states": [
+        "proposed",
+        "rejected",
+        "reused",
+        "accepted"
+      ],
+      "transitions": [
+        "proposed->rejected",
+        "proposed->reused",
+        "proposed->accepted"
+      ],
+      "invariants": [
+        "冲突不会推进水位"
+      ]
+    },
+    {
+      "subject": "epoch",
+      "states": [
+        "unobserved",
+        "running",
+        "ended"
+      ],
+      "transitions": [
+        "unobserved->running",
+        "running->ended"
+      ],
+      "invariants": [
+        "结束代次不再次参与差量"
+      ]
+    },
+    {
+      "subject": "watermark",
+      "states": [
+        "initial",
+        "current",
+        "historical"
+      ],
+      "transitions": [
+        "initial->current",
+        "current->historical"
+      ],
+      "invariants": [
+        "固定历史观测不受新批次影响"
+      ]
+    },
+    {
+      "subject": "gate",
+      "states": [
+        "allow",
+        "hold",
+        "review"
+      ],
+      "transitions": [
+        "review->allow",
+        "review->hold",
+        "allow->review",
+        "allow->hold",
+        "hold->review",
+        "hold->allow"
+      ],
+      "invariants": [
+        "改变截止点或水位可以产生新判断，旧判断仍独立可复算"
+      ]
+    },
+    {
+      "subject": "sign",
+      "states": [
+        "proposed",
+        "sealed",
+        "stale"
+      ],
+      "transitions": [
+        "proposed->sealed",
+        "proposed->stale",
+        "sealed->sealed"
+      ],
+      "invariants": [
+        "重复取证返回原产物"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "契约与范围",
+      "occupied_by": [
+        "roster",
+        "waiver"
+      ],
+      "available": true
+    },
+    {
+      "family": "原子追加",
+      "occupied_by": [
+        "identity",
+        "arrival"
+      ],
+      "available": true
+    },
+    {
+      "family": "采集证据",
+      "occupied_by": [
+        "epoch"
+      ],
+      "available": true
+    },
+    {
+      "family": "观测水位",
+      "occupied_by": [
+        "delay",
+        "watermark"
+      ],
+      "available": true
+    },
+    {
+      "family": "计数归属",
+      "occupied_by": [
+        "corner",
+        "zero",
+        "traffic"
+      ],
+      "available": true
+    },
+    {
+      "family": "风险裁决",
+      "occupied_by": [
+        "burn",
+        "gate"
+      ],
+      "available": true
+    },
+    {
+      "family": "发布留证",
+      "occupied_by": [
+        "sign",
+        "packet",
+        "replay"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "roster",
+      "anchor": "marginwake/roster.py",
+      "entry": "participation",
+      "distinct_outcome": "应参与源分钟",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "waiver",
+      "anchor": "marginwake/roster.py",
+      "entry": "participation",
+      "distinct_outcome": "西岸 [20,25) 的豁免带",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "identity",
+      "anchor": "marginwake/samples.py",
+      "entry": "merge_batch",
+      "distinct_outcome": "HTTP 冲突且水位不前进",
+      "mechanism": "batch_transaction"
+    },
+    {
+      "id": "arrival",
+      "anchor": "marginwake/readings.py",
+      "entry": "append",
+      "distinct_outcome": "返回新增点数及确认水位",
+      "mechanism": "idempotency"
+    },
+    {
+      "id": "epoch",
+      "anchor": "marginwake/series.py",
+      "entry": "deltas",
+      "distinct_outcome": "分钟 100 的跨代证据",
+      "mechanism": "state_machine"
+    },
+    {
+      "id": "delay",
+      "anchor": "marginwake/segments.py",
+      "entry": "compare",
+      "distinct_outcome": "水位 2 补齐东岸十五分钟",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "corner",
+      "anchor": "marginwake/coverage.py",
+      "entry": "remaining",
+      "distinct_outcome": "分钟 61 的预算区间包含零",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "zero",
+      "anchor": "marginwake/budget.py",
+      "entry": "measure",
+      "distinct_outcome": "空流量状态与缺测使用不同裁决理由",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "traffic",
+      "anchor": "marginwake/aggregation.py",
+      "entry": "combine",
+      "distinct_outcome": "东岸和西岸计数共同决定预算余量",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "burn",
+      "anchor": "marginwake/burn.py",
+      "entry": "agreement",
+      "distinct_outcome": "分钟 85 活跃，分钟 100 未决",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "gate",
+      "anchor": "marginwake/gate.py",
+      "entry": "verdict",
+      "distinct_outcome": "水位 1 的第 85 分钟仍退回",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "watermark",
+      "anchor": "marginwake/readings.py",
+      "entry": "resolve_revision",
+      "distinct_outcome": "第 60 分钟前后判定独立可查",
+      "mechanism": "versioning_audit"
+    },
+    {
+      "id": "sign",
+      "anchor": "marginwake/service.py",
+      "entry": "lookup_request",
+      "distinct_outcome": "同一请求取原凭证，另一编号报冲突",
+      "mechanism": "concurrency"
+    },
+    {
+      "id": "packet",
+      "anchor": "marginwake/evidence.py",
+      "entry": "validate",
+      "distinct_outcome": "下载后的篡改负例被复算接口拒绝",
+      "mechanism": "export_freeze"
+    },
+    {
+      "id": "replay",
+      "anchor": "marginwake/evidence.py",
+      "entry": "confirm",
+      "distinct_outcome": "水位 1 的待核在水位 2 仍可复算",
+      "mechanism": "lineage"
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "register",
+      "description": "允许相邻参与期而拒绝重叠，避免源分钟重复。",
+      "observable_failure": "冲突名册或目录重复时拒绝"
+    },
+    {
+      "workflow_id": "ingest",
+      "description": "回复幂等成功与混入矛盾事实必须整批失败之间的区别。",
+      "observable_failure": "重复请求复用版本，同键不同事实整批拒绝"
+    },
+    {
+      "workflow_id": "coverage",
+      "description": "同段采样充分但名册剔除维护分钟，覆盖分母和事件归属不同。",
+      "observable_failure": "未覆盖、跨代和跨度过大原因可定位"
+    },
+    {
+      "workflow_id": "budget",
+      "description": "时间落在范围内不能证明切边计数属于本窗。",
+      "observable_failure": "无请求、不可归属和缺测分别声明"
+    },
+    {
+      "workflow_id": "burn",
+      "description": "低于阈值是明确清除，覆盖不够时不能用低估推断。",
+      "observable_failure": "任一可信窗口明确低于阈值可清除"
+    },
+    {
+      "workflow_id": "compare",
+      "description": "同一截止分钟可由不同到达水位补齐，无需改变窗口或历史。",
+      "observable_failure": "相同或倒序版本明确提示"
+    },
+    {
+      "workflow_id": "preview",
+      "description": "观测不完备时无法放行，双窗明确活跃仍可做退回。",
+      "observable_failure": "缺证据保持待核，耗尽或活跃退回"
+    },
+    {
+      "workflow_id": "seal",
+      "description": "先读取结论再封存期间可追加观测，确认版本与重试身份共同约束。",
+      "observable_failure": "与确认版不同则拒绝写入，重试可取原证据"
+    },
+    {
+      "workflow_id": "trace",
+      "description": "相交采样差量与参与分钟必须同时显示，才能区分跨代、跨度与切边。",
+      "observable_failure": "未知采集源拒绝"
+    },
+    {
+      "workflow_id": "verify",
+      "description": "较新水位可改变现行裁决，凭证要求原报告内容可按旧水位再现。",
+      "observable_failure": "坏凭证或同库不存在的水位无法通过"
+    }
+  ],
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "质量保障": 15,
+      "技术讨论": 15,
+      "部署运维": 15
+    },
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "prompt_anchors": [
+    {
+      "id": "1-roster",
+      "task_type": "功能开发",
+      "capability_family": "契约与范围",
+      "subject": "名册参与区间",
+      "state": "登记后与预算窗相交",
+      "invariant": "相邻的参与区间可合并，重叠名册登记拒绝",
+      "observable": "跨源参与域联立结果",
+      "baseline_observable": "应参与源分钟",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/roster.py",
+        "marginwake/contract.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/roster.py"
+        ],
+        "functions": [
+          "participation"
+        ]
+      },
+      "extension_seam_id": "roster"
+    },
+    {
+      "id": "1-waiver",
+      "task_type": "功能开发",
+      "capability_family": "契约与范围",
+      "subject": "维护豁免",
+      "state": "参与期间且豁免范围重叠",
+      "invariant": "只扣指定源，重合豁免不能重复扣除",
+      "observable": "带豁免状态的对外影响范围",
+      "baseline_observable": "西岸 [20,25) 的豁免带",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marginwake/roster.py",
+        "marginwake/coverage.py",
+        "marginwake/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/roster.py"
+        ],
+        "functions": [
+          "participation"
+        ]
+      },
+      "extension_seam_id": "waiver"
+    },
+    {
+      "id": "1-identity",
+      "task_type": "功能开发",
+      "capability_family": "原子追加",
+      "subject": "采集点身份",
+      "state": "同源同分钟收到不同事实",
+      "invariant": "原始点唯一，其他同批点不能生效",
+      "observable": "来源聚合中可追溯的计数冲突",
+      "baseline_observable": "HTTP 冲突且水位不前进",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "marginwake/samples.py",
+        "marginwake/series.py",
+        "marginwake/readings.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/samples.py"
+        ],
+        "functions": [
+          "merge_batch"
+        ]
+      },
+      "extension_seam_id": "identity"
+    },
+    {
+      "id": "1-arrival",
+      "task_type": "功能开发",
+      "capability_family": "原子追加",
+      "subject": "观测批次",
+      "state": "完全重复或仅部分新事实",
+      "invariant": "只追加真实新增点，无新增保持水位",
+      "observable": "持有期内可重试的预算占用",
+      "baseline_observable": "返回新增点数及确认水位",
+      "primary_mechanism": "idempotency",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/series.py",
+        "marginwake/database.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/readings.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      },
+      "extension_seam_id": "arrival"
+    },
+    {
+      "id": "1-epoch",
+      "task_type": "功能开发",
+      "capability_family": "采集证据",
+      "subject": "进程代次",
+      "state": "同一源重启前后相邻",
+      "invariant": "跨代差不能用于预算，代次离开后不可重用",
+      "observable": "可证明的重启后恢复范围",
+      "baseline_observable": "分钟 100 的跨代证据",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "marginwake/series.py",
+        "marginwake/segments.py",
+        "marginwake/trace.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/series.py"
+        ],
+        "functions": [
+          "deltas"
+        ]
+      },
+      "extension_seam_id": "epoch"
+    },
+    {
+      "id": "1-delay",
+      "task_type": "功能开发",
+      "capability_family": "观测水位",
+      "subject": "补采",
+      "state": "初始可信间隔被跨越",
+      "invariant": "超跨度不能采信，补点按相邻对重新计量",
+      "observable": "晚到观测场景下的改判范围",
+      "baseline_observable": "水位 2 补齐东岸十五分钟",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marginwake/segments.py",
+        "marginwake/readings.py",
+        "marginwake/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/segments.py"
+        ],
+        "functions": [
+          "compare"
+        ]
+      },
+      "extension_seam_id": "delay"
+    },
+    {
+      "id": "1-corner",
+      "task_type": "功能开发",
+      "capability_family": "计数归属",
+      "subject": "窗口边界差量",
+      "state": "目标时钟切开有效采样间隔",
+      "invariant": "部分差量可覆盖分钟但事件只能取得界",
+      "observable": "未来窗口内可证明准入区间",
+      "baseline_observable": "分钟 61 的预算区间包含零",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marginwake/coverage.py",
+        "marginwake/aggregation.py",
+        "marginwake/budget.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/coverage.py"
+        ],
+        "functions": [
+          "remaining"
+        ]
+      },
+      "extension_seam_id": "corner"
+    },
+    {
+      "id": "1-zero",
+      "task_type": "功能开发",
+      "capability_family": "计数归属",
+      "subject": "无流量",
+      "state": "时间覆盖完整且计数没有增加",
+      "invariant": "覆盖充足与有请求是不同事实",
+      "observable": "零流量时可用的等待判断",
+      "baseline_observable": "空流量状态与缺测使用不同裁决理由",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/budget.py",
+        "marginwake/samples.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/budget.py"
+        ],
+        "functions": [
+          "measure"
+        ]
+      },
+      "extension_seam_id": "zero"
+    },
+    {
+      "id": "1-traffic",
+      "task_type": "功能开发",
+      "capability_family": "计数归属",
+      "subject": "流量权重",
+      "state": "采集源负载不同",
+      "invariant": "汇总实际好坏计数，不平均各源错误率",
+      "observable": "灰度流量构成标准化",
+      "baseline_observable": "东岸和西岸计数共同决定预算余量",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "marginwake/aggregation.py",
+        "marginwake/budget.py",
+        "marginwake/report.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/aggregation.py"
+        ],
+        "functions": [
+          "combine"
+        ]
+      },
+      "extension_seam_id": "traffic"
+    },
+    {
+      "id": "1-burn",
+      "task_type": "功能开发",
+      "capability_family": "风险裁决",
+      "subject": "燃烧信号",
+      "state": "一窗证下限高，另一窗跨界或缺证据",
+      "invariant": "两窗同一水位且各有可证明结论才活跃",
+      "observable": "连续风险触发与恢复事实",
+      "baseline_observable": "分钟 85 活跃，分钟 100 未决",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/burn.py",
+        "marginwake/report.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/burn.py"
+        ],
+        "functions": [
+          "agreement"
+        ]
+      },
+      "extension_seam_id": "burn"
+    },
+    {
+      "id": "1-gate",
+      "task_type": "功能开发",
+      "capability_family": "风险裁决",
+      "subject": "发布裁决",
+      "state": "预算未知但双窗可信活跃",
+      "invariant": "明确退回证据可独立生效，放行要求同时通过",
+      "observable": "并行发版的共用预算裁决",
+      "baseline_observable": "水位 1 的第 85 分钟仍退回",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/gate.py",
+        "marginwake/report.py",
+        "marginwake/budget.py",
+        "marginwake/burn.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/gate.py"
+        ],
+        "functions": [
+          "verdict"
+        ]
+      },
+      "extension_seam_id": "gate"
+    },
+    {
+      "id": "1-watermark",
+      "task_type": "功能开发",
+      "capability_family": "观测水位",
+      "subject": "观测水位",
+      "state": "封存后补入较早观测",
+      "invariant": "旧视图按提交版次读取，事件分钟可落在旧窗口内",
+      "observable": "按采集水位订阅的受影响依据",
+      "baseline_observable": "第 60 分钟前后判定独立可查",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/workspaces.py",
+        "marginwake/service.py",
+        "marginwake/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/readings.py"
+        ],
+        "functions": [
+          "resolve_revision"
+        ]
+      },
+      "extension_seam_id": "watermark"
+    },
+    {
+      "id": "1-sign",
+      "task_type": "功能开发",
+      "capability_family": "发布留证",
+      "subject": "确认时的发布依据",
+      "state": "先算再写且两步间新增观测",
+      "invariant": "只有最新核算能获新凭证，已存在重试可直接读取",
+      "observable": "跨目标关联依据",
+      "baseline_observable": "同一请求取原凭证，另一编号报冲突",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marginwake/service.py",
+        "marginwake/database.py",
+        "marginwake/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/service.py"
+        ],
+        "functions": [
+          "lookup_request"
+        ]
+      },
+      "extension_seam_id": "sign"
+    },
+    {
+      "id": "1-packet",
+      "task_type": "功能开发",
+      "capability_family": "发布留证",
+      "subject": "凭证整体性",
+      "state": "封存后报告内容被修改",
+      "invariant": "报告摘要和凭证标识绑定日期轴和水位",
+      "observable": "可完整核验的交接物",
+      "baseline_observable": "下载后的篡改负例被复算接口拒绝",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "marginwake/evidence.py",
+        "marginwake/codec.py",
+        "marginwake/service.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/evidence.py"
+        ],
+        "functions": [
+          "validate"
+        ]
+      },
+      "extension_seam_id": "packet"
+    },
+    {
+      "id": "1-replay",
+      "task_type": "功能开发",
+      "capability_family": "发布留证",
+      "subject": "旧凭证复算",
+      "state": "后来补采改变当前判断",
+      "invariant": "报告从原承诺水位重算且比较内容",
+      "observable": "可重新归因的决策链",
+      "baseline_observable": "水位 1 的待核在水位 2 仍可复算",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marginwake/evidence.py",
+        "marginwake/service.py",
+        "marginwake/report.py",
+        "marginwake/readings.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/evidence.py"
+        ],
+        "functions": [
+          "confirm"
+        ]
+      },
+      "extension_seam_id": "replay"
+    },
+    {
+      "id": "2-roster",
+      "task_type": "功能优化",
+      "capability_family": "契约与范围",
+      "subject": "名册参与区间",
+      "state": "登记后与预算窗相交",
+      "invariant": "相邻的参与区间可合并，重叠名册登记拒绝",
+      "observable": "参与名册变化时的同窗对照",
+      "baseline_observable": "应参与源分钟",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/roster.py",
+        "marginwake/contract.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/roster.py"
+        ],
+        "functions": [
+          "participation"
+        ]
+      },
+      "workflow_ids": [
+        "register"
+      ]
+    },
+    {
+      "id": "2-waiver",
+      "task_type": "功能优化",
+      "capability_family": "契约与范围",
+      "subject": "维护豁免",
+      "state": "参与期间且豁免范围重叠",
+      "invariant": "只扣指定源，重合豁免不能重复扣除",
+      "observable": "维护豁免改版后的改判来源",
+      "baseline_observable": "西岸 [20,25) 的豁免带",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marginwake/roster.py",
+        "marginwake/coverage.py",
+        "marginwake/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/roster.py"
+        ],
+        "functions": [
+          "participation"
+        ]
+      },
+      "workflow_ids": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "2-identity",
+      "task_type": "功能优化",
+      "capability_family": "原子追加",
+      "subject": "采集点身份",
+      "state": "同源同分钟收到不同事实",
+      "invariant": "原始点唯一，其他同批点不能生效",
+      "observable": "误记修订后通过相邻约束的当前视图",
+      "baseline_observable": "HTTP 冲突且水位不前进",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "marginwake/samples.py",
+        "marginwake/series.py",
+        "marginwake/readings.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/samples.py"
+        ],
+        "functions": [
+          "merge_batch"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "2-arrival",
+      "task_type": "功能优化",
+      "capability_family": "原子追加",
+      "subject": "观测批次",
+      "state": "完全重复或仅部分新事实",
+      "invariant": "只追加真实新增点，无新增保持水位",
+      "observable": "重复追加仍可识别当时的确认点",
+      "baseline_observable": "返回新增点数及确认水位",
+      "primary_mechanism": "idempotency",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/series.py",
+        "marginwake/database.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/readings.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "2-epoch",
+      "task_type": "功能优化",
+      "capability_family": "采集证据",
+      "subject": "进程代次",
+      "state": "同一源重启前后相邻",
+      "invariant": "跨代差不能用于预算，代次离开后不可重用",
+      "observable": "补采前后代次语义保真",
+      "baseline_observable": "分钟 100 的跨代证据",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "marginwake/series.py",
+        "marginwake/segments.py",
+        "marginwake/trace.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/series.py"
+        ],
+        "functions": [
+          "deltas"
+        ]
+      },
+      "workflow_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "2-delay",
+      "task_type": "功能优化",
+      "capability_family": "观测水位",
+      "subject": "补采",
+      "state": "初始可信间隔被跨越",
+      "invariant": "超跨度不能采信，补点按相邻对重新计量",
+      "observable": "同窗对照保留补采引起的差异",
+      "baseline_observable": "水位 2 补齐东岸十五分钟",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marginwake/segments.py",
+        "marginwake/readings.py",
+        "marginwake/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/segments.py"
+        ],
+        "functions": [
+          "compare"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "2-corner",
+      "task_type": "功能优化",
+      "capability_family": "计数归属",
+      "subject": "窗口边界差量",
+      "state": "目标时钟切开有效采样间隔",
+      "invariant": "部分差量可覆盖分钟但事件只能取得界",
+      "observable": "窗口移位时可追查新增归属",
+      "baseline_observable": "分钟 61 的预算区间包含零",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marginwake/coverage.py",
+        "marginwake/aggregation.py",
+        "marginwake/budget.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/coverage.py"
+        ],
+        "functions": [
+          "remaining"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "2-zero",
+      "task_type": "功能优化",
+      "capability_family": "计数归属",
+      "subject": "无流量",
+      "state": "时间覆盖完整且计数没有增加",
+      "invariant": "覆盖充足与有请求是不同事实",
+      "observable": "无流量仍可识别参与来源",
+      "baseline_observable": "空流量状态与缺测使用不同裁决理由",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/budget.py",
+        "marginwake/samples.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/budget.py"
+        ],
+        "functions": [
+          "measure"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "2-traffic",
+      "task_type": "功能优化",
+      "capability_family": "计数归属",
+      "subject": "流量权重",
+      "state": "采集源负载不同",
+      "invariant": "汇总实际好坏计数，不平均各源错误率",
+      "observable": "跨水位变动展示实际流量贡献",
+      "baseline_observable": "东岸和西岸计数共同决定预算余量",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "marginwake/aggregation.py",
+        "marginwake/budget.py",
+        "marginwake/report.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/aggregation.py"
+        ],
+        "functions": [
+          "combine"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "2-burn",
+      "task_type": "功能优化",
+      "capability_family": "风险裁决",
+      "subject": "燃烧信号",
+      "state": "一窗证下限高，另一窗跨界或缺证据",
+      "invariant": "两窗同一水位且各有可证明结论才活跃",
+      "observable": "窗口联动变化保留成立时间",
+      "baseline_observable": "分钟 85 活跃，分钟 100 未决",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/burn.py",
+        "marginwake/report.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/burn.py"
+        ],
+        "functions": [
+          "agreement"
+        ]
+      },
+      "workflow_ids": [
+        "burn"
+      ]
+    },
+    {
+      "id": "2-gate",
+      "task_type": "功能优化",
+      "capability_family": "风险裁决",
+      "subject": "发布裁决",
+      "state": "预算未知但双窗可信活跃",
+      "invariant": "明确退回证据可独立生效，放行要求同时通过",
+      "observable": "同窗口可回顾值守状态",
+      "baseline_observable": "水位 1 的第 85 分钟仍退回",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/gate.py",
+        "marginwake/report.py",
+        "marginwake/budget.py",
+        "marginwake/burn.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/gate.py"
+        ],
+        "functions": [
+          "verdict"
+        ]
+      },
+      "workflow_ids": [
+        "preview"
+      ]
+    },
+    {
+      "id": "2-watermark",
+      "task_type": "功能优化",
+      "capability_family": "观测水位",
+      "subject": "观测水位",
+      "state": "封存后补入较早观测",
+      "invariant": "旧视图按提交版次读取，事件分钟可落在旧窗口内",
+      "observable": "新版追加路径选择原历史水位",
+      "baseline_observable": "第 60 分钟前后判定独立可查",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/workspaces.py",
+        "marginwake/service.py",
+        "marginwake/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/readings.py"
+        ],
+        "functions": [
+          "resolve_revision"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "2-sign",
+      "task_type": "功能优化",
+      "capability_family": "发布留证",
+      "subject": "确认时的发布依据",
+      "state": "先算再写且两步间新增观测",
+      "invariant": "只有最新核算能获新凭证，已存在重试可直接读取",
+      "observable": "运行间切换保留原确认依据",
+      "baseline_observable": "同一请求取原凭证，另一编号报冲突",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marginwake/service.py",
+        "marginwake/database.py",
+        "marginwake/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/service.py"
+        ],
+        "functions": [
+          "lookup_request"
+        ]
+      },
+      "workflow_ids": [
+        "seal"
+      ]
+    },
+    {
+      "id": "2-packet",
+      "task_type": "功能优化",
+      "capability_family": "发布留证",
+      "subject": "凭证整体性",
+      "state": "封存后报告内容被修改",
+      "invariant": "报告摘要和凭证标识绑定日期轴和水位",
+      "observable": "凭证验证结果解释不同版本",
+      "baseline_observable": "下载后的篡改负例被复算接口拒绝",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "marginwake/evidence.py",
+        "marginwake/codec.py",
+        "marginwake/service.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/evidence.py"
+        ],
+        "functions": [
+          "validate"
+        ]
+      },
+      "workflow_ids": [
+        "verify"
+      ]
+    },
+    {
+      "id": "2-replay",
+      "task_type": "功能优化",
+      "capability_family": "发布留证",
+      "subject": "旧凭证复算",
+      "state": "后来补采改变当前判断",
+      "invariant": "报告从原承诺水位重算且比较内容",
+      "observable": "报告修订后旧依据仍可复算",
+      "baseline_observable": "水位 1 的待核在水位 2 仍可复算",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marginwake/evidence.py",
+        "marginwake/service.py",
+        "marginwake/report.py",
+        "marginwake/readings.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/evidence.py"
+        ],
+        "functions": [
+          "confirm"
+        ]
+      },
+      "workflow_ids": [
+        "verify"
+      ]
+    },
+    {
+      "id": "3-roster",
+      "task_type": "质量保障",
+      "capability_family": "契约与范围",
+      "subject": "名册参与区间",
+      "state": "登记后与预算窗相交",
+      "invariant": "相邻的参与区间可合并，重叠名册登记拒绝",
+      "observable": "名册切片端点的覆盖对照",
+      "baseline_observable": "应参与源分钟",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/roster.py",
+        "marginwake/contract.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/roster.py"
+        ],
+        "functions": [
+          "participation"
+        ]
+      },
+      "workflow_ids": [
+        "register"
+      ]
+    },
+    {
+      "id": "3-waiver",
+      "task_type": "质量保障",
+      "capability_family": "契约与范围",
+      "subject": "维护豁免",
+      "state": "参与期间且豁免范围重叠",
+      "invariant": "只扣指定源，重合豁免不能重复扣除",
+      "observable": "重叠豁免只扣一次的独立核对",
+      "baseline_observable": "西岸 [20,25) 的豁免带",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marginwake/roster.py",
+        "marginwake/coverage.py",
+        "marginwake/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/roster.py"
+        ],
+        "functions": [
+          "participation"
+        ]
+      },
+      "workflow_ids": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "3-identity",
+      "task_type": "质量保障",
+      "capability_family": "原子追加",
+      "subject": "采集点身份",
+      "state": "同源同分钟收到不同事实",
+      "invariant": "原始点唯一，其他同批点不能生效",
+      "observable": "冲突批次不会留下边角新点",
+      "baseline_observable": "HTTP 冲突且水位不前进",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "marginwake/samples.py",
+        "marginwake/series.py",
+        "marginwake/readings.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/samples.py"
+        ],
+        "functions": [
+          "merge_batch"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "3-arrival",
+      "task_type": "质量保障",
+      "capability_family": "原子追加",
+      "subject": "观测批次",
+      "state": "完全重复或仅部分新事实",
+      "invariant": "只追加真实新增点，无新增保持水位",
+      "observable": "原样重试的多入口一致性证据",
+      "baseline_observable": "返回新增点数及确认水位",
+      "primary_mechanism": "idempotency",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/series.py",
+        "marginwake/database.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/readings.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "3-epoch",
+      "task_type": "质量保障",
+      "capability_family": "采集证据",
+      "subject": "进程代次",
+      "state": "同一源重启前后相邻",
+      "invariant": "跨代差不能用于预算，代次离开后不可重用",
+      "observable": "分别核验跨代边界与同代的坏请求累计值",
+      "baseline_observable": "分钟 100 的跨代证据",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "marginwake/series.py",
+        "marginwake/segments.py",
+        "marginwake/trace.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/series.py"
+        ],
+        "functions": [
+          "deltas"
+        ]
+      },
+      "workflow_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "3-delay",
+      "task_type": "质量保障",
+      "capability_family": "观测水位",
+      "subject": "补采",
+      "state": "初始可信间隔被跨越",
+      "invariant": "超跨度不能采信，补点按相邻对重新计量",
+      "observable": "跨跨度到补齐的覆盖证据",
+      "baseline_observable": "水位 2 补齐东岸十五分钟",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marginwake/segments.py",
+        "marginwake/readings.py",
+        "marginwake/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/segments.py"
+        ],
+        "functions": [
+          "compare"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "3-corner",
+      "task_type": "质量保障",
+      "capability_family": "计数归属",
+      "subject": "窗口边界差量",
+      "state": "目标时钟切开有效采样间隔",
+      "invariant": "部分差量可覆盖分钟但事件只能取得界",
+      "observable": "小窗口跨界计数包络的独立检验",
+      "baseline_observable": "分钟 61 的预算区间包含零",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marginwake/coverage.py",
+        "marginwake/aggregation.py",
+        "marginwake/budget.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/coverage.py"
+        ],
+        "functions": [
+          "remaining"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "3-zero",
+      "task_type": "质量保障",
+      "capability_family": "计数归属",
+      "subject": "无流量",
+      "state": "时间覆盖完整且计数没有增加",
+      "invariant": "覆盖充足与有请求是不同事实",
+      "observable": "全零、全豁免和漏采三种独立结果",
+      "baseline_observable": "空流量状态与缺测使用不同裁决理由",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/budget.py",
+        "marginwake/samples.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/budget.py"
+        ],
+        "functions": [
+          "measure"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "3-traffic",
+      "task_type": "质量保障",
+      "capability_family": "计数归属",
+      "subject": "流量权重",
+      "state": "采集源负载不同",
+      "invariant": "汇总实际好坏计数，不平均各源错误率",
+      "observable": "流量比重变动时的请求级对照",
+      "baseline_observable": "东岸和西岸计数共同决定预算余量",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "marginwake/aggregation.py",
+        "marginwake/budget.py",
+        "marginwake/report.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/aggregation.py"
+        ],
+        "functions": [
+          "combine"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "3-burn",
+      "task_type": "质量保障",
+      "capability_family": "风险裁决",
+      "subject": "燃烧信号",
+      "state": "一窗证下限高，另一窗跨界或缺证据",
+      "invariant": "两窗同一水位且各有可证明结论才活跃",
+      "observable": "只一窗达到阈值不能误报活跃",
+      "baseline_observable": "分钟 85 活跃，分钟 100 未决",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/burn.py",
+        "marginwake/report.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/burn.py"
+        ],
+        "functions": [
+          "agreement"
+        ]
+      },
+      "workflow_ids": [
+        "burn"
+      ]
+    },
+    {
+      "id": "3-gate",
+      "task_type": "质量保障",
+      "capability_family": "风险裁决",
+      "subject": "发布裁决",
+      "state": "预算未知但双窗可信活跃",
+      "invariant": "明确退回证据可独立生效，放行要求同时通过",
+      "observable": "使保守下界接近零的误放行对照",
+      "baseline_observable": "水位 1 的第 85 分钟仍退回",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/gate.py",
+        "marginwake/report.py",
+        "marginwake/budget.py",
+        "marginwake/burn.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/gate.py"
+        ],
+        "functions": [
+          "verdict"
+        ]
+      },
+      "workflow_ids": [
+        "preview"
+      ]
+    },
+    {
+      "id": "3-watermark",
+      "task_type": "质量保障",
+      "capability_family": "观测水位",
+      "subject": "观测水位",
+      "state": "封存后补入较早观测",
+      "invariant": "旧视图按提交版次读取，事件分钟可落在旧窗口内",
+      "observable": "乱序追加与历史读水位的一致性核验",
+      "baseline_observable": "第 60 分钟前后判定独立可查",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/workspaces.py",
+        "marginwake/service.py",
+        "marginwake/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/readings.py"
+        ],
+        "functions": [
+          "resolve_revision"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "3-sign",
+      "task_type": "质量保障",
+      "capability_family": "发布留证",
+      "subject": "确认时的发布依据",
+      "state": "先算再写且两步间新增观测",
+      "invariant": "只有最新核算能获新凭证，已存在重试可直接读取",
+      "observable": "旧确认写入的事务竞争核查",
+      "baseline_observable": "同一请求取原凭证，另一编号报冲突",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marginwake/service.py",
+        "marginwake/database.py",
+        "marginwake/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/service.py"
+        ],
+        "functions": [
+          "lookup_request"
+        ]
+      },
+      "workflow_ids": [
+        "seal"
+      ]
+    },
+    {
+      "id": "3-packet",
+      "task_type": "质量保障",
+      "capability_family": "发布留证",
+      "subject": "凭证整体性",
+      "state": "封存后报告内容被修改",
+      "invariant": "报告摘要和凭证标识绑定日期轴和水位",
+      "observable": "内容改动与原水位不存在分别验证",
+      "baseline_observable": "下载后的篡改负例被复算接口拒绝",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "marginwake/evidence.py",
+        "marginwake/codec.py",
+        "marginwake/service.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/evidence.py"
+        ],
+        "functions": [
+          "validate"
+        ]
+      },
+      "workflow_ids": [
+        "verify"
+      ]
+    },
+    {
+      "id": "3-replay",
+      "task_type": "质量保障",
+      "capability_family": "发布留证",
+      "subject": "旧凭证复算",
+      "state": "后来补采改变当前判断",
+      "invariant": "报告从原承诺水位重算且比较内容",
+      "observable": "复算前后相同摘要的随机样例",
+      "baseline_observable": "水位 1 的待核在水位 2 仍可复算",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marginwake/evidence.py",
+        "marginwake/service.py",
+        "marginwake/report.py",
+        "marginwake/readings.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/evidence.py"
+        ],
+        "functions": [
+          "confirm"
+        ]
+      },
+      "workflow_ids": [
+        "verify"
+      ]
+    },
+    {
+      "id": "4-roster",
+      "task_type": "技术讨论",
+      "capability_family": "契约与范围",
+      "subject": "名册参与区间",
+      "state": "登记后与预算窗相交",
+      "invariant": "相邻的参与区间可合并，重叠名册登记拒绝",
+      "observable": "采集区间伸缩时是否需要预热样本",
+      "baseline_observable": "应参与源分钟",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/roster.py",
+        "marginwake/contract.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/roster.py"
+        ],
+        "functions": [
+          "participation"
+        ]
+      },
+      "workflow_ids": [
+        "register"
+      ]
+    },
+    {
+      "id": "4-waiver",
+      "task_type": "技术讨论",
+      "capability_family": "契约与范围",
+      "subject": "维护豁免",
+      "state": "参与期间且豁免范围重叠",
+      "invariant": "只扣指定源，重合豁免不能重复扣除",
+      "observable": "计划豁免时适合继续采集的证据条件",
+      "baseline_observable": "西岸 [20,25) 的豁免带",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marginwake/roster.py",
+        "marginwake/coverage.py",
+        "marginwake/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/roster.py"
+        ],
+        "functions": [
+          "participation"
+        ]
+      },
+      "workflow_ids": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "4-identity",
+      "task_type": "技术讨论",
+      "capability_family": "原子追加",
+      "subject": "采集点身份",
+      "state": "同源同分钟收到不同事实",
+      "invariant": "原始点唯一，其他同批点不能生效",
+      "observable": "不同来源合并前如何处理身份冲突",
+      "baseline_observable": "HTTP 冲突且水位不前进",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "marginwake/samples.py",
+        "marginwake/series.py",
+        "marginwake/readings.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/samples.py"
+        ],
+        "functions": [
+          "merge_batch"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "4-arrival",
+      "task_type": "技术讨论",
+      "capability_family": "原子追加",
+      "subject": "观测批次",
+      "state": "完全重复或仅部分新事实",
+      "invariant": "只追加真实新增点，无新增保持水位",
+      "observable": "端点重复推送能确认哪些事实",
+      "baseline_observable": "返回新增点数及确认水位",
+      "primary_mechanism": "idempotency",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/series.py",
+        "marginwake/database.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/readings.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "4-epoch",
+      "task_type": "技术讨论",
+      "capability_family": "采集证据",
+      "subject": "进程代次",
+      "state": "同一源重启前后相邻",
+      "invariant": "跨代差不能用于预算，代次离开后不可重用",
+      "observable": "何种额外观测能区分进程重启丢失",
+      "baseline_observable": "分钟 100 的跨代证据",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "marginwake/series.py",
+        "marginwake/segments.py",
+        "marginwake/trace.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/series.py"
+        ],
+        "functions": [
+          "deltas"
+        ]
+      },
+      "workflow_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "4-delay",
+      "task_type": "技术讨论",
+      "capability_family": "观测水位",
+      "subject": "补采",
+      "state": "初始可信间隔被跨越",
+      "invariant": "超跨度不能采信，补点按相邻对重新计量",
+      "observable": "跨度偏大和晚到观测可区分到何种程度",
+      "baseline_observable": "水位 2 补齐东岸十五分钟",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marginwake/segments.py",
+        "marginwake/readings.py",
+        "marginwake/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/segments.py"
+        ],
+        "functions": [
+          "compare"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "4-corner",
+      "task_type": "技术讨论",
+      "capability_family": "计数归属",
+      "subject": "窗口边界差量",
+      "state": "目标时钟切开有效采样间隔",
+      "invariant": "部分差量可覆盖分钟但事件只能取得界",
+      "observable": "请求边界需要哪类采集补强",
+      "baseline_observable": "分钟 61 的预算区间包含零",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marginwake/coverage.py",
+        "marginwake/aggregation.py",
+        "marginwake/budget.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/coverage.py"
+        ],
+        "functions": [
+          "remaining"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "4-zero",
+      "task_type": "技术讨论",
+      "capability_family": "计数归属",
+      "subject": "无流量",
+      "state": "时间覆盖完整且计数没有增加",
+      "invariant": "覆盖充足与有请求是不同事实",
+      "observable": "稳定零流量能支持的最低核算信号",
+      "baseline_observable": "空流量状态与缺测使用不同裁决理由",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/budget.py",
+        "marginwake/samples.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/budget.py"
+        ],
+        "functions": [
+          "measure"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "4-traffic",
+      "task_type": "技术讨论",
+      "capability_family": "计数归属",
+      "subject": "流量权重",
+      "state": "采集源负载不同",
+      "invariant": "汇总实际好坏计数，不平均各源错误率",
+      "observable": "流量集中时选择采集位置的依据",
+      "baseline_observable": "东岸和西岸计数共同决定预算余量",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "marginwake/aggregation.py",
+        "marginwake/budget.py",
+        "marginwake/report.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/aggregation.py"
+        ],
+        "functions": [
+          "combine"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "4-burn",
+      "task_type": "技术讨论",
+      "capability_family": "风险裁决",
+      "subject": "燃烧信号",
+      "state": "一窗证下限高，另一窗跨界或缺证据",
+      "invariant": "两窗同一水位且各有可证明结论才活跃",
+      "observable": "双窗对采样健康依赖的界限",
+      "baseline_observable": "分钟 85 活跃，分钟 100 未决",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/burn.py",
+        "marginwake/report.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/burn.py"
+        ],
+        "functions": [
+          "agreement"
+        ]
+      },
+      "workflow_ids": [
+        "burn"
+      ]
+    },
+    {
+      "id": "4-gate",
+      "task_type": "技术讨论",
+      "capability_family": "风险裁决",
+      "subject": "发布裁决",
+      "state": "预算未知但双窗可信活跃",
+      "invariant": "明确退回证据可独立生效，放行要求同时通过",
+      "observable": "预算和燃烧何时可以独立否决",
+      "baseline_observable": "水位 1 的第 85 分钟仍退回",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/gate.py",
+        "marginwake/report.py",
+        "marginwake/budget.py",
+        "marginwake/burn.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/gate.py"
+        ],
+        "functions": [
+          "verdict"
+        ]
+      },
+      "workflow_ids": [
+        "preview"
+      ]
+    },
+    {
+      "id": "4-watermark",
+      "task_type": "技术讨论",
+      "capability_family": "观测水位",
+      "subject": "观测水位",
+      "state": "封存后补入较早观测",
+      "invariant": "旧视图按提交版次读取，事件分钟可落在旧窗口内",
+      "observable": "延迟读水位能支持的值班判断",
+      "baseline_observable": "第 60 分钟前后判定独立可查",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/workspaces.py",
+        "marginwake/service.py",
+        "marginwake/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/readings.py"
+        ],
+        "functions": [
+          "resolve_revision"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "4-sign",
+      "task_type": "技术讨论",
+      "capability_family": "发布留证",
+      "subject": "确认时的发布依据",
+      "state": "先算再写且两步间新增观测",
+      "invariant": "只有最新核算能获新凭证，已存在重试可直接读取",
+      "observable": "签发时钟和采集时钟取舍的作用",
+      "baseline_observable": "同一请求取原凭证，另一编号报冲突",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marginwake/service.py",
+        "marginwake/database.py",
+        "marginwake/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/service.py"
+        ],
+        "functions": [
+          "lookup_request"
+        ]
+      },
+      "workflow_ids": [
+        "seal"
+      ]
+    },
+    {
+      "id": "4-packet",
+      "task_type": "技术讨论",
+      "capability_family": "发布留证",
+      "subject": "凭证整体性",
+      "state": "封存后报告内容被修改",
+      "invariant": "报告摘要和凭证标识绑定日期轴和水位",
+      "observable": "凭证摘要的验证边界及可迁移语义",
+      "baseline_observable": "下载后的篡改负例被复算接口拒绝",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "marginwake/evidence.py",
+        "marginwake/codec.py",
+        "marginwake/service.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/evidence.py"
+        ],
+        "functions": [
+          "validate"
+        ]
+      },
+      "workflow_ids": [
+        "verify"
+      ]
+    },
+    {
+      "id": "4-replay",
+      "task_type": "技术讨论",
+      "capability_family": "发布留证",
+      "subject": "旧凭证复算",
+      "state": "后来补采改变当前判断",
+      "invariant": "报告从原承诺水位重算且比较内容",
+      "observable": "旧依据可复算的最小持久化事实",
+      "baseline_observable": "水位 1 的待核在水位 2 仍可复算",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marginwake/evidence.py",
+        "marginwake/service.py",
+        "marginwake/report.py",
+        "marginwake/readings.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/evidence.py"
+        ],
+        "functions": [
+          "confirm"
+        ]
+      },
+      "workflow_ids": [
+        "verify"
+      ]
+    },
+    {
+      "id": "5-roster",
+      "task_type": "部署运维",
+      "capability_family": "契约与范围",
+      "subject": "名册参与区间",
+      "state": "登记后与预算窗相交",
+      "invariant": "相邻的参与区间可合并，重叠名册登记拒绝",
+      "observable": "接管时核对名册的有效参与范围",
+      "baseline_observable": "应参与源分钟",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/roster.py",
+        "marginwake/contract.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/roster.py"
+        ],
+        "functions": [
+          "participation"
+        ]
+      },
+      "workflow_ids": [
+        "register"
+      ]
+    },
+    {
+      "id": "5-waiver",
+      "task_type": "部署运维",
+      "capability_family": "契约与范围",
+      "subject": "维护豁免",
+      "state": "参与期间且豁免范围重叠",
+      "invariant": "只扣指定源，重合豁免不能重复扣除",
+      "observable": "接管前比较维护豁免源分钟",
+      "baseline_observable": "西岸 [20,25) 的豁免带",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marginwake/roster.py",
+        "marginwake/coverage.py",
+        "marginwake/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/roster.py"
+        ],
+        "functions": [
+          "participation"
+        ]
+      },
+      "workflow_ids": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "5-identity",
+      "task_type": "部署运维",
+      "capability_family": "原子追加",
+      "subject": "采集点身份",
+      "state": "同源同分钟收到不同事实",
+      "invariant": "原始点唯一，其他同批点不能生效",
+      "observable": "重复导入替换节点时的冲突回执",
+      "baseline_observable": "HTTP 冲突且水位不前进",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "marginwake/samples.py",
+        "marginwake/series.py",
+        "marginwake/readings.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/samples.py"
+        ],
+        "functions": [
+          "merge_batch"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "5-arrival",
+      "task_type": "部署运维",
+      "capability_family": "原子追加",
+      "subject": "观测批次",
+      "state": "完全重复或仅部分新事实",
+      "invariant": "只追加真实新增点，无新增保持水位",
+      "observable": "接管时检查重复批次未额外推进",
+      "baseline_observable": "返回新增点数及确认水位",
+      "primary_mechanism": "idempotency",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/series.py",
+        "marginwake/database.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/readings.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "5-epoch",
+      "task_type": "部署运维",
+      "capability_family": "采集证据",
+      "subject": "进程代次",
+      "state": "同一源重启前后相邻",
+      "invariant": "跨代差不能用于预算，代次离开后不可重用",
+      "observable": "迁移前后同一重启段的覆盖结果",
+      "baseline_observable": "分钟 100 的跨代证据",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "marginwake/series.py",
+        "marginwake/segments.py",
+        "marginwake/trace.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/series.py"
+        ],
+        "functions": [
+          "deltas"
+        ]
+      },
+      "workflow_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "5-delay",
+      "task_type": "部署运维",
+      "capability_family": "观测水位",
+      "subject": "补采",
+      "state": "初始可信间隔被跨越",
+      "invariant": "超跨度不能采信，补点按相邻对重新计量",
+      "observable": "源实例接管时补齐晚到观测观测的凭据",
+      "baseline_observable": "水位 2 补齐东岸十五分钟",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "marginwake/segments.py",
+        "marginwake/readings.py",
+        "marginwake/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/segments.py"
+        ],
+        "functions": [
+          "compare"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "5-corner",
+      "task_type": "部署运维",
+      "capability_family": "计数归属",
+      "subject": "窗口边界差量",
+      "state": "目标时钟切开有效采样间隔",
+      "invariant": "部分差量可覆盖分钟但事件只能取得界",
+      "observable": "跨窗口边界时保持两实例判断含义",
+      "baseline_observable": "分钟 61 的预算区间包含零",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "marginwake/coverage.py",
+        "marginwake/aggregation.py",
+        "marginwake/budget.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/coverage.py"
+        ],
+        "functions": [
+          "remaining"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "5-zero",
+      "task_type": "部署运维",
+      "capability_family": "计数归属",
+      "subject": "无流量",
+      "state": "时间覆盖完整且计数没有增加",
+      "invariant": "覆盖充足与有请求是不同事实",
+      "observable": "无流量联机状态的业务探测依据",
+      "baseline_observable": "空流量状态与缺测使用不同裁决理由",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/budget.py",
+        "marginwake/samples.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/budget.py"
+        ],
+        "functions": [
+          "measure"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "5-traffic",
+      "task_type": "部署运维",
+      "capability_family": "计数归属",
+      "subject": "流量权重",
+      "state": "采集源负载不同",
+      "invariant": "汇总实际好坏计数，不平均各源错误率",
+      "observable": "只恢复一个源时能识别伪健康",
+      "baseline_observable": "东岸和西岸计数共同决定预算余量",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "marginwake/aggregation.py",
+        "marginwake/budget.py",
+        "marginwake/report.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/aggregation.py"
+        ],
+        "functions": [
+          "combine"
+        ]
+      },
+      "workflow_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "5-burn",
+      "task_type": "部署运维",
+      "capability_family": "风险裁决",
+      "subject": "燃烧信号",
+      "state": "一窗证下限高，另一窗跨界或缺证据",
+      "invariant": "两窗同一水位且各有可证明结论才活跃",
+      "observable": "迁移前后双窗风控条件实测",
+      "baseline_observable": "分钟 85 活跃，分钟 100 未决",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/burn.py",
+        "marginwake/report.py",
+        "marginwake/windows.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/burn.py"
+        ],
+        "functions": [
+          "agreement"
+        ]
+      },
+      "workflow_ids": [
+        "burn"
+      ]
+    },
+    {
+      "id": "5-gate",
+      "task_type": "部署运维",
+      "capability_family": "风险裁决",
+      "subject": "发布裁决",
+      "state": "预算未知但双窗可信活跃",
+      "invariant": "明确退回证据可独立生效，放行要求同时通过",
+      "observable": "不可放行窗口作为接管烟测",
+      "baseline_observable": "水位 1 的第 85 分钟仍退回",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "marginwake/gate.py",
+        "marginwake/report.py",
+        "marginwake/budget.py",
+        "marginwake/burn.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/gate.py"
+        ],
+        "functions": [
+          "verdict"
+        ]
+      },
+      "workflow_ids": [
+        "preview"
+      ]
+    },
+    {
+      "id": "5-watermark",
+      "task_type": "部署运维",
+      "capability_family": "观测水位",
+      "subject": "观测水位",
+      "state": "封存后补入较早观测",
+      "invariant": "旧视图按提交版次读取，事件分钟可落在旧窗口内",
+      "observable": "写入边界最后可信水位验收",
+      "baseline_observable": "第 60 分钟前后判定独立可查",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "marginwake/readings.py",
+        "marginwake/workspaces.py",
+        "marginwake/service.py",
+        "marginwake/compare.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/readings.py"
+        ],
+        "functions": [
+          "resolve_revision"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "5-sign",
+      "task_type": "部署运维",
+      "capability_family": "发布留证",
+      "subject": "确认时的发布依据",
+      "state": "先算再写且两步间新增观测",
+      "invariant": "只有最新核算能获新凭证，已存在重试可直接读取",
+      "observable": "冻结新依据期间支持已封存重取",
+      "baseline_observable": "同一请求取原凭证，另一编号报冲突",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "marginwake/service.py",
+        "marginwake/database.py",
+        "marginwake/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/service.py"
+        ],
+        "functions": [
+          "lookup_request"
+        ]
+      },
+      "workflow_ids": [
+        "seal"
+      ]
+    },
+    {
+      "id": "5-packet",
+      "task_type": "部署运维",
+      "capability_family": "发布留证",
+      "subject": "凭证整体性",
+      "state": "封存后报告内容被修改",
+      "invariant": "报告摘要和凭证标识绑定日期轴和水位",
+      "observable": "迁移后发现损坏证据的定位路径",
+      "baseline_observable": "下载后的篡改负例被复算接口拒绝",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "marginwake/evidence.py",
+        "marginwake/codec.py",
+        "marginwake/service.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/evidence.py"
+        ],
+        "functions": [
+          "validate"
+        ]
+      },
+      "workflow_ids": [
+        "verify"
+      ]
+    },
+    {
+      "id": "5-replay",
+      "task_type": "部署运维",
+      "capability_family": "发布留证",
+      "subject": "旧凭证复算",
+      "state": "后来补采改变当前判断",
+      "invariant": "报告从原承诺水位重算且比较内容",
+      "observable": "离线备份后对原水位的复算记录",
+      "baseline_observable": "水位 1 的待核在水位 2 仍可复算",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "marginwake/evidence.py",
+        "marginwake/service.py",
+        "marginwake/report.py",
+        "marginwake/readings.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "marginwake/evidence.py"
+        ],
+        "functions": [
+          "confirm"
+        ]
+      },
+      "workflow_ids": [
+        "verify"
+      ]
+    }
+  ]
+}

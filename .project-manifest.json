@@ -1,0 +1,367 @@
+{
+  "project_name": "裕刻 Marginwake",
+  "project_shape": "fullstack",
+  "description": "面向 SRE 发布值守的服务目标误差预算核算与准入工作台。把累计请求计数、采集范围、维护豁免与实际观测证据联立计算，做出可复核的放行、退回或待核结论。",
+  "primary_interface": "本机浏览器同源 Web 界面及 HTTP JSON 服务",
+  "modules": [
+    {
+      "id": "http",
+      "name": "HTTP 与浏览器资源",
+      "paths": [
+        "marginwake/http.py",
+        "marginwake/routes.py",
+        "marginwake/assets.py",
+        "marginwake/wire.py",
+        "marginwake/errors.py"
+      ],
+      "responsibility": "HTTP 与浏览器资源",
+      "owned_facts": "本机请求类型、路径和响应边界",
+      "consumers": [
+        "application",
+        "screen"
+      ]
+    },
+    {
+      "id": "contracts",
+      "name": "契约与参与范围",
+      "paths": [
+        "marginwake/contract.py",
+        "marginwake/policy.py",
+        "marginwake/roster.py",
+        "marginwake/intervals.py"
+      ],
+      "responsibility": "契约与参与范围",
+      "owned_facts": "固定的 SLO 参数、采集源名册与豁免",
+      "consumers": [
+        "application",
+        "coverage"
+      ]
+    },
+    {
+      "id": "observations",
+      "name": "源计数与差量",
+      "paths": [
+        "marginwake/samples.py",
+        "marginwake/series.py",
+        "marginwake/segments.py"
+      ],
+      "responsibility": "源计数与差量",
+      "owned_facts": "样本身份、代次和相邻好坏差量",
+      "consumers": [
+        "storage",
+        "coverage"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "一致性水位",
+      "paths": [
+        "marginwake/database.py",
+        "marginwake/workspaces.py",
+        "marginwake/readings.py"
+      ],
+      "responsibility": "一致性水位",
+      "owned_facts": "持久化契约、点位、水位和事务边界",
+      "consumers": [
+        "application",
+        "evidence"
+      ]
+    },
+    {
+      "id": "coverage",
+      "name": "覆盖与计数归属",
+      "paths": [
+        "marginwake/coverage.py",
+        "marginwake/aggregation.py",
+        "marginwake/windows.py",
+        "marginwake/trace.py"
+      ],
+      "responsibility": "覆盖与计数归属",
+      "owned_facts": "源分钟、缺口及跨界增量证据",
+      "consumers": [
+        "assessment",
+        "application",
+        "screen"
+      ]
+    },
+    {
+      "id": "assessment",
+      "name": "预算与放行",
+      "paths": [
+        "marginwake/budget.py",
+        "marginwake/burn.py",
+        "marginwake/gate.py",
+        "marginwake/report.py",
+        "marginwake/compare.py"
+      ],
+      "responsibility": "预算与放行",
+      "owned_facts": "误差预算、燃烧合成、裁决和水位差异",
+      "consumers": [
+        "evidence",
+        "application",
+        "screen"
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "发布凭证",
+      "paths": [
+        "marginwake/evidence.py",
+        "marginwake/codec.py"
+      ],
+      "responsibility": "发布凭证",
+      "owned_facts": "封存身份、摘要、原报告和复算比对",
+      "consumers": [
+        "application",
+        "screen"
+      ]
+    },
+    {
+      "id": "application",
+      "name": "值守用例",
+      "paths": [
+        "marginwake/service.py",
+        "marginwake/__main__.py",
+        "marginwake/demo.py",
+        "marginwake/verification.py"
+      ],
+      "responsibility": "值守用例",
+      "owned_facts": "用例入口、运行空间与可复演样例",
+      "consumers": [
+        "http",
+        "screen"
+      ]
+    },
+    {
+      "id": "screen",
+      "name": "发布工作台",
+      "paths": [
+        "web/index.html",
+        "web/main.js",
+        "web/assessment.js",
+        "web/client.js",
+        "web/coverage.js",
+        "web/elements.js",
+        "web/records.js",
+        "web/layout.css",
+        "web/operations.css"
+      ],
+      "responsibility": "发布工作台",
+      "owned_facts": "现场核算上下文和可读凭证",
+      "consumers": [
+        "http"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "register",
+      "name": "导入观测工作区",
+      "entry": "POST /workspaces",
+      "success": "工作区与零版水位",
+      "failure": "冲突名册或目录重复时拒绝",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "目标、采集源名册、间隔和维护豁免共同形成固定核算契约"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "contracts",
+        "storage"
+      ],
+      "verification": "python3 -m marginwake --check=register"
+    },
+    {
+      "id": "ingest",
+      "name": "提交累计计数样本",
+      "entry": "POST /workspaces/{id}/samples",
+      "success": "追加版与新样本数",
+      "failure": "重复请求复用版本，同键不同事实整批拒绝",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "按采集源、观测分钟和进程代次验证相邻差量并原子导入"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "observations",
+        "contracts"
+      ],
+      "verification": "python3 -m marginwake --check=ingest"
+    },
+    {
+      "id": "coverage",
+      "name": "核对观测覆盖",
+      "entry": "GET /workspaces/{id}/assessment",
+      "success": "按采集源显示缺测和饱和边界",
+      "failure": "未覆盖、跨代和跨度过大原因可定位",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "将名册与豁免切出应采时段，检查相邻样本支撑范围"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "coverage",
+        "observations",
+        "contracts"
+      ],
+      "verification": "python3 -m marginwake --check=coverage"
+    },
+    {
+      "id": "budget",
+      "name": "核算滚动误差预算",
+      "entry": "GET /workspaces/{id}/assessment",
+      "success": "已归属计数和跨界预算上下界",
+      "failure": "无请求、不可归属和缺测分别声明",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "对计数增量按核算窗口和参与区间取边界，再按请求量聚合"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "coverage",
+        "contracts",
+        "assessment"
+      ],
+      "verification": "python3 -m marginwake --check=budget"
+    },
+    {
+      "id": "burn",
+      "name": "查看长短窗燃烧判断",
+      "entry": "GET /workspaces/{id}/assessment",
+      "success": "活跃、清除或证据未决",
+      "failure": "任一可信窗口明确低于阈值可清除",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "共用一条观测水位，两窗在同一时刻独立求证并合成状态"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "coverage",
+        "storage",
+        "assessment"
+      ],
+      "verification": "python3 -m marginwake --check=burn"
+    },
+    {
+      "id": "compare",
+      "name": "对看同一窗口前后的观测水位",
+      "entry": "GET /workspaces/{id}/contrast",
+      "success": "前后版本的预算和决定",
+      "failure": "相同或倒序版本明确提示",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "固定核算结束，比较晚到前后证据缺口和放行变化"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "coverage",
+        "assessment"
+      ],
+      "verification": "python3 -m marginwake --check=compare"
+    },
+    {
+      "id": "preview",
+      "name": "预览发布准入",
+      "entry": "GET /workspaces/{id}/assessment",
+      "success": "状态与原因",
+      "failure": "缺证据保持待核，耗尽或活跃退回",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "在预算、覆盖和双窗燃烧均可证实时才放行"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "coverage",
+        "assessment"
+      ],
+      "verification": "python3 -m marginwake --check=preview"
+    },
+    {
+      "id": "seal",
+      "name": "封存发布依据",
+      "entry": "POST /workspaces/{id}/evidence",
+      "success": "稳定证据号",
+      "failure": "与确认版不同则拒绝写入，重试可取原证据",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "在事务中固定样本版次、核算结论和变更编号"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "coverage",
+        "assessment",
+        "evidence"
+      ],
+      "verification": "python3 -m marginwake --check=seal"
+    },
+    {
+      "id": "trace",
+      "name": "追查采集源的预算影响",
+      "entry": "GET /workspaces/{id}/trace/{source}",
+      "success": "差量与问题发生时间",
+      "failure": "未知采集源拒绝",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "将窗口里每条差量与实际参与分钟相连，显示豁免、切边、跨代"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "observations",
+        "contracts",
+        "coverage"
+      ],
+      "verification": "python3 -m marginwake --check=trace"
+    },
+    {
+      "id": "verify",
+      "name": "导出并复算发布依据",
+      "entry": "POST /workspaces/{id}/verify",
+      "success": "验证结果和原报告",
+      "failure": "坏凭证或同库不存在的水位无法通过",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "按证据引用在 SQLite 旧水位重算报告，校验生成时的内容摘要"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "evidence",
+        "storage",
+        "coverage",
+        "assessment"
+      ],
+      "verification": "python3 -m marginwake --check=verify"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "policy_rules",
+      "batch_transaction",
+      "time_semantics",
+      "idempotency",
+      "snapshot_consistency",
+      "versioning_audit",
+      "export_freeze",
+      "concurrency",
+      "state_machine",
+      "error_propagation",
+      "lineage"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "stonebridge",
+  "title": "石桥入口 · HTTP 可用性",
+  "policy": {
+    "slo_ppm": 990000,
+    "budget_window": 60,
+    "short_window": 10,
+    "long_window": 30,
+    "min_requests": 100,
+    "burn_milli": 2000,
+    "max_gap": 10
+  },
+  "sources": [
+    {
+      "id": "east",
+      "label": "东岸网关",
+      "roster": [
+        [
+          0,
+          240
+        ]
+      ]
+    },
+    {
+      "id": "west",
+      "label": "西岸网关",
+      "roster": [
+        [
+          0,
+          240
+        ]
+      ]
+    }
+  ],
+  "exemptions": [
+    {
+      "id": "west-dns",
+      "source": "west",
+      "span": [
+        20,
+        25
+      ],
+      "reason": "西岸计划迁移，暂停该段考核"
+    }
+  ]
+}

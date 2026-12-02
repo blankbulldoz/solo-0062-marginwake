@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+.marginwake/
+.DS_Store

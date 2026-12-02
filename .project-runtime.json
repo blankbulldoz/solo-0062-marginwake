@@ -1,0 +1,59 @@
+{
+  "language": "Python + HTML + CSS + JavaScript",
+  "project_shape": "fullstack",
+  "requirements": [
+    "Python 3.11+（标准库 SQLite）",
+    "支持 ES 模块的浏览器"
+  ],
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "build_command": "python3 -m compileall -q marginwake",
+  "run_command": "python3 -m marginwake --demo",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "register",
+      "command": "python3 -m marginwake --check=register"
+    },
+    {
+      "workflow_id": "ingest",
+      "command": "python3 -m marginwake --check=ingest"
+    },
+    {
+      "workflow_id": "coverage",
+      "command": "python3 -m marginwake --check=coverage"
+    },
+    {
+      "workflow_id": "budget",
+      "command": "python3 -m marginwake --check=budget"
+    },
+    {
+      "workflow_id": "burn",
+      "command": "python3 -m marginwake --check=burn"
+    },
+    {
+      "workflow_id": "compare",
+      "command": "python3 -m marginwake --check=compare"
+    },
+    {
+      "workflow_id": "preview",
+      "command": "python3 -m marginwake --check=preview"
+    },
+    {
+      "workflow_id": "seal",
+      "command": "python3 -m marginwake --check=seal"
+    },
+    {
+      "workflow_id": "trace",
+      "command": "python3 -m marginwake --check=trace"
+    },
+    {
+      "workflow_id": "verify",
+      "command": "python3 -m marginwake --check=verify"
+    }
+  ]
+}
