@@ -33,6 +33,7 @@ export function showCoverage(report, contract, openTrace) {
     const item = node('div', null, 'source-row');
     const button = node('button', source.label, 'source-name');
     button.type = 'button';
+    button.dataset.source = source.id;
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-controls', 'trace');
     button.addEventListener('click', () => openTrace(source.id, button));

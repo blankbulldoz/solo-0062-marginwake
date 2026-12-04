@@ -2,6 +2,7 @@ import { showVerdict, showWindows } from './assessment.js';
 import { readFile, request, workspacePath } from './client.js';
 import { showCoverage, showTrace } from './coverage.js';
 import { node, stateName } from './elements.js';
+import { showHistory } from './history.js';
 import { showContrast, showEvidence } from './records.js';
 
 const assessment = document.querySelector('#assessment-form');
@@ -10,6 +11,7 @@ const revision = document.querySelector('#revision');
 const trace = document.querySelector('#trace');
 const contrast = document.querySelector('#contrast-form');
 const seal = document.querySelector('#seal-form');
+const historyForm = document.querySelector('#history-form');
 const intake = document.querySelector('#import-panel');
 const status = document.querySelector('#status');
 const results = document.querySelector('#results');
@@ -76,6 +78,13 @@ async function setup() {
   const end = assessment.elements.end;
   end.min = contract.policy.budget_window;
   if (Number(end.value) < Number(end.min)) end.value = end.min;
+  const earliest = Math.max(contract.policy.long_window, contract.policy.budget_window);
+  historyForm.elements.start.min = earliest;
+  historyForm.elements.end.min = earliest;
+  historyForm.elements.start.value = earliest;
+  historyForm.elements.end.value = end.value;
+  historyForm.elements.revision.value = '';
+  historyForm.elements.revision.placeholder = `同核算 ${details.revision}`;
   contrast.elements.origin.value = Math.max(0, details.revision - 1);
   contrast.elements.target.value = Math.max(1, details.revision);
   await assess();
@@ -113,6 +122,26 @@ async function openTrace(source, button) {
   })();
 }
 
+async function openHistoryTrace(minute, historyData, button) {
+  await run(async () => {
+    const tick = minute.tick;
+    if (!minute.missing_sources.length) {
+      say(`分钟 ${tick} 双窗证据完整：短窗 ${stateName[minute.short.state]}、长窗 ${stateName[minute.long.state]}，可在上方窗口卡片核对。`);
+      return;
+    }
+    const source = minute.missing_sources[0];
+    const payload = await request(workspacePath(workspace.value, `trace/${encodeURIComponent(source)}`,
+      { end: tick, revision: historyData.revision }));
+    traceButton?.setAttribute('aria-expanded', 'false');
+    traceButton = button;
+    button.setAttribute('aria-expanded', 'true');
+    showTrace(payload);
+    trace.hidden = false;
+    trace.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    say(`分钟 ${tick} 的缺口来自 ${source}，已按观测水位 ${historyData.revision} 打开该源的差量证据。`);
+  })();
+}
+
 assessment.addEventListener('submit', run(async () => {
   if (workspace.value) {
     details = await request(workspacePath(workspace.value));
@@ -134,6 +163,10 @@ seal.addEventListener('submit', run(async () => {
   details = await request(workspacePath(workspace.value));
   showEvidence(details.evidence, workspace.value);
   say(`已封存 ${packet.change_ref} · 观测水位 ${packet.revision}`);
+}));
+historyForm.addEventListener('submit', run(async () => {
+  await showHistory(workspace.value, historyForm, openHistoryTrace);
+  say('燃烧履历已按当前连续阈值整理，点击分钟格可追查源缺口。');
 }));
 document.querySelector('#import-toggle').addEventListener('click', event => {
   intake.hidden = !intake.hidden;

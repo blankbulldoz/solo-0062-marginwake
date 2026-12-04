@@ -42,6 +42,23 @@
       <div id="coverage-rows"></div>
       <div id="trace" hidden></div>
     </section>
+    <section class="sheet history" aria-labelledby="history-title">
+      <div class="sheet-head"><div><h2 id="history-title">燃烧履历</h2><p id="history-caption" class="section-note"></p></div>
+        <ul class="legend" aria-label="履历图例"><li><i class="h-active"></i>燃烧进行</li><li><i class="h-arming"></i>超限累计</li><li><i class="h-pending"></i>证据未决</li><li><i class="h-clearing"></i>恢复累计</li></ul>
+      </div>
+      <form id="history-form" class="history-form">
+        <label>起点分钟<input name="start" type="number" min="1" max="10000000" required></label>
+        <label>终点分钟<input name="end" type="number" min="1" max="10000000" required></label>
+        <label>连续超限<input name="trigger" type="number" min="1" max="100000" value="3" required></label>
+        <label>连续清除<input name="recover" type="number" min="1" max="100000" value="3" required></label>
+        <label>观测水位<input name="revision" type="number" min="0" placeholder="同核算"></label>
+        <button class="dark">整理履历</button>
+      </form>
+      <div id="history-carry"></div>
+      <div id="history-timeline"></div>
+      <div id="history-episodes"></div>
+      <div id="history-rules" class="history-rules"></div>
+    </section>
     <div class="lower">
       <section class="sheet pad" aria-labelledby="contrast-title">
         <h2 id="contrast-title">水位对照</h2><p class="section-note">在同一结束分钟观察证据变化。</p>

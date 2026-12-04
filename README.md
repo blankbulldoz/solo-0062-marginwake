@@ -20,7 +20,26 @@ python3 -m marginwake --demo
 3. 用任意变更编号封存当前水位。下载凭证，再用「凭证复算」读取。如有观测追加，同一凭证仍从原水位复算。导出凭证的散列用于核对内容一致性。
 4. 核算结束分钟 **85**，双窗进入活跃并退回。结束分钟 **100** 时西岸的 `[85, 90)` 跨进程代次，在采集源证据里能看到具体缺口。
 
-自定义输入可从 `examples/stonebridge.json`（契约）、`examples/base-readings.json`（初次观测）与 `examples/late-readings.json`（补采批次）开始。JSON 中各时间字段以分钟表示，`slo_ppm` 以百万分比表示成功目标，`burn_milli` 以千分比表示倍数。每批最多 2,048 点，每个工作区最多保留 24,000 点。详细核算边界见 `PROJECT_SPEC.md`。
+## 燃烧履历复演（夜守）
+
+燃烧履历解决“把一段采集空缺误记成燃烧已经清除”的交接问题：在同一页面把一段分钟按可配置的**连续超限分钟**和**连续清除分钟**整理成可追查履历，区分首次满足触发、正在发生但证据不足（未决）和满足恢复条件的时点。
+
+```bash
+python3 -I tools/nightwatch_walkthrough.py
+```
+
+复演使用 `examples/nightwatch.json` 契约（长窗 15、短窗 5、每分钟一采、最大可信间隔 1）与两批观测：初始批次抽掉较早的 tick 33，并保留两段证据空缺（46..47 与 78..82）；补采批次送回 tick 33。叙事包含：
+
+- **短暂未决**：分钟 46 起缺口使短窗未决到 52；已确认的履历保持打开，不被当作清除。
+- **持续未决**：53..62 短窗已恢复超限，但长窗仍记得旧缺口，履历继续保持未决。
+- **明确清除**：分钟 63 起连续清除，65 满足恢复条件并关闭第一段履历。
+- **再次超限**：分钟 70 再次触发；78 起第二段空缺使第二段履历保持未决。
+- **事前水位 vs 补采回算**：水位 1 因 tick 33 缺失，33..45 的滚动分钟全部未决、首段触发不成立；补采后同一区间回算出触发时点 38，一条较早观测影响 32 个滚动分钟。
+- **片段承接**：查询从事件中间开始时，接口回传承接说明，凭已确认的触发时点和片段前未决分钟说明“为什么知道它已在进行”。
+
+浏览器中在「燃烧履历」卡片填入起点、终点、连续阈值和水位即可整理；点击分钟格会跳到该分钟缺口源的采集源证据。履历分钟保留长窗、短窗跨度与源缺口，可回到上方窗口卡片和采集覆盖页面核对。
+
+自定义输入可从 `examples/stonebridge.json`（契约）、`examples/base-readings.json`（初次观测）与 `examples/late-readings.json`（补采批次）开始。夜守复演对应 `examples/nightwatch*.json`，由 `tools/nightwatch_replay.py` 确定性生成。JSON 中各时间字段以分钟表示，`slo_ppm` 以百万分比表示成功目标，`burn_milli` 以千分比表示倍数。每批最多 2,048 点，每个工作区最多保留 24,000 点。详细核算边界见 `PROJECT_SPEC.md`。
 
 ## HTTP 入口
 
@@ -32,6 +51,7 @@ python3 -m marginwake --demo
 | `GET /{id}` · `POST /{id}/samples` | 契约与近期证据 · 追加样本 |
 | `GET /{id}/assessment?end=60&revision=2` | 指定分钟和可选水位核算 |
 | `GET /{id}/contrast?end=60&origin=1&target=2` | 固定结束分钟比较两个水位 |
+| `GET /{id}/burn-history?start=30&end=90&trigger=3&recover=3&revision=2` | 按连续超限、连续清除分钟整理燃烧履历 |
 | `GET /{id}/trace/east?end=60&revision=2` | 采集源的参与、豁免和差量证据 |
 | `POST /{id}/evidence` | 提交 `change_ref`、`end`、`revision` 获得凭证 |
 | `GET /{id}/evidence/{摘要}` · `POST /{id}/verify` | 下载存档 · 提交完整凭证复算 |

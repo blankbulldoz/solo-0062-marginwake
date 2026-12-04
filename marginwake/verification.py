@@ -157,8 +157,98 @@ def verify(call):
     call(WS + '/verify', downloaded, 409)
 
 
+NW = '/nightwatch'
+
+
+def nightwatch(call, revision):
+    call(NW + '/samples', example('nightwatch-base'))
+    if revision == 2:
+        outcome = call(NW + '/samples', example('nightwatch-backfill'))
+        require(outcome == {'revision': 2, 'inserted': 2}, '较早观测应作为新水位补采')
+    return call(NW + f'/burn-history?start=30&end=90&revision={revision}')
+
+
+def history(call):
+    call('', example('nightwatch'), 201)
+    before = nightwatch(call, 1)
+    require(before['trigger_limit'] == 3 and before['recover_limit'] == 3, '连续阈值应可配置并回显')
+    require(before['carry_in'] is None, '完整片段不需要片段前说明')
+    before_minutes = {row['tick']: row for row in before['minutes']}
+    # 事前水位：较早观测缺失，第一段超限无法确认，触发被推迟到证据连续的第二段
+    require(before_minutes[36]['state'] == 'unknown' and before_minutes[36]['phase'] == 'idle',
+            '证据空缺时超限累计必须等待重新积累，不能事后追认触发')
+    first_before = before['episodes'][0]
+    require((first_before['triggered'], first_before['status']) == (70, 'open'),
+            '事前水位的首段触发应推迟且在查询终点仍未关闭')
+    # 未决分钟把两条连续累计同时清零
+    unknown_tick = next(row for row in before['minutes'] if row['state'] == 'unknown')
+    require(unknown_tick['over_streak'] == 0 and unknown_tick['clear_streak'] == 0,
+            '证据未决分钟不得计入超限或清除累计')
+
+    after = nightwatch(call, 2)
+    after_minutes = {row['tick']: row for row in after['minutes']}
+    episodes = after['episodes']
+    require(len(episodes) == 2, '补采回算后应整理出两段燃烧履历')
+    first, second = episodes
+    # 复演四要素：短暂未决、持续未决、明确清除、再次超限
+    require(first['triggered'] == 38, '补采后首次满足触发条件的时点应回算到分钟 38')
+    require(first['pending_spans'] == [[46, 63]], '履历须保留短暂与持续合并的未决区间')
+    short_gap = [row['tick'] for row in after['minutes']
+                 if row['episode'] == 1 and row['phase'] == 'pending'
+                 and row['short']['state'] == 'unknown']
+    require(short_gap == list(range(46, 53)),
+            '短暂证据空缺应使短窗在分钟 46..52 未决')
+    sustained = [row['tick'] for row in after['minutes']
+                 if row['episode'] == 1 and row['phase'] == 'pending'
+                 and row['short']['state'] != 'unknown']
+    require(sustained and sustained[0] == 53 and sustained[-1] == 62,
+            '短窗恢复后长窗仍记得缺口，须继续保持未决')
+    require(after_minutes[53]['short']['state'] == 'over'
+            and after_minutes[53]['long']['state'] == 'unknown'
+            and after_minutes[53]['missing_sources'],
+            '持续未决期间短窗已恢复超限、长窗仍被旧缺口卡住，源缺口入口须保留')
+    require((first['clear_from'], first['recovered'], first['status']) == (63, 65, 'closed'),
+            '满足恢复条件的时点应可追查并关闭履历')
+    require(second['triggered'] == 70 and second['status'] == 'open'
+            and second['pending_spans'] == [[78, 91]], '再次超限与第二段空缺应形成新履历')
+
+    # 同一片段的两个水位可直接对看：补采影响多个滚动分钟
+    changed = [tick for tick in after_minutes
+               if (before_minutes[tick]['state'], before_minutes[tick]['phase'])
+               != (after_minutes[tick]['state'], after_minutes[tick]['phase'])]
+    require(changed[:3] == [33, 34, 35] and 46 in changed,
+            '一条较早观测应改变不止一个滚动分钟的履历')
+
+    # 查询片段从事件中间开始：凭 carry_in 说明为什么知道它已在进行
+    pending_view = call(NW + '/burn-history?start=50&end=62&revision=2')
+    require(pending_view['carry_in']['episode'] == 1
+            and pending_view['carry_in']['status'] == 'pending'
+            and pending_view['carry_in']['unknown_minutes'] == list(range(46, 50)),
+            '从未决中段开始的片段须带触发依据和已累计的未决分钟')
+    active_view = call(NW + '/burn-history?start=85&end=90&revision=2')
+    require(active_view['carry_in']['episode'] == 2
+            and active_view['carry_in']['observed_active_minutes'] == list(range(70, 78)),
+            '从缺口后开始的片段须说明履历此前已确认触发')
+    require(active_view['episodes'][0]['clipped_head'] is True, '跨片段履历须标明被截断')
+
+    # 每个未决分钟都能回到长窗、短窗和源缺口
+    gap_minute = after_minutes[46]
+    require(gap_minute['short']['missing'] == [[45, 46]]
+            and gap_minute['long']['missing'] == [[45, 46]]
+            and gap_minute['missing_sources'] == ['north', 'south'],
+            '履历分钟须保留长窗、短窗和源缺口的追查入口')
+
+    # 阈值可配置：更严格的连续分钟数整体推迟触发与恢复
+    strict = call(NW + '/burn-history?start=30&end=90&trigger=5&recover=4&revision=2')
+    require([(row['triggered'], row['recovered']) for row in strict['episodes']]
+            == [(40, 66), (72, None)], '连续超限、连续清除分钟数须可配置')
+    call(NW + '/burn-history?start=29&end=90&revision=2', expected=400)
+    call(NW + '/burn-history?start=50&end=49&revision=2', expected=400)
+    call(NW + '/burn-history?start=50&end=60&trigger=0&revision=2', expected=400)
+
+
 CHECKS = {function.__name__: function for function in
-          (register, ingest, coverage, budget, burn, compare, preview, seal, trace, verify)}
+          (register, ingest, coverage, budget, burn, compare, preview, seal, trace, verify, history)}
 
 
 def run(name):

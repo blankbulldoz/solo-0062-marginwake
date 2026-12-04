@@ -90,12 +90,13 @@
       "paths": [
         "marginwake/budget.py",
         "marginwake/burn.py",
+        "marginwake/history.py",
         "marginwake/gate.py",
         "marginwake/report.py",
         "marginwake/compare.py"
       ],
       "responsibility": "预算与放行",
-      "owned_facts": "误差预算、燃烧合成、裁决和水位差异",
+      "owned_facts": "误差预算、燃烧合成、连续触发恢复履历、裁决和水位差异",
       "consumers": [
         "evidence",
         "application",
@@ -139,6 +140,7 @@
         "web/index.html",
         "web/main.js",
         "web/assessment.js",
+        "web/history.js",
         "web/client.js",
         "web/coverage.js",
         "web/elements.js",
@@ -249,6 +251,27 @@
         "assessment"
       ],
       "verification": "python3 -m marginwake --check=burn"
+    },
+    {
+      "id": "history",
+      "name": "整理连续触发与恢复的燃烧履历",
+      "entry": "GET /workspaces/{id}/burn-history",
+      "success": "逐分钟履历、触发恢复时点、未决区间和片段承接说明",
+      "failure": "证据未决清零连续累计但不关闭已确认履历，参数越界明确拒绝",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "逐分钟复用双窗核算，按可配置连续超限、连续清除分钟运行履历状态机",
+        "对比补采前后两个水位的回算履历，并保留长窗、短窗和源缺口追查入口"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "coverage",
+        "assessment",
+        "screen"
+      ],
+      "verification": "python3 -m marginwake --check=history"
     },
     {
       "id": "compare",

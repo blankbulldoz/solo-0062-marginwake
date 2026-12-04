@@ -1,0 +1,36 @@
+{
+  "id": "nightwatch",
+  "title": "夜守双窗 · 燃烧履历复演",
+  "policy": {
+    "slo_ppm": 990000,
+    "budget_window": 30,
+    "short_window": 5,
+    "long_window": 15,
+    "min_requests": 100,
+    "burn_milli": 2000,
+    "max_gap": 1
+  },
+  "sources": [
+    {
+      "id": "north",
+      "label": "北岸采集",
+      "roster": [
+        [
+          0,
+          120
+        ]
+      ]
+    },
+    {
+      "id": "south",
+      "label": "南岸采集",
+      "roster": [
+        [
+          0,
+          120
+        ]
+      ]
+    }
+  ],
+  "exemptions": []
+}

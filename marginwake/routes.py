@@ -47,6 +47,11 @@ def handle_route(service, method, path, query, body=None):
             return service.assessment(workspace, **query_values(query, ('end',), ('revision',))), 200, None
         if action == 'contrast':
             return service.contrast(workspace, **query_values(query, ('end', 'origin', 'target'))), 200, None
+        if action == 'burn-history':
+            params = query_values(query, ('start', 'end'), ('revision', 'trigger', 'recover'))
+            return service.burn_history(
+                workspace, params['start'], params['end'],
+                params.get('trigger', 3), params.get('recover', 3), params.get('revision')), 200, None
         if action and action.startswith('trace/'):
             params = query_values(query, ('end',), ('revision',))
             return service.explain(workspace, source=action.removeprefix('trace/'), **params), 200, None

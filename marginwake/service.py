@@ -1,4 +1,4 @@
-from . import compare, evidence, readings, trace, workspaces
+from . import compare, evidence, history, readings, trace, workspaces
 from .contract import normalize_contract
 from .database import Database
 from .errors import Problem
@@ -41,6 +41,18 @@ class Service:
             left = workspaces.resolve_revision(origin, current)
             right = workspaces.resolve_revision(target, current)
             return compare.compare(self._compute(conn, contract, left, end), self._compute(conn, contract, right, end))
+
+    def burn_history(self, workspace, start, end, trigger_limit, recover_limit, revision=None):
+        with self.db.session() as conn:
+            contract, current = workspaces.get(conn, workspace)
+            at = workspaces.resolve_revision(revision, current)
+            earliest = max(contract['policy']['long_window'], contract['policy']['budget_window'])
+            start = integer(start, '履历起点', earliest)
+            end = integer(end, '履历终点', start)
+            trigger_limit = integer(trigger_limit, '连续超限分钟', 1, 100_000)
+            recover_limit = integer(recover_limit, '连续清除分钟', 1, 100_000)
+            return history.build(contract, readings.read(conn, workspace, at), at,
+                                 start, end, trigger_limit, recover_limit)
 
     def explain(self, workspace, end, source, revision=None):
         with self.db.session() as conn:

@@ -36,6 +36,10 @@
       "command": "python3 -m marginwake --check=burn"
     },
     {
+      "workflow_id": "history",
+      "command": "python3 -m marginwake --check=history"
+    },
+    {
       "workflow_id": "compare",
       "command": "python3 -m marginwake --check=compare"
     },
