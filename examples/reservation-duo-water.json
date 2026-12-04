@@ -1,0 +1,7 @@
+{
+  "samples": [
+    { "source": "edge", "tick": 110, "epoch": "boot-duo", "total": 11000, "bad": 160 },
+    { "source": "edge", "tick": 120, "epoch": "boot-duo", "total": 12000, "bad": 280 },
+    { "source": "edge", "tick": 130, "epoch": "boot-duo", "total": 13000, "bad": 430 }
+  ]
+}

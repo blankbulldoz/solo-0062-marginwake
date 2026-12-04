@@ -20,4 +20,6 @@ def load(service):
         raise Problem('样例工作区标识已被不同的契约使用', 409)
     service.append(workspace, example('base-readings'))
     service.append(workspace, example('late-readings'))
+    from .reservation_story import seed_demo_scenario
+    seed_demo_scenario(service)
     return workspace

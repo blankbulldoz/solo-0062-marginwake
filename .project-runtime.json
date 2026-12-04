@@ -54,6 +54,10 @@
     {
       "workflow_id": "verify",
       "command": "python3 -m marginwake --check=verify"
+    },
+    {
+      "workflow_id": "reservation",
+      "command": "python3 -m marginwake --check=reservation"
     }
   ]
 }

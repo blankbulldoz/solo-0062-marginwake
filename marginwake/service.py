@@ -1,4 +1,4 @@
-from . import compare, evidence, readings, trace, workspaces
+from . import compare, evidence, readings, reservations, trace, workspaces
 from .contract import normalize_contract
 from .database import Database
 from .errors import Problem
@@ -73,6 +73,52 @@ class Service:
             contract, current = workspaces.get(conn, workspace)
             evidence.validate(packet, workspace, current)
             return evidence.confirm(packet, self._compute(conn, contract, packet['revision'], packet['end']))
+
+    # -- 预算预占台账 -------------------------------------------------------
+
+    def reservation_ledger(self, workspace):
+        with self.db.session() as conn:
+            workspaces.get(conn, workspace)
+            return reservations.ledger_view(conn, workspace)
+
+    def reservation_change(self, workspace, change_ref):
+        with self.db.session() as conn:
+            workspaces.get(conn, workspace)
+            view = reservations.change_view(conn, workspace, change_ref)
+            if view is None:
+                raise Problem(f'预占变更不存在：{change_ref}', 404,
+                              details={'code': 'change_not_found', 'change_ref': change_ref})
+            return view
+
+    def register_reservation_target(self, workspace, body):
+        with self.db.session(write=True) as conn:
+            contract, current = workspaces.get(conn, workspace)
+            return reservations.register_target(conn, contract, workspace, body, current)
+
+    def publish_reservation_water(self, workspace, target_id, body):
+        with self.db.session(write=True) as conn:
+            contract, current = workspaces.get(conn, workspace)
+            return reservations.publish_water(conn, contract, workspace, target_id, body, current)
+
+    def plan_reservation(self, workspace, body):
+        with self.db.session() as conn:
+            workspaces.get(conn, workspace)
+            return reservations.plan(conn, workspace, body)
+
+    def apply_reservation(self, workspace, body):
+        with self.db.session(write=True) as conn:
+            workspaces.get(conn, workspace)
+            decision = reservations.apply(conn, workspace, body)
+        if decision['status'] == 409:
+            report = decision['body']
+            raise Problem(report['error'], 409,
+                          details={key: value for key, value in report.items() if key != 'error'})
+        return decision['body']
+
+    def settle_reservation(self, workspace, change_ref, action, body):
+        with self.db.session(write=True) as conn:
+            workspaces.get(conn, workspace)
+            return reservations.settle(conn, workspace, change_ref, action, body)
 
     @staticmethod
     def _compute(conn, contract, revision, end):

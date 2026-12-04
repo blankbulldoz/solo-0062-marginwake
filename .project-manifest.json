@@ -117,6 +117,24 @@
       ]
     },
     {
+      "id": "reservation",
+      "name": "预算预占台账",
+      "paths": [
+        "marginwake/reservations.py",
+        "marginwake/reservation_story.py",
+        "marginwake/routes.py",
+        "marginwake/service.py",
+        "marginwake/database.py",
+        "web/reservations.js"
+      ],
+      "responsibility": "多目标可信余量共享、整笔原子预占、变更号幂等找回、撤回与确认消耗、新水位交错裁决",
+      "owned_facts": "目标水位快照、变更号首次结果、预占行状态与事件提交全序",
+      "consumers": [
+        "application",
+        "screen"
+      ]
+    },
+    {
       "id": "application",
       "name": "值守用例",
       "paths": [
@@ -347,6 +365,29 @@
         "assessment"
       ],
       "verification": "python3 -m marginwake --check=verify"
+    },
+    {
+      "id": "reservation",
+      "name": "多目标预算预占与结算",
+      "entry": "POST /workspaces/{id}/reservations",
+      "success": "整笔占齐返回变更收据，或同号幂等找回首次结果",
+      "failure": "任一目标在当前水位不足或待核时整笔拒绝并逐目标定位水位与缺口",
+      "steps": [
+        "登记多个已有目标并发布可信余量水位（显式快照或按核算引擎评估）",
+        "一个变更携带多个目标的坏请求额度，在单个写事务内按同一可信余量共享判定",
+        "被挡时返回目标、水位序/观测版/结束分钟、余量、已占、申请与缺口",
+        "变更组整笔撤回释放或确认消耗转出，事件序列记录提交全序",
+        "新观测水位降级后，既有排期保持可结算，新申请按最新水位裁决"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "reservation",
+        "storage",
+        "assessment",
+        "screen"
+      ],
+      "verification": "python3 -m marginwake --check=reservation"
     }
   ],
   "complexity": {

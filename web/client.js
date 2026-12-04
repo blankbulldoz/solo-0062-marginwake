@@ -11,7 +11,12 @@ export async function request(path, body) {
   };
   const response = await fetch(path, options);
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || '请求失败');
+  if (!response.ok) {
+    const error = new Error(data.error || '请求失败');
+    error.payload = data;
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 

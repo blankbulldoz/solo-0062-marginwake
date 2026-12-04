@@ -50,3 +50,79 @@ th { color: #395b4e; background: #e2eee6; position: sticky; top: 0; }
   .source-row { grid-template-columns: minmax(90px, .4fr) 1fr; }
   .source-row output { grid-column: 2; padding-bottom: 5px; }
 }
+
+/* 预算预占台账 */
+.reservation { margin-top: 13px; }
+.reservation.is-busy { opacity: .72; }
+.reservation.is-busy button { pointer-events: none; }
+.res-message { margin: 12px 19px 0; border: 1px solid #aac4b4; border-left: 4px solid var(--accent); padding: 10px 13px; background: #f2faf2; overflow-wrap: anywhere; }
+.res-message[data-tone=bad] { border-color: #b85c42; background: #fff1eb; color: #783422; }
+.res-message p { font-size: 13px; line-height: 1.6; }
+.block-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.block-item { border: 1px solid #e3c3b4; background: #fff6f1; border-radius: 5px; padding: 9px 12px; }
+.block-item.block-target_pending { border-color: #e0c99a; background: #fff8eb; }
+.block-item.block-unknown_target { border-color: #c9d2ce; background: #f4f7f5; }
+.block-item strong { font-size: 13px; margin-right: 8px; }
+.block-water, .block-nums, .block-msg { font-size: 12px; line-height: 1.6; color: var(--muted); margin-top: 3px; }
+.block-msg { color: #783422; }
+.block-target_pending .block-msg { color: #8a5d1f; }
+.res-body { padding-bottom: 6px; }
+.res-overview { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; padding: 15px 19px 4px; }
+.res-targets h3, .res-changes h3 { margin-bottom: 9px; font-size: 14px; color: #245749; }
+.reservation table { white-space: normal; min-width: 640px; }
+.reservation th, .reservation td { vertical-align: top; }
+.res-empty { color: var(--muted); font-size: 12px; padding: 8px 2px; }
+.res-empty-cell { color: var(--muted); }
+.mono-sub { font: 11px/1.55 var(--mono); color: var(--muted); }
+.basis-sub { font-size: 11px; line-height: 1.5; color: var(--muted); margin-top: 3px; }
+.water-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.num-cell { font-family: var(--mono); text-align: right; white-space: nowrap; font-weight: 600; }
+.num-held { color: #27506e; font-weight: 800; }
+.num-consumed { color: #2c5a45; font-weight: 800; }
+.num-released { color: #5a6b66; }
+.num-over { color: #a23a24; font-weight: 800; }
+.num-zero { color: #8a5d1f; }
+.num-muted { color: var(--muted); font-weight: 500; }
+.change-list { display: grid; gap: 8px; max-height: 430px; overflow: auto; padding-right: 4px; }
+.change-card { border: 1px solid var(--line); border-radius: 5px; padding: 9px 12px; background: #fff; }
+.change-card.change-held { border-left: 4px solid #4a7aa8; }
+.change-card.change-consumed { border-left: 4px solid #367e68; }
+.change-card.change-released { border-left: 4px solid #9aa8a2; }
+.change-card.change-rejected { border-left: 4px solid #ad4e36; background: #fdf7f4; }
+.change-card header { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.change-card header > div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.change-actions { display: flex; gap: 6px; }
+.change-actions button { min-height: 30px; padding: 3px 11px; font-size: 12px; }
+.change-items { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.change-items li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; line-height: 1.5; }
+.res-forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); margin-top: 12px; }
+.res-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 12px; align-items: end; padding: 15px 19px; border-right: 1px solid var(--line); }
+.res-form:last-child { border-right: 0; }
+.res-form h3 { grid-column: 1 / -1; font-size: 14px; color: #245749; }
+.res-form .res-basis { grid-column: span 2; }
+#reservation-apply-form { grid-template-columns: minmax(150px, .7fr) minmax(0, 1fr); }
+#reservation-apply-form > label { max-width: 280px; }
+#item-rows { grid-column: 1 / -1; display: grid; gap: 8px; }
+.item-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px auto; gap: 10px; align-items: end; }
+.item-row select { max-width: none; width: 100%; }
+.item-actions { grid-column: 1 / -1; display: flex; gap: 10px; justify-content: flex-end; }
+.res-form button[type=submit] { justify-self: start; }
+.res-events { border-top: 1px solid var(--line); padding: 12px 19px 16px; }
+.res-events summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #245749; }
+.event-list { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; max-height: 220px; overflow: auto; font-size: 12px; }
+.event-list li { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip[data-state=held] { background: #e3edf6; color: #27506e; }
+.chip[data-state=consumed] { background: #dcefe2; color: #185442; }
+.chip[data-state=released] { background: #eceff0; color: #5a6b66; }
+.chip[data-state=rejected], .chip[data-state=target_exhausted], .chip[data-state=quota_exceeded] { background: #f3ded6; color: #7f3828; }
+.chip[data-state=pending], .chip[data-state=target_pending] { background: #f6e8cf; color: #8a5d1f; }
+.chip[data-state=trusted] { background: #dcefe2; color: #185442; }
+@media (max-width: 1080px) {
+  .res-overview { grid-template-columns: 1fr; }
+  .res-forms { grid-template-columns: 1fr; }
+  .res-form { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .item-row { grid-template-columns: 1fr; }
+  .res-form .res-basis { grid-column: 1 / -1; }
+}

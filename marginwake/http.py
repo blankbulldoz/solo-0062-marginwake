@@ -40,7 +40,12 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 raise Problem('入口不存在', 404)
         except Problem as exc:
-            self.json_response(exc.status, {'error': str(exc)})
+            body = {'error': str(exc)}
+            if isinstance(exc.details, dict):
+                for key, value in exc.details.items():
+                    if key != 'error':
+                        body[key] = value
+            self.json_response(exc.status, body)
         except (ValueError, TimeoutError):
             self.json_response(400, {'error': '请求格式错误或读取超时'})
         except sqlite3.OperationalError as exc:

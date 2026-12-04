@@ -34,8 +34,10 @@ def endpoint():
                     reply = exc
                 with reply:
                     result = reply.read()
-                    require(reply.status == expected, f'期望 HTTP {expected}，实际 {reply.status}：{result[:160]!r}')
-                    return json.loads(result) if reply.headers.get_content_type() == 'application/json' else result
+                    if expected is not None:
+                        require(reply.status == expected, f'期望 HTTP {expected}，实际 {reply.status}：{result[:160]!r}')
+                    parsed = json.loads(result) if reply.headers.get_content_type() == 'application/json' else result
+                    return (reply.status, parsed) if expected is None else parsed
 
             try:
                 yield call
@@ -157,8 +159,14 @@ def verify(call):
     call(WS + '/verify', downloaded, 409)
 
 
+def reservation(call):
+    from . import reservation_story
+    reservation_story.play(call, emit=lambda *_args: None)
+
+
 CHECKS = {function.__name__: function for function in
-          (register, ingest, coverage, budget, burn, compare, preview, seal, trace, verify)}
+          (register, ingest, coverage, budget, burn, compare, preview, seal, trace, verify,
+           reservation)}
 
 
 def run(name):

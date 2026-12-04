@@ -1,0 +1,21 @@
+{
+  "id": "duo-margin",
+  "title": "双发布组共享余量 · 预占复演",
+  "policy": {
+    "slo_ppm": 990000,
+    "budget_window": 100,
+    "short_window": 10,
+    "long_window": 30,
+    "min_requests": 1,
+    "burn_milli": 2000,
+    "max_gap": 10
+  },
+  "sources": [
+    {
+      "id": "edge",
+      "label": "共享入口网关",
+      "roster": [[0, 200]]
+    }
+  ],
+  "exemptions": []
+}

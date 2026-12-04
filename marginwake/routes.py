@@ -40,6 +40,21 @@ def handle_route(service, method, path, query, body=None):
             return service.seal(workspace, body), 201, None
         if action == 'verify':
             return service.verify(workspace, body), 200, None
+        if action == 'reservations':
+            return service.apply_reservation(workspace, body), 201, None
+        if action == 'reservations/plan':
+            return service.plan_reservation(workspace, body), 200, None
+        if action == 'reservation-targets':
+            return service.register_reservation_target(workspace, body), 201, None
+        if action and action.startswith('reservation-targets/') and action.endswith('/water'):
+            target_id = action[len('reservation-targets/'):-len('/water')]
+            return service.publish_reservation_water(workspace, target_id, body), 200, None
+        if action and action.startswith('reservations/'):
+            rest = action[len('reservations/'):]
+            if '/' in rest:
+                change_ref, operation = rest.split('/', 1)
+                if operation in ('withdraw', 'confirm'):
+                    return service.settle_reservation(workspace, change_ref, operation, body or {}), 200, None
     if method == 'GET':
         if action is None:
             return service.details(workspace), 200, None
@@ -47,6 +62,11 @@ def handle_route(service, method, path, query, body=None):
             return service.assessment(workspace, **query_values(query, ('end',), ('revision',))), 200, None
         if action == 'contrast':
             return service.contrast(workspace, **query_values(query, ('end', 'origin', 'target'))), 200, None
+        if action == 'reservations':
+            return service.reservation_ledger(workspace), 200, None
+        if action and action.startswith('reservations/') and '/' not in action[len('reservations/'):]:
+            change_ref = action[len('reservations/'):]
+            return service.reservation_change(workspace, change_ref), 200, None
         if action and action.startswith('trace/'):
             params = query_values(query, ('end',), ('revision',))
             return service.explain(workspace, source=action.removeprefix('trace/'), **params), 200, None

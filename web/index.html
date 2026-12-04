@@ -58,6 +58,58 @@
         </form><div id="evidence-list"></div>
       </section>
     </div>
+    <section id="reservation-panel" class="sheet reservation" aria-labelledby="reservation-title">
+      <div class="sheet-head">
+        <div><h2 id="reservation-title">预算预占台账</h2>
+          <p class="section-note">一个变更可对多个已有目标申请坏请求额度；同一目标的预占共享同一份可信余量，整笔要么占齐要么拒绝。</p></div>
+        <button class="metal" id="reservation-refresh" type="button">刷新台账</button>
+      </div>
+      <div id="reservation-message" class="res-message" role="status" aria-live="polite" hidden></div>
+      <div class="res-body">
+        <div class="res-overview">
+          <section class="res-targets" aria-labelledby="res-targets-title">
+            <h3 id="res-targets-title">目标水位与余量</h3>
+            <div class="table-scroll">
+              <table id="target-table">
+                <thead><tr><th>目标</th><th>当前水位</th><th>可信余量</th><th>预占中·可撤回</th><th>已消耗</th><th>已撤回</th><th>尚余</th></tr></thead>
+                <tbody id="target-rows"><tr><td colspan="7" class="res-empty">选择工作区后加载台账</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="res-changes" aria-labelledby="res-changes-title">
+            <h3 id="res-changes-title">变更预占与结算</h3>
+            <div id="change-list" class="change-list"><p class="res-empty">暂无变更</p></div>
+          </section>
+        </div>
+        <div class="res-forms">
+          <form id="reservation-apply-form" class="res-form" autocomplete="off">
+            <h3>申请预占（整笔原子）</h3>
+            <label>变更编号<input name="change_ref" placeholder="如 CHG-RELEASE-A" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,63}" maxlength="64" required></label>
+            <div id="item-rows" class="item-rows"></div>
+            <div class="item-actions"><button type="button" class="metal" id="add-item">+ 增加目标</button><button type="submit" class="dark">提交预占</button></div>
+          </form>
+          <form id="target-register-form" class="res-form" autocomplete="off">
+            <h3>登记目标 / 首份可信水位</h3>
+            <label>目标标识<input name="target_id" placeholder="如 pay-api" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,63}" maxlength="64" required></label>
+            <label>目标名称<input name="label" placeholder="如 支付链路目标" maxlength="96" required></label>
+            <label>观测水位<input name="revision" type="number" min="0" value="1" required></label>
+            <label>可信坏请求额度<input name="margin" type="number" min="0" max="1000000000000" value="100" required></label>
+            <label class="res-basis">依据说明<input name="basis" placeholder="可选：余量来源与水位依据" maxlength="200"></label>
+            <button type="submit" class="dark">登记目标</button>
+          </form>
+          <form id="water-form" class="res-form" autocomplete="off">
+            <h3>发布新水位</h3>
+            <label>目标<select name="target_id" id="water-target" required></select></label>
+            <label>观测水位<input name="revision" type="number" min="0" value="2" required></label>
+            <label>可信余量<input name="margin" type="number" min="0" value="0" required></label>
+            <label>水位状态<select name="state"><option value="trusted">trusted · 余量可信</option><option value="pending">pending · 待核</option><option value="insufficient">insufficient · 额度不足</option></select></label>
+            <label class="res-basis">依据说明<input name="basis" placeholder="可选：新观测结论" maxlength="200"></label>
+            <button type="submit" class="metal">发布水位</button>
+          </form>
+        </div>
+        <details class="res-events"><summary>事件序列（提交全序）</summary><ol id="event-list" class="event-list"></ol></details>
+      </div>
+    </section>
   </div>
 </main>
 </body>

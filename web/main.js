@@ -3,6 +3,7 @@ import { readFile, request, workspacePath } from './client.js';
 import { showCoverage, showTrace } from './coverage.js';
 import { node, stateName } from './elements.js';
 import { showContrast, showEvidence } from './records.js';
+import { initReservationPanel, refreshReservations } from './reservations.js';
 
 const assessment = document.querySelector('#assessment-form');
 const workspace = document.querySelector('#workspace');
@@ -79,6 +80,7 @@ async function setup() {
   contrast.elements.origin.value = Math.max(0, details.revision - 1);
   contrast.elements.target.value = Math.max(1, details.revision);
   await assess();
+  await refreshReservations(() => workspace.value);
 }
 
 async function assess() {
@@ -161,4 +163,5 @@ document.querySelector('#import-form').addEventListener('submit', run(async even
   intake.hidden = true;
   document.querySelector('#import-toggle').setAttribute('aria-expanded', 'false');
 }));
+initReservationPanel(() => workspace.value);
 run(() => selectWorkspace())();

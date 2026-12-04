@@ -27,6 +27,70 @@ CREATE TABLE IF NOT EXISTS release_evidence (
     PRIMARY KEY (workspace, id),
     UNIQUE (workspace, change_ref, end_tick, revision)
 );
+CREATE TABLE IF NOT EXISTS reservation_target (
+    workspace TEXT NOT NULL REFERENCES workspace(id),
+    target_id TEXT NOT NULL,
+    label TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    end_tick INTEGER,
+    revision INTEGER NOT NULL,
+    water_seq INTEGER NOT NULL,
+    margin INTEGER NOT NULL,
+    state TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT '{}',
+    basis TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (workspace, target_id)
+);
+CREATE TABLE IF NOT EXISTS reservation_water (
+    workspace TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    target_id TEXT NOT NULL,
+    revision INTEGER NOT NULL,
+    end_tick INTEGER,
+    margin INTEGER NOT NULL,
+    state TEXT NOT NULL,
+    detail TEXT NOT NULL,
+    basis TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (workspace, target_id, seq)
+);
+CREATE TABLE IF NOT EXISTS reservation_change (
+    workspace TEXT NOT NULL REFERENCES workspace(id),
+    change_ref TEXT NOT NULL,
+    status TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    request TEXT NOT NULL,
+    outcome TEXT NOT NULL,
+    http_status INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    PRIMARY KEY (workspace, change_ref)
+);
+CREATE TABLE IF NOT EXISTS reservation_line (
+    workspace TEXT NOT NULL,
+    change_ref TEXT NOT NULL,
+    target_id TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    water_seq INTEGER NOT NULL,
+    revision INTEGER NOT NULL,
+    margin_at_grant INTEGER NOT NULL,
+    held_before INTEGER NOT NULL,
+    decided_at INTEGER NOT NULL,
+    settled_at INTEGER,
+    settle_action TEXT,
+    PRIMARY KEY (workspace, change_ref, target_id)
+);
+CREATE TABLE IF NOT EXISTS reservation_event (
+    workspace TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    change_ref TEXT,
+    target_id TEXT,
+    action TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT '{}',
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (workspace, seq)
+);
 '''
 
 
