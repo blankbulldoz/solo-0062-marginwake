@@ -1,0 +1,46 @@
+{
+  "id": "ferry",
+  "title": "芦洲渡口 · HTTP 可用性",
+  "policy": {
+    "slo_ppm": 990000,
+    "budget_window": 60,
+    "short_window": 10,
+    "long_window": 30,
+    "min_requests": 100,
+    "burn_milli": 2000,
+    "max_gap": 10
+  },
+  "sources": [
+    {
+      "id": "north",
+      "label": "北岸趸船",
+      "roster": [
+        [
+          0,
+          240
+        ]
+      ]
+    },
+    {
+      "id": "south",
+      "label": "南岸趸船",
+      "roster": [
+        [
+          0,
+          240
+        ]
+      ]
+    }
+  ],
+  "exemptions": [
+    {
+      "id": "north-pump",
+      "source": "north",
+      "span": [
+        40,
+        45
+      ],
+      "reason": "北岸泵房计划检修（原维护单）"
+    }
+  ]
+}

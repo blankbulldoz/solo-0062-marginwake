@@ -58,6 +58,33 @@
         </form><div id="evidence-list"></div>
       </section>
     </div>
+    <section class="sheet pad" aria-labelledby="caliber-title">
+      <h2 id="caliber-title">豁免修订与口径对照</h2>
+      <p class="section-note">先草拟、预演并确认一份指定来源与时间的豁免修订，再用两个维护口径 × 两个观测水位打开同一结束分钟，分辨变化来自观测、豁免还是两者共同。已封存凭证始终按签发当时的口径与水位复算。</p>
+      <div class="caliber-grid">
+        <div>
+          <h3>草拟修订</h3>
+          <div id="draft-rows"></div>
+          <div class="draft-actions">
+            <button id="draft-add" type="button" class="metal">添加豁免</button>
+            <label>修订说明<input id="draft-note" maxlength="96" placeholder="如 维护单更正：补记东岸检修段"></label>
+            <button id="draft-preview" type="button" class="metal">预演</button>
+            <button id="draft-confirm" type="button" class="dark">确认修订</button>
+          </div>
+        </div>
+        <form id="cross-form" class="cross-form">
+          <h3>交叉对照</h3>
+          <div class="cross-fields">
+            <label>起始水位<input name="origin" type="number" min="0" required></label>
+            <label>对照水位<input name="target" type="number" min="0" required></label>
+            <label>起始口径<select name="origin_caliber" required></select></label>
+            <label>对照口径<select name="target_caliber" required></select></label>
+            <button class="metal">打开对照</button>
+          </div>
+        </form>
+      </div>
+      <div id="cross-result"></div>
+    </section>
   </div>
 </main>
 </body>

@@ -25,9 +25,12 @@ def integer(value, field, low=0, high=MAX_TICK):
     return value
 
 
-def object_with(value, fields, context):
-    if not isinstance(value, dict) or set(value) != set(fields.split()):
-        raise Problem(f'{context}字段应为：{fields}')
+def object_with(value, fields, context, optional=''):
+    required = set(fields.split())
+    allowed = required | set(optional.split())
+    if not isinstance(value, dict) or not required <= set(value) <= allowed:
+        suffix = f'，可选：{optional}' if optional else ''
+        raise Problem(f'{context}字段应为：{fields}{suffix}')
     return value
 
 

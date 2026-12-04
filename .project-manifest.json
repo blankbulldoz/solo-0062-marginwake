@@ -28,6 +28,7 @@
         "marginwake/contract.py",
         "marginwake/policy.py",
         "marginwake/roster.py",
+        "marginwake/exemptions.py",
         "marginwake/intervals.py"
       ],
       "responsibility": "契约与参与范围",
@@ -141,6 +142,7 @@
         "web/assessment.js",
         "web/client.js",
         "web/coverage.js",
+        "web/draft.js",
         "web/elements.js",
         "web/records.js",
         "web/layout.css",
@@ -347,6 +349,46 @@
         "assessment"
       ],
       "verification": "python3 -m marginwake --check=verify"
+    },
+    {
+      "id": "revision",
+      "name": "草拟、预演并确认豁免修订",
+      "entry": "POST /workspaces/{id}/exemptions",
+      "success": "递增维护口径与幂等回执",
+      "failure": "基准口径过期或豁免集无效时拒绝",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "以完整豁免集预演两个水位下的对照，确认后生成新口径，旧凭证仍按签发口径复算"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "contracts",
+        "storage",
+        "assessment",
+        "evidence"
+      ],
+      "verification": "python3 -m marginwake --check=revision"
+    },
+    {
+      "id": "interact",
+      "name": "分辨水位与口径的共同作用",
+      "entry": "GET /workspaces/{id}/contrast",
+      "success": "四组合归因与解释",
+      "failure": "口径不成对或水位倒序明确提示",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "同一结束分钟比较两个水位与两个口径，按观测、豁免或共同归因并解释归零与切开"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "coverage",
+        "contracts",
+        "assessment"
+      ],
+      "verification": "python3 -m marginwake --check=interact"
     }
   ],
   "complexity": {

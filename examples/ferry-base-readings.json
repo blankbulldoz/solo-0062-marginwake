@@ -1,0 +1,326 @@
+{
+  "samples": [
+    {
+      "source": "north",
+      "tick": 0,
+      "epoch": "boot-a",
+      "total": 0,
+      "bad": 0
+    },
+    {
+      "source": "north",
+      "tick": 5,
+      "epoch": "boot-a",
+      "total": 400,
+      "bad": 2
+    },
+    {
+      "source": "north",
+      "tick": 10,
+      "epoch": "boot-a",
+      "total": 800,
+      "bad": 4
+    },
+    {
+      "source": "north",
+      "tick": 15,
+      "epoch": "boot-a",
+      "total": 1200,
+      "bad": 6
+    },
+    {
+      "source": "north",
+      "tick": 20,
+      "epoch": "boot-a",
+      "total": 1600,
+      "bad": 8
+    },
+    {
+      "source": "north",
+      "tick": 35,
+      "epoch": "boot-a",
+      "total": 2800,
+      "bad": 14
+    },
+    {
+      "source": "north",
+      "tick": 40,
+      "epoch": "boot-a",
+      "total": 3200,
+      "bad": 16
+    },
+    {
+      "source": "north",
+      "tick": 55,
+      "epoch": "boot-a",
+      "total": 4400,
+      "bad": 22
+    },
+    {
+      "source": "north",
+      "tick": 60,
+      "epoch": "boot-a",
+      "total": 4800,
+      "bad": 24
+    },
+    {
+      "source": "north",
+      "tick": 65,
+      "epoch": "boot-a",
+      "total": 5200,
+      "bad": 26
+    },
+    {
+      "source": "north",
+      "tick": 70,
+      "epoch": "boot-a",
+      "total": 5600,
+      "bad": 28
+    },
+    {
+      "source": "north",
+      "tick": 75,
+      "epoch": "boot-a",
+      "total": 6000,
+      "bad": 30
+    },
+    {
+      "source": "north",
+      "tick": 80,
+      "epoch": "boot-a",
+      "total": 6400,
+      "bad": 32
+    },
+    {
+      "source": "north",
+      "tick": 85,
+      "epoch": "boot-a",
+      "total": 6800,
+      "bad": 34
+    },
+    {
+      "source": "north",
+      "tick": 90,
+      "epoch": "boot-a",
+      "total": 7200,
+      "bad": 36
+    },
+    {
+      "source": "north",
+      "tick": 95,
+      "epoch": "boot-a",
+      "total": 7600,
+      "bad": 38
+    },
+    {
+      "source": "north",
+      "tick": 100,
+      "epoch": "boot-a",
+      "total": 8000,
+      "bad": 40
+    },
+    {
+      "source": "north",
+      "tick": 105,
+      "epoch": "boot-a",
+      "total": 8400,
+      "bad": 42
+    },
+    {
+      "source": "north",
+      "tick": 110,
+      "epoch": "boot-a",
+      "total": 8800,
+      "bad": 44
+    },
+    {
+      "source": "north",
+      "tick": 115,
+      "epoch": "boot-a",
+      "total": 9200,
+      "bad": 46
+    },
+    {
+      "source": "north",
+      "tick": 120,
+      "epoch": "boot-a",
+      "total": 9600,
+      "bad": 48
+    },
+    {
+      "source": "south",
+      "tick": 0,
+      "epoch": "boot-a",
+      "total": 0,
+      "bad": 0
+    },
+    {
+      "source": "south",
+      "tick": 5,
+      "epoch": "boot-a",
+      "total": 300,
+      "bad": 1
+    },
+    {
+      "source": "south",
+      "tick": 10,
+      "epoch": "boot-a",
+      "total": 600,
+      "bad": 2
+    },
+    {
+      "source": "south",
+      "tick": 15,
+      "epoch": "boot-a",
+      "total": 900,
+      "bad": 3
+    },
+    {
+      "source": "south",
+      "tick": 20,
+      "epoch": "boot-a",
+      "total": 1200,
+      "bad": 4
+    },
+    {
+      "source": "south",
+      "tick": 25,
+      "epoch": "boot-a",
+      "total": 1500,
+      "bad": 5
+    },
+    {
+      "source": "south",
+      "tick": 30,
+      "epoch": "boot-a",
+      "total": 1800,
+      "bad": 6
+    },
+    {
+      "source": "south",
+      "tick": 35,
+      "epoch": "boot-a",
+      "total": 2100,
+      "bad": 7
+    },
+    {
+      "source": "south",
+      "tick": 40,
+      "epoch": "boot-a",
+      "total": 2400,
+      "bad": 8
+    },
+    {
+      "source": "south",
+      "tick": 45,
+      "epoch": "boot-a",
+      "total": 2700,
+      "bad": 9
+    },
+    {
+      "source": "south",
+      "tick": 50,
+      "epoch": "boot-a",
+      "total": 3000,
+      "bad": 10
+    },
+    {
+      "source": "south",
+      "tick": 55,
+      "epoch": "boot-a",
+      "total": 3300,
+      "bad": 11
+    },
+    {
+      "source": "south",
+      "tick": 60,
+      "epoch": "boot-a",
+      "total": 3600,
+      "bad": 12
+    },
+    {
+      "source": "south",
+      "tick": 65,
+      "epoch": "boot-a",
+      "total": 3900,
+      "bad": 13
+    },
+    {
+      "source": "south",
+      "tick": 70,
+      "epoch": "boot-a",
+      "total": 4200,
+      "bad": 14
+    },
+    {
+      "source": "south",
+      "tick": 75,
+      "epoch": "boot-a",
+      "total": 4500,
+      "bad": 15
+    },
+    {
+      "source": "south",
+      "tick": 80,
+      "epoch": "boot-a",
+      "total": 4800,
+      "bad": 16
+    },
+    {
+      "source": "south",
+      "tick": 85,
+      "epoch": "boot-a",
+      "total": 5100,
+      "bad": 17
+    },
+    {
+      "source": "south",
+      "tick": 90,
+      "epoch": "boot-a",
+      "total": 5400,
+      "bad": 18
+    },
+    {
+      "source": "south",
+      "tick": 95,
+      "epoch": "boot-a",
+      "total": 5700,
+      "bad": 19
+    },
+    {
+      "source": "south",
+      "tick": 100,
+      "epoch": "boot-a",
+      "total": 6000,
+      "bad": 20
+    },
+    {
+      "source": "south",
+      "tick": 105,
+      "epoch": "boot-a",
+      "total": 6300,
+      "bad": 21
+    },
+    {
+      "source": "south",
+      "tick": 110,
+      "epoch": "boot-a",
+      "total": 6600,
+      "bad": 22
+    },
+    {
+      "source": "south",
+      "tick": 115,
+      "epoch": "boot-a",
+      "total": 6900,
+      "bad": 23
+    },
+    {
+      "source": "south",
+      "tick": 120,
+      "epoch": "boot-a",
+      "total": 7200,
+      "bad": 24
+    }
+  ]
+}

@@ -157,8 +157,78 @@ def verify(call):
     call(WS + '/verify', downloaded, 409)
 
 
+def facet(result, identifier):
+    return next(item for item in result['facets'] if item['id'] == identifier)
+
+
+def revision(call):
+    ready(call)
+    sealed = call(WS + '/evidence', {'change_ref': 'CHG-780', 'end': 60, 'revision': 2}, 201)
+    require(sealed['caliber'] == 0, '新凭证应记录签发时的维护口径')
+    draft = example('stonebridge')['exemptions'] + [
+        {'id': 'east-25-40', 'source': 'east', 'span': [25, 40], 'reason': '维护单更正：补记东岸检修段'}]
+    preview = call(WS + '/exemptions/preview', {'end': 60, 'origin': 1, 'target': 2, 'exemptions': draft})
+    states = {name: cell['gate']['state'] for name, cell in preview['cells'].items()}
+    require(states == {'base': 'review', 'observation': 'allow', 'caliber': 'allow', 'both': 'allow'},
+            '预演应显示观测或豁免各自都足以翻转准入')
+    require(preview['draft'] and facet(preview, 'gate')['kind'] == 'either', '准入归因应为任一即可')
+    note = '维护单更正：补记东岸 [25, 40)'
+    first = call(WS + '/exemptions', {'base': 0, 'note': note, 'exemptions': draft}, 201)
+    require(first['caliber'] == 1 and first['created'], '首次确认应生成口径 1')
+    again = call(WS + '/exemptions', {'base': 0, 'note': note, 'exemptions': draft}, 201)
+    require(again['caliber'] == 1 and not again['created'], '重复确认应幂等返回原口径')
+    changed = draft + [{'id': 'west-60-65', 'source': 'west', 'span': [60, 65], 'reason': '另一段检修'}]
+    call(WS + '/exemptions', {'base': 0, 'note': '过期草案', 'exemptions': changed}, 409)
+    cross = call(WS + '/contrast?end=60&origin=1&target=2&origin_caliber=0&target_caliber=1')
+    require(facet(cross, 'gate')['kind'] == 'either', '交叉对照应保留任一即可归因')
+    require(facet(cross, 'required:east')['kind'] == 'caliber', '参与量变化应归因豁免')
+    require(facet(cross, 'covered:east')['kind'] == 'mixed', '被豁免的补齐段应显示复合变化')
+    require(any('复算' in item for item in cross['notes']), '对照应说明与已有凭证的关系')
+    require(cross['evidence'][0]['caliber'] == 0, '对照中的凭证应保留签发口径')
+    require(call(WS + '/verify', sealed)['valid'], '旧凭证应按签发时的口径与水位复算')
+    renewed = call(WS + '/evidence', {'change_ref': 'CHG-780', 'end': 60, 'revision': 2}, 201)
+    require(renewed['caliber'] == 1 and renewed['id'] != sealed['id'], '同一请求在新口径下应另立凭证')
+    require(call(WS + '/verify', renewed)['valid'], '新口径凭证应可复算')
+    legacy = call(WS + '/contrast?end=60&origin=1&target=2')
+    require(legacy['coverage_changes']['east']['gained'] == [], '现有对照在新口径下不再显示已豁免缺口')
+    pair = (call(WS + '/assessment?end=60&revision=2&caliber=0'),
+            call(WS + '/assessment?end=60&revision=2&caliber=1'))
+    remains = tuple(item['windows']['budget']['remaining_low'] for item in pair)
+    require(remains == (35, 29), f'维护口径应改变预算余量：{remains}')
+    zero = call(WS + '/exemptions/preview', {'end': 60, 'origin': 1, 'target': 2, 'exemptions': [
+        {'id': 'east-all', 'source': 'east', 'span': [0, 60], 'reason': '全段停考'},
+        {'id': 'west-all', 'source': 'west', 'span': [0, 60], 'reason': '全段停考'}]})
+    require(zero['cells']['caliber']['windows']['budget']['status'] == 'outside', '全部豁免应使预算窗无参与')
+    require(any('参与量归零' in item for item in zero['notes']), '对照应解释参与量归零')
+    split = call(WS + '/exemptions/preview', {'end': 60, 'origin': 1, 'target': 2, 'exemptions': [
+        *example('stonebridge')['exemptions'],
+        {'id': 'east-33-44', 'source': 'east', 'span': [33, 44], 'reason': '部分段检修'}]})
+    require(any('切开' in item for item in split['notes']), '对照应解释豁免切开差量')
+
+
+def interact(call):
+    call('', example('ferry'), 201)
+    require(call('/ferry/samples', example('ferry-base-readings'))['revision'] == 1, '渡口应建立初始水位')
+    require(call('/ferry/samples', example('ferry-late-readings'))['revision'] == 2, '渡口应建立补采水位')
+    draft = [{'id': 'north-40-55', 'source': 'north', 'span': [40, 55], 'reason': '维护单更正：补记北岸检修段'}]
+    preview = call('/ferry/exemptions/preview', {'end': 60, 'origin': 1, 'target': 2, 'exemptions': draft})
+    states = {name: cell['gate']['state'] for name, cell in preview['cells'].items()}
+    require(states == {'base': 'review', 'observation': 'review', 'caliber': 'review', 'both': 'allow'},
+            '仅观测与豁免共同作用才应翻转准入')
+    require(facet(preview, 'gate')['kind'] == 'joint', '准入归因应为共同才现')
+    require(facet(preview, 'covered:north')['kind'] == 'observation', '覆盖增长应归因观测')
+    require(facet(preview, 'required:north')['kind'] == 'caliber', '参与量下降应归因豁免')
+    require(facet(preview, 'burn')['kind'] == 'caliber', '燃烧转清除应归因豁免')
+    call('/ferry/exemptions', {'base': 0, 'note': '维护单更正：补记北岸 [40, 55)', 'exemptions': draft}, 201)
+    cross = call('/ferry/contrast?end=60&origin=1&target=2&origin_caliber=0&target_caliber=1')
+    require(facet(cross, 'gate')['kind'] == 'joint', '确认后对照应复演共同才现')
+    legacy = call('/ferry/contrast?end=60&origin=1&target=2')
+    require(legacy['coverage_changes']['north']['gained'] == [[20, 35]], '现有对照应显示补采覆盖')
+
+
 CHECKS = {function.__name__: function for function in
-          (register, ingest, coverage, budget, burn, compare, preview, seal, trace, verify)}
+          (register, ingest, coverage, budget, burn, compare, preview, seal, trace, verify,
+           revision, interact)}
 
 
 def run(name):
