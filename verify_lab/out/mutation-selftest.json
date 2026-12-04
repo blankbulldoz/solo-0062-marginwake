@@ -1,0 +1,50 @@
+{
+  "clue_paths": [
+    "/workspace/verify_lab/out/clues/CLUE-MUTATION-NARROW-DROP-554bb142fd.json",
+    "/workspace/verify_lab/out/clues/CLUE-MUTATION-WIDEN-DOUBLE-114dbe4252.json",
+    "/workspace/verify_lab/out/clues/CLUE-MUTATION-WIDEN-FLIP-eced7e96d7.json"
+  ],
+  "modes": {
+    "narrow-drop": {
+      "clue": "/workspace/verify_lab/out/clues/CLUE-MUTATION-NARROW-DROP-554bb142fd.json",
+      "codes": [
+        "BUDGET_STATUS_MISMATCH",
+        "GATE_MISMATCH",
+        "RANGE_MISMATCH"
+      ],
+      "detected": true,
+      "minimization_steps": [
+        "删除样本 s@0",
+        "删除样本 s@60"
+      ],
+      "minimized_sample_count": 2,
+      "replay_reproduced": true
+    },
+    "widen-double": {
+      "clue": "/workspace/verify_lab/out/clues/CLUE-MUTATION-WIDEN-DOUBLE-114dbe4252.json",
+      "codes": [
+        "RANGE_MISMATCH"
+      ],
+      "detected": true,
+      "minimization_steps": [
+        "删除样本 s@0",
+        "删除样本 s@60"
+      ],
+      "minimized_sample_count": 2,
+      "replay_reproduced": true
+    },
+    "widen-flip": {
+      "clue": "/workspace/verify_lab/out/clues/CLUE-MUTATION-WIDEN-FLIP-eced7e96d7.json",
+      "codes": [
+        "BUDGET_STATUS_MISMATCH",
+        "GATE_MISMATCH",
+        "RANGE_MISMATCH"
+      ],
+      "detected": true,
+      "minimization_steps": [],
+      "minimized_sample_count": 4,
+      "replay_reproduced": true
+    }
+  },
+  "ok": true
+}

@@ -1,0 +1,173 @@
+{
+  "adapter": {
+    "case": "s1-split",
+    "kind": "live"
+  },
+  "clue_id": "CLUE-PRECISION-f5cf8a76e7",
+  "finding_codes": [
+    "PRECISION_FALSE_REVIEW"
+  ],
+  "findings": [
+    {
+      "code": "PRECISION_FALSE_REVIEW",
+      "detail": {
+        "driver": "s@[10,50) boundary 被豁免 [25,35) 切为 [10,25)+[35,50)；下界角点 (ag=0,ab=40) 把余量压到 -33.6",
+        "world_budget": {
+          "bad": 0,
+          "good": 1560,
+          "remaining_frac": "78/5",
+          "status": "positive"
+        },
+        "world_gate": {
+          "reasons": [],
+          "state": "allow"
+        }
+      },
+      "locator": {
+        "end": 60,
+        "wid": "lab-s1-split",
+        "window": "budget",
+        "world": "s1-best-corner"
+      },
+      "message": "同组点的位置世界 s1-best-corner 在 god's-eye 下裁决为 allow，而现有接口稳健裁决为 review ['budget_ambiguous']：范围不确定性把本可放行的窗口留在待核",
+      "severity": "flag"
+    },
+    {
+      "code": "PRECISION_FALSE_REVIEW",
+      "detail": {
+        "driver": "s@[10,50) boundary 被豁免 [25,35) 切为 [10,25)+[35,50)；下界角点 (ag=0,ab=40) 把余量压到 -33.6",
+        "world_budget": {
+          "bad": 0,
+          "good": 600,
+          "remaining_frac": "6",
+          "status": "positive"
+        },
+        "world_gate": {
+          "reasons": [],
+          "state": "allow"
+        }
+      },
+      "locator": {
+        "end": 60,
+        "wid": "lab-s1-split",
+        "window": "budget",
+        "world": "s1-all-in-exempt"
+      },
+      "message": "同组点的位置世界 s1-all-in-exempt 在 god's-eye 下裁决为 allow，而现有接口稳健裁决为 review ['budget_ambiguous']：范围不确定性把本可放行的窗口留在待核",
+      "severity": "flag"
+    },
+    {
+      "code": "PRECISION_FALSE_REVIEW",
+      "detail": {
+        "driver": "s@[10,50) boundary 被豁免 [25,35) 切为 [10,25)+[35,50)；下界角点 (ag=0,ab=40) 把余量压到 -33.6",
+        "world_budget": {
+          "bad": 0,
+          "good": 1560,
+          "remaining_frac": "78/5",
+          "status": "positive"
+        },
+        "world_gate": {
+          "reasons": [],
+          "state": "allow"
+        }
+      },
+      "locator": {
+        "end": 60,
+        "wid": "lab-s1-split",
+        "window": "budget",
+        "world": "corner-high#23766"
+      },
+      "message": "同组点的位置世界 corner-high#23766 在 god's-eye 下裁决为 allow，而现有接口稳健裁决为 review ['budget_ambiguous']：范围不确定性把本可放行的窗口留在待核",
+      "severity": "flag"
+    }
+  ],
+  "kind": "precision",
+  "locator": {
+    "end": 60,
+    "wid": "lab-s1-split",
+    "window": "budget",
+    "world": "s1-best-corner"
+  },
+  "minimization_steps": [],
+  "precision_worlds": [
+    "s1-best-corner",
+    "s1-all-in-exempt",
+    "corner-high#23766"
+  ],
+  "repro": "python3 -m verify_lab replay --case s1-split",
+  "required_codes": [
+    "PRECISION_FALSE_REVIEW"
+  ],
+  "summary": "s@[10,50) boundary 被豁免 [25,35) 切为 [10,25)+[35,50)；下界角点 (ag=0,ab=40) 把余量压到 -33.6",
+  "title": "lab-s1-split：同组点存在可放行位置世界，接口稳健裁决待核",
+  "world": {
+    "contract": {
+      "exemptions": [
+        {
+          "id": "ex-split",
+          "reason": "核对实验室豁免",
+          "source": "s",
+          "span": [
+            25,
+            35
+          ]
+        }
+      ],
+      "id": "lab-s1-split",
+      "policy": {
+        "budget_window": 60,
+        "burn_milli": 2000,
+        "long_window": 30,
+        "max_gap": 40,
+        "min_requests": 1,
+        "short_window": 10,
+        "slo_ppm": 990000
+      },
+      "sources": [
+        {
+          "id": "s",
+          "label": "s",
+          "roster": [
+            [
+              0,
+              120
+            ]
+          ]
+        }
+      ],
+      "title": "S1 一段差量被豁免切成两块"
+    },
+    "end": 60,
+    "samples": [
+      {
+        "bad": 0,
+        "epoch": "e1",
+        "source": "s",
+        "tick": 0,
+        "total": 0
+      },
+      {
+        "bad": 0,
+        "epoch": "e1",
+        "source": "s",
+        "tick": 10,
+        "total": 0
+      },
+      {
+        "bad": 40,
+        "epoch": "e1",
+        "source": "s",
+        "tick": 50,
+        "total": 1000
+      },
+      {
+        "bad": 40,
+        "epoch": "e1",
+        "source": "s",
+        "tick": 60,
+        "total": 1600
+      }
+    ],
+    "wid": "lab-s1-split"
+  }
+}

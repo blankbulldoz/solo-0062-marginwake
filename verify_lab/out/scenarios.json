@@ -1,0 +1,2783 @@
+{
+  "results": [
+    {
+      "checks": [
+        {
+          "api_budget_range": [
+            -33.6,
+            15.6
+          ],
+          "api_budget_status": "ambiguous",
+          "api_gate": {
+            "reasons": [
+              "budget_ambiguous"
+            ],
+            "state": "review"
+          },
+          "contrast": null,
+          "end": 60,
+          "oracle_budget_status": "ambiguous",
+          "oracle_gate": {
+            "reasons": [
+              "budget_ambiguous"
+            ],
+            "state": "review"
+          },
+          "revision": 1
+        }
+      ],
+      "clue_path": "/workspace/verify_lab/out/clues/CLUE-PRECISION-f5cf8a76e7.json",
+      "elapsed_seconds": 0.063,
+      "enumeration": {
+        "corner": {
+          "checked": true,
+          "closed_high": "78/5",
+          "closed_low": "-168/5",
+          "grid_max": "78/5",
+          "grid_min": "-168/5",
+          "nodes": 39401,
+          "ok": true,
+          "outcomes": 39401
+        },
+        "grid_nodes": 39401,
+        "hist_violations": 0,
+        "hist_worlds_checked": 10,
+        "precision_flags": [
+          "s1-best-corner",
+          "s1-all-in-exempt",
+          "corner-high#23766"
+        ]
+      },
+      "hard_findings": [],
+      "info_findings": [
+        {
+          "code": "PRECISION_FALSE_REVIEW",
+          "detail": {
+            "driver": "s@[10,50) boundary 被豁免 [25,35) 切为 [10,25)+[35,50)；下界角点 (ag=0,ab=40) 把余量压到 -33.6",
+            "world_budget": {
+              "bad": 0,
+              "good": 1560,
+              "remaining_frac": "78/5",
+              "status": "positive"
+            },
+            "world_gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "locator": {
+            "end": 60,
+            "wid": "lab-s1-split",
+            "window": "budget",
+            "world": "s1-best-corner"
+          },
+          "message": "同组点的位置世界 s1-best-corner 在 god's-eye 下裁决为 allow，而现有接口稳健裁决为 review ['budget_ambiguous']：范围不确定性把本可放行的窗口留在待核",
+          "severity": "flag"
+        },
+        {
+          "code": "PRECISION_FALSE_REVIEW",
+          "detail": {
+            "driver": "s@[10,50) boundary 被豁免 [25,35) 切为 [10,25)+[35,50)；下界角点 (ag=0,ab=40) 把余量压到 -33.6",
+            "world_budget": {
+              "bad": 0,
+              "good": 600,
+              "remaining_frac": "6",
+              "status": "positive"
+            },
+            "world_gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "locator": {
+            "end": 60,
+            "wid": "lab-s1-split",
+            "window": "budget",
+            "world": "s1-all-in-exempt"
+          },
+          "message": "同组点的位置世界 s1-all-in-exempt 在 god's-eye 下裁决为 allow，而现有接口稳健裁决为 review ['budget_ambiguous']：范围不确定性把本可放行的窗口留在待核",
+          "severity": "flag"
+        },
+        {
+          "code": "PRECISION_FALSE_REVIEW",
+          "detail": {
+            "driver": "s@[10,50) boundary 被豁免 [25,35) 切为 [10,25)+[35,50)；下界角点 (ag=0,ab=40) 把余量压到 -33.6",
+            "world_budget": {
+              "bad": 0,
+              "good": 1560,
+              "remaining_frac": "78/5",
+              "status": "positive"
+            },
+            "world_gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "locator": {
+            "end": 60,
+            "wid": "lab-s1-split",
+            "window": "budget",
+            "world": "corner-high#23766"
+          },
+          "message": "同组点的位置世界 corner-high#23766 在 god's-eye 下裁决为 allow，而现有接口稳健裁决为 review ['budget_ambiguous']：范围不确定性把本可放行的窗口留在待核",
+          "severity": "flag"
+        }
+      ],
+      "named_worlds": {
+        "corner-high#23766": {
+          "eval": {
+            "budget": {
+              "bad": 0,
+              "good": 1560,
+              "remaining_frac": "78/5",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 0,
+                "good": 1100,
+                "ratio_frac": "0",
+                "state": "under"
+              },
+              "short": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "corner-low#23766": {
+          "eval": {
+            "budget": {
+              "bad": 40,
+              "good": 600,
+              "remaining_frac": "-168/5",
+              "status": "exhausted"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 18,
+                "good": 600,
+                "ratio_frac": "300/103",
+                "state": "over"
+              },
+              "short": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#23766-0": {
+          "eval": {
+            "budget": {
+              "bad": 30,
+              "good": 1321,
+              "remaining_frac": "-1649/100",
+              "status": "exhausted"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 16,
+                "good": 975,
+                "ratio_frac": "1600/991",
+                "state": "under"
+              },
+              "short": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#23766-1": {
+          "eval": {
+            "budget": {
+              "bad": 31,
+              "good": 1308,
+              "remaining_frac": "-1761/100",
+              "status": "exhausted"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 15,
+                "good": 980,
+                "ratio_frac": "300/199",
+                "state": "under"
+              },
+              "short": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#23766-2": {
+          "eval": {
+            "budget": {
+              "bad": 31,
+              "good": 1389,
+              "remaining_frac": "-84/5",
+              "status": "exhausted"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 16,
+                "good": 982,
+                "ratio_frac": "800/499",
+                "state": "under"
+              },
+              "short": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#23766-3": {
+          "eval": {
+            "budget": {
+              "bad": 29,
+              "good": 1333,
+              "remaining_frac": "-769/50",
+              "status": "exhausted"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 17,
+                "good": 882,
+                "ratio_frac": "1700/899",
+                "state": "under"
+              },
+              "short": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "s1-all-in-exempt": {
+          "eval": {
+            "budget": {
+              "bad": 0,
+              "good": 600,
+              "remaining_frac": "6",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              },
+              "short": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": "allow",
+          "gate": "allow"
+        },
+        "s1-best-corner": {
+          "eval": {
+            "budget": {
+              "bad": 0,
+              "good": 1560,
+              "remaining_frac": "78/5",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 0,
+                "good": 1560,
+                "ratio_frac": "0",
+                "state": "under"
+              },
+              "short": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": "allow",
+          "gate": "allow"
+        },
+        "s1-mixed-zone": {
+          "eval": {
+            "budget": {
+              "bad": 40,
+              "good": 1560,
+              "remaining_frac": "-24",
+              "status": "exhausted"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 20,
+                "good": 1080,
+                "ratio_frac": "20/11",
+                "state": "under"
+              },
+              "short": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": "hold",
+          "gate": "hold"
+        },
+        "s1-worst-corner": {
+          "eval": {
+            "budget": {
+              "bad": 40,
+              "good": 600,
+              "remaining_frac": "-168/5",
+              "status": "exhausted"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              },
+              "short": {
+                "bad": 0,
+                "good": 600,
+                "ratio_frac": "0",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": "hold",
+          "gate": "hold"
+        }
+      },
+      "ok": true,
+      "pinned": [
+        {
+          "actual": [
+            -33.6,
+            15.6
+          ],
+          "expected": [
+            -33.6,
+            15.6
+          ],
+          "key": "budget_range",
+          "ok": true
+        },
+        {
+          "actual": "ambiguous",
+          "expected": "ambiguous",
+          "key": "budget_status",
+          "ok": true
+        },
+        {
+          "actual": "clear",
+          "expected": "clear",
+          "key": "burn",
+          "ok": true
+        },
+        {
+          "actual": {
+            "reasons": [
+              "budget_ambiguous"
+            ],
+            "state": "review"
+          },
+          "expected": {
+            "reasons": [
+              "budget_ambiguous"
+            ],
+            "state": "review"
+          },
+          "key": "gate",
+          "ok": true
+        },
+        {
+          "actual": {
+            "boundary_bad": 40,
+            "boundary_good": 960,
+            "exact_bad": 0,
+            "exact_good": 600,
+            "total_max": 1600,
+            "total_min": 600
+          },
+          "expected": {
+            "boundary_bad": 40,
+            "boundary_good": 960,
+            "exact_bad": 0,
+            "exact_good": 600,
+            "total_max": 1600,
+            "total_min": 600
+          },
+          "key": "budget_counts",
+          "ok": true
+        },
+        {
+          "actual": {
+            "bad": 40,
+            "eligible": [
+              [
+                10,
+                25
+              ],
+              [
+                35,
+                50
+              ]
+            ],
+            "good": 960,
+            "kind": "boundary",
+            "span": [
+              10,
+              50
+            ]
+          },
+          "expected": {
+            "bad": 40,
+            "eligible": [
+              [
+                10,
+                25
+              ],
+              [
+                35,
+                50
+              ]
+            ],
+            "good": 960,
+            "kind": "boundary",
+            "source": "s",
+            "span": [
+              10,
+              50
+            ]
+          },
+          "key": "trace_segment",
+          "ok": true
+        },
+        {
+          "actual": 39401,
+          "expected": 39401,
+          "key": "grid_nodes",
+          "ok": true
+        },
+        {
+          "actual": {
+            "corner-high#23766": "allow",
+            "corner-low#23766": "hold",
+            "random#23766-0": "hold",
+            "random#23766-1": "hold",
+            "random#23766-2": "hold",
+            "random#23766-3": "hold",
+            "s1-all-in-exempt": "allow",
+            "s1-best-corner": "allow",
+            "s1-mixed-zone": "hold",
+            "s1-worst-corner": "hold"
+          },
+          "expected": [
+            "s1-best-corner",
+            "s1-all-in-exempt"
+          ],
+          "key": "reachable_allow",
+          "ok": true
+        }
+      ],
+      "tags": [
+        "required",
+        "split-exemption",
+        "false-review"
+      ],
+      "title": "S1 一段差量被豁免切成两块",
+      "wid": "lab-s1-split"
+    },
+    {
+      "checks": [
+        {
+          "api_budget_range": [
+            0.0,
+            0.0
+          ],
+          "api_budget_status": "exhausted",
+          "api_gate": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          },
+          "contrast": null,
+          "end": 20,
+          "oracle_budget_status": "exhausted",
+          "oracle_gate": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          },
+          "revision": 1
+        }
+      ],
+      "clue_path": null,
+      "elapsed_seconds": 0.019,
+      "enumeration": {
+        "corner": {
+          "checked": true,
+          "closed_high": "0",
+          "closed_low": "0",
+          "grid_max": "0",
+          "grid_min": "0",
+          "nodes": 1,
+          "ok": true,
+          "outcomes": 1
+        },
+        "grid_nodes": 1,
+        "hist_violations": 0,
+        "hist_worlds_checked": 6,
+        "precision_flags": []
+      },
+      "hard_findings": [],
+      "info_findings": [],
+      "named_worlds": {
+        "corner-high#44499": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 99,
+              "remaining_frac": "0",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 49,
+                "ratio_frac": "2",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 24,
+                "ratio_frac": "4",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "corner-low#44499": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 99,
+              "remaining_frac": "0",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 49,
+                "ratio_frac": "2",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 24,
+                "ratio_frac": "4",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#44499-0": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 99,
+              "remaining_frac": "0",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 49,
+                "ratio_frac": "2",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 24,
+                "ratio_frac": "4",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#44499-1": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 99,
+              "remaining_frac": "0",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 49,
+                "ratio_frac": "2",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 24,
+                "ratio_frac": "4",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#44499-2": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 99,
+              "remaining_frac": "0",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 49,
+                "ratio_frac": "2",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 24,
+                "ratio_frac": "4",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#44499-3": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 99,
+              "remaining_frac": "0",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 49,
+                "ratio_frac": "2",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 24,
+                "ratio_frac": "4",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        }
+      },
+      "ok": true,
+      "pinned": [
+        {
+          "actual": [
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0
+          ],
+          "key": "budget_range",
+          "ok": true
+        },
+        {
+          "actual": [
+            "0",
+            "0"
+          ],
+          "expected": [
+            "0",
+            "0"
+          ],
+          "key": "budget_frac",
+          "ok": true
+        },
+        {
+          "actual": "exhausted",
+          "expected": "exhausted",
+          "key": "budget_status",
+          "ok": true
+        },
+        {
+          "actual": "active",
+          "expected": "active",
+          "key": "burn",
+          "ok": true
+        },
+        {
+          "actual": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          },
+          "expected": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          },
+          "key": "gate",
+          "ok": true
+        }
+      ],
+      "tags": [
+        "required",
+        "zero-near"
+      ],
+      "title": "S2a 余量精确为零（等于零即耗尽）",
+      "wid": "lab-s2-zero"
+    },
+    {
+      "checks": [
+        {
+          "api_budget_range": [
+            0.01,
+            0.01
+          ],
+          "api_budget_status": "positive",
+          "api_gate": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "contrast": null,
+          "end": 20,
+          "oracle_budget_status": "positive",
+          "oracle_gate": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "revision": 1
+        }
+      ],
+      "clue_path": null,
+      "elapsed_seconds": 0.014,
+      "enumeration": {
+        "corner": {
+          "checked": true,
+          "closed_high": "1/100",
+          "closed_low": "1/100",
+          "grid_max": "1/100",
+          "grid_min": "1/100",
+          "nodes": 1,
+          "ok": true,
+          "outcomes": 1
+        },
+        "grid_nodes": 1,
+        "hist_violations": 0,
+        "hist_worlds_checked": 6,
+        "precision_flags": []
+      },
+      "hard_findings": [],
+      "info_findings": [],
+      "named_worlds": {
+        "corner-high#903": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 100,
+              "remaining_frac": "1/100",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 50,
+                "ratio_frac": "100/51",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 25,
+                "ratio_frac": "50/13",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "corner-low#903": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 100,
+              "remaining_frac": "1/100",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 50,
+                "ratio_frac": "100/51",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 25,
+                "ratio_frac": "50/13",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#903-0": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 100,
+              "remaining_frac": "1/100",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 50,
+                "ratio_frac": "100/51",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 25,
+                "ratio_frac": "50/13",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#903-1": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 100,
+              "remaining_frac": "1/100",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 50,
+                "ratio_frac": "100/51",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 25,
+                "ratio_frac": "50/13",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#903-2": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 100,
+              "remaining_frac": "1/100",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 50,
+                "ratio_frac": "100/51",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 25,
+                "ratio_frac": "50/13",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#903-3": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 100,
+              "remaining_frac": "1/100",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 50,
+                "ratio_frac": "100/51",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 25,
+                "ratio_frac": "50/13",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        }
+      },
+      "ok": true,
+      "pinned": [
+        {
+          "actual": [
+            0.01,
+            0.01
+          ],
+          "expected": [
+            0.01,
+            0.01
+          ],
+          "key": "budget_range",
+          "ok": true
+        },
+        {
+          "actual": [
+            "1/100",
+            "1/100"
+          ],
+          "expected": [
+            "1/100",
+            "1/100"
+          ],
+          "key": "budget_frac",
+          "ok": true
+        },
+        {
+          "actual": "positive",
+          "expected": "positive",
+          "key": "budget_status",
+          "ok": true
+        },
+        {
+          "actual": "clear",
+          "expected": "clear",
+          "key": "burn",
+          "ok": true
+        },
+        {
+          "actual": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "expected": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "key": "gate",
+          "ok": true
+        }
+      ],
+      "tags": [
+        "required",
+        "zero-near"
+      ],
+      "title": "S2b  closing 计数 +1：余量 +0.01 放行",
+      "wid": "lab-s2-plus1"
+    },
+    {
+      "checks": [
+        {
+          "api_budget_range": [
+            -0.01,
+            -0.01
+          ],
+          "api_budget_status": "exhausted",
+          "api_gate": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          },
+          "contrast": null,
+          "end": 20,
+          "oracle_budget_status": "exhausted",
+          "oracle_gate": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          },
+          "revision": 1
+        }
+      ],
+      "clue_path": null,
+      "elapsed_seconds": 0.014,
+      "enumeration": {
+        "corner": {
+          "checked": true,
+          "closed_high": "-1/100",
+          "closed_low": "-1/100",
+          "grid_max": "-1/100",
+          "grid_min": "-1/100",
+          "nodes": 1,
+          "ok": true,
+          "outcomes": 1
+        },
+        "grid_nodes": 1,
+        "hist_violations": 0,
+        "hist_worlds_checked": 6,
+        "precision_flags": []
+      },
+      "hard_findings": [],
+      "info_findings": [],
+      "named_worlds": {
+        "corner-high#22697": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 98,
+              "remaining_frac": "-1/100",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 48,
+                "ratio_frac": "100/49",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 23,
+                "ratio_frac": "25/6",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "corner-low#22697": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 98,
+              "remaining_frac": "-1/100",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 48,
+                "ratio_frac": "100/49",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 23,
+                "ratio_frac": "25/6",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#22697-0": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 98,
+              "remaining_frac": "-1/100",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 48,
+                "ratio_frac": "100/49",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 23,
+                "ratio_frac": "25/6",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#22697-1": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 98,
+              "remaining_frac": "-1/100",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 48,
+                "ratio_frac": "100/49",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 23,
+                "ratio_frac": "25/6",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#22697-2": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 98,
+              "remaining_frac": "-1/100",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 48,
+                "ratio_frac": "100/49",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 23,
+                "ratio_frac": "25/6",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        },
+        "random#22697-3": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 98,
+              "remaining_frac": "-1/100",
+              "status": "exhausted"
+            },
+            "burn": "active",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 48,
+                "ratio_frac": "100/49",
+                "state": "over"
+              },
+              "short": {
+                "bad": 1,
+                "good": 23,
+                "ratio_frac": "25/6",
+                "state": "over"
+              }
+            },
+            "gate": {
+              "reasons": [
+                "budget_exhausted",
+                "burn_active"
+              ],
+              "state": "hold"
+            }
+          },
+          "expect_gate": null,
+          "gate": "hold"
+        }
+      },
+      "ok": true,
+      "pinned": [
+        {
+          "actual": [
+            -0.01,
+            -0.01
+          ],
+          "expected": [
+            -0.01,
+            -0.01
+          ],
+          "key": "budget_range",
+          "ok": true
+        },
+        {
+          "actual": [
+            "-1/100",
+            "-1/100"
+          ],
+          "expected": [
+            "-1/100",
+            "-1/100"
+          ],
+          "key": "budget_frac",
+          "ok": true
+        },
+        {
+          "actual": "exhausted",
+          "expected": "exhausted",
+          "key": "budget_status",
+          "ok": true
+        },
+        {
+          "actual": "active",
+          "expected": "active",
+          "key": "burn",
+          "ok": true
+        },
+        {
+          "actual": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          },
+          "expected": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          },
+          "key": "gate",
+          "ok": true
+        }
+      ],
+      "tags": [
+        "required",
+        "zero-near"
+      ],
+      "title": "S2c closing 计数 -1：余量 -0.01 退回",
+      "wid": "lab-s2-minus1"
+    },
+    {
+      "checks": [
+        {
+          "api_budget_range": [
+            0.0,
+            0.0
+          ],
+          "api_budget_status": "positive",
+          "api_gate": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "contrast": null,
+          "end": 20,
+          "oracle_budget_status": "positive",
+          "oracle_gate": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "revision": 1
+        }
+      ],
+      "clue_path": null,
+      "elapsed_seconds": 0.015,
+      "enumeration": {
+        "corner": {
+          "checked": true,
+          "closed_high": "1/1000000",
+          "closed_low": "1/1000000",
+          "grid_max": "1/1000000",
+          "grid_min": "1/1000000",
+          "nodes": 1,
+          "ok": true,
+          "outcomes": 1
+        },
+        "grid_nodes": 1,
+        "hist_violations": 0,
+        "hist_worlds_checked": 6,
+        "precision_flags": []
+      },
+      "hard_findings": [],
+      "info_findings": [
+        {
+          "code": "ROUNDING_TRAP",
+          "detail": {
+            "display": 0.0,
+            "exact": "1/1000000"
+          },
+          "locator": {
+            "end": 20,
+            "wid": "lab-s2-round",
+            "window": "budget"
+          },
+          "message": "budget.remaining_low 显示 0.0 但精确值为 1/1000000（四位舍入掩盖零附近余量）",
+          "severity": "info"
+        },
+        {
+          "code": "ROUNDING_TRAP",
+          "detail": {
+            "display": 0.0,
+            "exact": "1/1000000"
+          },
+          "locator": {
+            "end": 20,
+            "wid": "lab-s2-round",
+            "window": "budget"
+          },
+          "message": "budget.remaining_high 显示 0.0 但精确值为 1/1000000（四位舍入掩盖零附近余量）",
+          "severity": "info"
+        }
+      ],
+      "named_worlds": {
+        "corner-high#13934": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 1000000,
+              "remaining_frac": "1/1000000",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 500000,
+                "ratio_frac": "1000000/500001",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 250000,
+                "ratio_frac": "1000000/250001",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "corner-low#13934": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 1000000,
+              "remaining_frac": "1/1000000",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 500000,
+                "ratio_frac": "1000000/500001",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 250000,
+                "ratio_frac": "1000000/250001",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#13934-0": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 1000000,
+              "remaining_frac": "1/1000000",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 500000,
+                "ratio_frac": "1000000/500001",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 250000,
+                "ratio_frac": "1000000/250001",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#13934-1": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 1000000,
+              "remaining_frac": "1/1000000",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 500000,
+                "ratio_frac": "1000000/500001",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 250000,
+                "ratio_frac": "1000000/250001",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#13934-2": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 1000000,
+              "remaining_frac": "1/1000000",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 500000,
+                "ratio_frac": "1000000/500001",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 250000,
+                "ratio_frac": "1000000/250001",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#13934-3": {
+          "eval": {
+            "budget": {
+              "bad": 1,
+              "good": 1000000,
+              "remaining_frac": "1/1000000",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 1,
+                "good": 500000,
+                "ratio_frac": "1000000/500001",
+                "state": "under"
+              },
+              "short": {
+                "bad": 1,
+                "good": 250000,
+                "ratio_frac": "1000000/250001",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        }
+      },
+      "ok": true,
+      "pinned": [
+        {
+          "actual": [
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0
+          ],
+          "key": "budget_range",
+          "ok": true
+        },
+        {
+          "actual": [
+            "1/1000000",
+            "1/1000000"
+          ],
+          "expected": [
+            "1/1000000",
+            "1/1000000"
+          ],
+          "key": "budget_frac",
+          "ok": true
+        },
+        {
+          "actual": "positive",
+          "expected": "positive",
+          "key": "budget_status",
+          "ok": true
+        },
+        {
+          "actual": "clear",
+          "expected": "clear",
+          "key": "burn",
+          "ok": true
+        },
+        {
+          "actual": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "expected": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "key": "gate",
+          "ok": true
+        },
+        {
+          "actual": [
+            "ROUNDING_TRAP"
+          ],
+          "expected": "ROUNDING_TRAP 旗标",
+          "key": "rounding_trap",
+          "ok": true
+        }
+      ],
+      "tags": [
+        "required",
+        "zero-near"
+      ],
+      "title": "S2d 余量 1e-6：四位显示 0.0 但精确裁决放行",
+      "wid": "lab-s2-round"
+    },
+    {
+      "checks": [
+        {
+          "api_budget_range": [
+            29.0,
+            29.0
+          ],
+          "api_budget_status": "missing",
+          "api_gate": {
+            "reasons": [
+              "budget_missing"
+            ],
+            "state": "review"
+          },
+          "contrast": null,
+          "end": 60,
+          "oracle_budget_status": "missing",
+          "oracle_gate": {
+            "reasons": [
+              "budget_missing"
+            ],
+            "state": "review"
+          },
+          "revision": 1
+        },
+        {
+          "api_budget_range": [
+            35.0,
+            35.0
+          ],
+          "api_budget_status": "positive",
+          "api_gate": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "contrast": {
+            "after": {
+              "burn": "clear",
+              "end": 60,
+              "gate": {
+                "reasons": [],
+                "state": "allow"
+              },
+              "policy": {
+                "budget_window": 60,
+                "burn_milli": 2000,
+                "long_window": 30,
+                "max_gap": 10,
+                "min_requests": 100,
+                "short_window": 10,
+                "slo_ppm": 990000
+              },
+              "revision": 2,
+              "version": 1,
+              "windows": {
+                "budget": {
+                  "counts": {
+                    "boundary_bad": 0,
+                    "boundary_good": 0,
+                    "exact_bad": 58,
+                    "exact_good": 9242,
+                    "total_max": 9300,
+                    "total_min": 9300
+                  },
+                  "covered_minutes": 115,
+                  "remaining_high": 35.0,
+                  "remaining_low": 35.0,
+                  "required_minutes": 115,
+                  "sources": {
+                    "east": {
+                      "covered": [
+                        [
+                          0,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 60,
+                      "eligible": [
+                        [
+                          0,
+                          60
+                        ]
+                      ],
+                      "exempt": [],
+                      "exempt_minutes": 0,
+                      "missing": [],
+                      "required_minutes": 60,
+                      "roster": [
+                        [
+                          0,
+                          60
+                        ]
+                      ]
+                    },
+                    "west": {
+                      "covered": [
+                        [
+                          0,
+                          20
+                        ],
+                        [
+                          25,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 55,
+                      "eligible": [
+                        [
+                          0,
+                          20
+                        ],
+                        [
+                          25,
+                          60
+                        ]
+                      ],
+                      "exempt": [
+                        [
+                          20,
+                          25
+                        ]
+                      ],
+                      "exempt_minutes": 5,
+                      "missing": [],
+                      "required_minutes": 55,
+                      "roster": [
+                        [
+                          0,
+                          60
+                        ]
+                      ]
+                    }
+                  },
+                  "span": [
+                    0,
+                    60
+                  ],
+                  "status": "positive"
+                },
+                "long": {
+                  "counts": {
+                    "boundary_bad": 0,
+                    "boundary_good": 0,
+                    "exact_bad": 30,
+                    "exact_good": 4770,
+                    "total_max": 4800,
+                    "total_min": 4800
+                  },
+                  "covered_minutes": 60,
+                  "high": 0.625,
+                  "low": 0.625,
+                  "required_minutes": 60,
+                  "sources": {
+                    "east": {
+                      "covered": [
+                        [
+                          30,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 30,
+                      "eligible": [
+                        [
+                          30,
+                          60
+                        ]
+                      ],
+                      "exempt": [],
+                      "exempt_minutes": 0,
+                      "missing": [],
+                      "required_minutes": 30,
+                      "roster": [
+                        [
+                          30,
+                          60
+                        ]
+                      ]
+                    },
+                    "west": {
+                      "covered": [
+                        [
+                          30,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 30,
+                      "eligible": [
+                        [
+                          30,
+                          60
+                        ]
+                      ],
+                      "exempt": [],
+                      "exempt_minutes": 0,
+                      "missing": [],
+                      "required_minutes": 30,
+                      "roster": [
+                        [
+                          30,
+                          60
+                        ]
+                      ]
+                    }
+                  },
+                  "span": [
+                    30,
+                    60
+                  ],
+                  "state": "under"
+                },
+                "short": {
+                  "counts": {
+                    "boundary_bad": 0,
+                    "boundary_good": 0,
+                    "exact_bad": 10,
+                    "exact_good": 1590,
+                    "total_max": 1600,
+                    "total_min": 1600
+                  },
+                  "covered_minutes": 20,
+                  "high": 0.625,
+                  "low": 0.625,
+                  "required_minutes": 20,
+                  "sources": {
+                    "east": {
+                      "covered": [
+                        [
+                          50,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 10,
+                      "eligible": [
+                        [
+                          50,
+                          60
+                        ]
+                      ],
+                      "exempt": [],
+                      "exempt_minutes": 0,
+                      "missing": [],
+                      "required_minutes": 10,
+                      "roster": [
+                        [
+                          50,
+                          60
+                        ]
+                      ]
+                    },
+                    "west": {
+                      "covered": [
+                        [
+                          50,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 10,
+                      "eligible": [
+                        [
+                          50,
+                          60
+                        ]
+                      ],
+                      "exempt": [],
+                      "exempt_minutes": 0,
+                      "missing": [],
+                      "required_minutes": 10,
+                      "roster": [
+                        [
+                          50,
+                          60
+                        ]
+                      ]
+                    }
+                  },
+                  "span": [
+                    50,
+                    60
+                  ],
+                  "state": "under"
+                }
+              },
+              "workspace": "stonebridge"
+            },
+            "before": {
+              "burn": "clear",
+              "end": 60,
+              "gate": {
+                "reasons": [
+                  "budget_missing"
+                ],
+                "state": "review"
+              },
+              "policy": {
+                "budget_window": 60,
+                "burn_milli": 2000,
+                "long_window": 30,
+                "max_gap": 10,
+                "min_requests": 100,
+                "short_window": 10,
+                "slo_ppm": 990000
+              },
+              "revision": 1,
+              "version": 1,
+              "windows": {
+                "budget": {
+                  "counts": {
+                    "boundary_bad": 0,
+                    "boundary_good": 0,
+                    "exact_bad": 49,
+                    "exact_good": 7751,
+                    "total_max": 7800,
+                    "total_min": 7800
+                  },
+                  "covered_minutes": 100,
+                  "remaining_high": 29.0,
+                  "remaining_low": 29.0,
+                  "required_minutes": 115,
+                  "sources": {
+                    "east": {
+                      "covered": [
+                        [
+                          0,
+                          25
+                        ],
+                        [
+                          40,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 45,
+                      "eligible": [
+                        [
+                          0,
+                          60
+                        ]
+                      ],
+                      "exempt": [],
+                      "exempt_minutes": 0,
+                      "missing": [
+                        [
+                          25,
+                          40
+                        ]
+                      ],
+                      "required_minutes": 60,
+                      "roster": [
+                        [
+                          0,
+                          60
+                        ]
+                      ]
+                    },
+                    "west": {
+                      "covered": [
+                        [
+                          0,
+                          20
+                        ],
+                        [
+                          25,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 55,
+                      "eligible": [
+                        [
+                          0,
+                          20
+                        ],
+                        [
+                          25,
+                          60
+                        ]
+                      ],
+                      "exempt": [
+                        [
+                          20,
+                          25
+                        ]
+                      ],
+                      "exempt_minutes": 5,
+                      "missing": [],
+                      "required_minutes": 55,
+                      "roster": [
+                        [
+                          0,
+                          60
+                        ]
+                      ]
+                    }
+                  },
+                  "span": [
+                    0,
+                    60
+                  ],
+                  "status": "missing"
+                },
+                "long": {
+                  "counts": {
+                    "boundary_bad": 0,
+                    "boundary_good": 0,
+                    "exact_bad": 24,
+                    "exact_good": 3776,
+                    "total_max": 3800,
+                    "total_min": 3800
+                  },
+                  "covered_minutes": 50,
+                  "high": null,
+                  "low": null,
+                  "required_minutes": 60,
+                  "sources": {
+                    "east": {
+                      "covered": [
+                        [
+                          40,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 20,
+                      "eligible": [
+                        [
+                          30,
+                          60
+                        ]
+                      ],
+                      "exempt": [],
+                      "exempt_minutes": 0,
+                      "missing": [
+                        [
+                          30,
+                          40
+                        ]
+                      ],
+                      "required_minutes": 30,
+                      "roster": [
+                        [
+                          30,
+                          60
+                        ]
+                      ]
+                    },
+                    "west": {
+                      "covered": [
+                        [
+                          30,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 30,
+                      "eligible": [
+                        [
+                          30,
+                          60
+                        ]
+                      ],
+                      "exempt": [],
+                      "exempt_minutes": 0,
+                      "missing": [],
+                      "required_minutes": 30,
+                      "roster": [
+                        [
+                          30,
+                          60
+                        ]
+                      ]
+                    }
+                  },
+                  "span": [
+                    30,
+                    60
+                  ],
+                  "state": "unknown"
+                },
+                "short": {
+                  "counts": {
+                    "boundary_bad": 0,
+                    "boundary_good": 0,
+                    "exact_bad": 10,
+                    "exact_good": 1590,
+                    "total_max": 1600,
+                    "total_min": 1600
+                  },
+                  "covered_minutes": 20,
+                  "high": 0.625,
+                  "low": 0.625,
+                  "required_minutes": 20,
+                  "sources": {
+                    "east": {
+                      "covered": [
+                        [
+                          50,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 10,
+                      "eligible": [
+                        [
+                          50,
+                          60
+                        ]
+                      ],
+                      "exempt": [],
+                      "exempt_minutes": 0,
+                      "missing": [],
+                      "required_minutes": 10,
+                      "roster": [
+                        [
+                          50,
+                          60
+                        ]
+                      ]
+                    },
+                    "west": {
+                      "covered": [
+                        [
+                          50,
+                          60
+                        ]
+                      ],
+                      "covered_minutes": 10,
+                      "eligible": [
+                        [
+                          50,
+                          60
+                        ]
+                      ],
+                      "exempt": [],
+                      "exempt_minutes": 0,
+                      "missing": [],
+                      "required_minutes": 10,
+                      "roster": [
+                        [
+                          50,
+                          60
+                        ]
+                      ]
+                    }
+                  },
+                  "span": [
+                    50,
+                    60
+                  ],
+                  "state": "under"
+                }
+              },
+              "workspace": "stonebridge"
+            },
+            "coverage_changes": {
+              "east": {
+                "gained": [
+                  [
+                    25,
+                    40
+                  ]
+                ],
+                "lost": []
+              },
+              "west": {
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "end": 60,
+          "oracle_budget_status": "positive",
+          "oracle_gate": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "revision": 2
+        },
+        {
+          "api_budget_range": [
+            29.0,
+            29.0
+          ],
+          "api_budget_status": "missing",
+          "api_gate": {
+            "reasons": [
+              "budget_missing"
+            ],
+            "state": "review"
+          },
+          "contrast": null,
+          "end": 60,
+          "oracle_budget_status": "missing",
+          "oracle_gate": {
+            "reasons": [
+              "budget_missing"
+            ],
+            "state": "review"
+          },
+          "revision": 1
+        }
+      ],
+      "clue_path": null,
+      "elapsed_seconds": 0.028,
+      "enumeration": {
+        "corner": {
+          "checked": true,
+          "closed_high": "29",
+          "closed_low": "29",
+          "grid_max": "29",
+          "grid_min": "29",
+          "nodes": 1,
+          "ok": true,
+          "outcomes": 1
+        },
+        "grid_nodes": 1,
+        "hist_violations": 0,
+        "hist_worlds_checked": 6,
+        "precision_flags": []
+      },
+      "hard_findings": [],
+      "info_findings": [],
+      "named_worlds": {
+        "corner-high#37246": {
+          "eval": {
+            "budget": {
+              "bad": 49,
+              "good": 7751,
+              "remaining_frac": "29",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 24,
+                "good": 3776,
+                "ratio_frac": "12/19",
+                "state": "under"
+              },
+              "short": {
+                "bad": 10,
+                "good": 1590,
+                "ratio_frac": "5/8",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "corner-low#37246": {
+          "eval": {
+            "budget": {
+              "bad": 49,
+              "good": 7751,
+              "remaining_frac": "29",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 24,
+                "good": 3776,
+                "ratio_frac": "12/19",
+                "state": "under"
+              },
+              "short": {
+                "bad": 10,
+                "good": 1590,
+                "ratio_frac": "5/8",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#37246-0": {
+          "eval": {
+            "budget": {
+              "bad": 49,
+              "good": 7751,
+              "remaining_frac": "29",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 24,
+                "good": 3776,
+                "ratio_frac": "12/19",
+                "state": "under"
+              },
+              "short": {
+                "bad": 10,
+                "good": 1590,
+                "ratio_frac": "5/8",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#37246-1": {
+          "eval": {
+            "budget": {
+              "bad": 49,
+              "good": 7751,
+              "remaining_frac": "29",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 24,
+                "good": 3776,
+                "ratio_frac": "12/19",
+                "state": "under"
+              },
+              "short": {
+                "bad": 10,
+                "good": 1590,
+                "ratio_frac": "5/8",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#37246-2": {
+          "eval": {
+            "budget": {
+              "bad": 49,
+              "good": 7751,
+              "remaining_frac": "29",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 24,
+                "good": 3776,
+                "ratio_frac": "12/19",
+                "state": "under"
+              },
+              "short": {
+                "bad": 10,
+                "good": 1590,
+                "ratio_frac": "5/8",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        },
+        "random#37246-3": {
+          "eval": {
+            "budget": {
+              "bad": 49,
+              "good": 7751,
+              "remaining_frac": "29",
+              "status": "positive"
+            },
+            "burn": "clear",
+            "burn_windows": {
+              "long": {
+                "bad": 24,
+                "good": 3776,
+                "ratio_frac": "12/19",
+                "state": "under"
+              },
+              "short": {
+                "bad": 10,
+                "good": 1590,
+                "ratio_frac": "5/8",
+                "state": "under"
+              }
+            },
+            "gate": {
+              "reasons": [],
+              "state": "allow"
+            }
+          },
+          "expect_gate": null,
+          "gate": "allow"
+        }
+      },
+      "ok": true,
+      "pinned": [
+        {
+          "actual": "missing",
+          "expected": "missing",
+          "key": "rev1_budget_status",
+          "ok": true
+        },
+        {
+          "actual": [
+            [
+              25,
+              40
+            ]
+          ],
+          "expected": [
+            [
+              25,
+              40
+            ]
+          ],
+          "key": "rev1_east_missing",
+          "ok": true
+        },
+        {
+          "actual": {
+            "reasons": [
+              "budget_missing"
+            ],
+            "state": "review"
+          },
+          "expected": {
+            "reasons": [
+              "budget_missing"
+            ],
+            "state": "review"
+          },
+          "key": "rev1_gate",
+          "ok": true
+        },
+        {
+          "actual": {
+            "reasons": [
+              "budget_missing"
+            ],
+            "state": "review"
+          },
+          "expected": {
+            "reasons": [
+              "budget_missing"
+            ],
+            "state": "review"
+          },
+          "key": "rev1_after_backfill_gate",
+          "ok": true
+        },
+        {
+          "actual": "positive",
+          "expected": "positive",
+          "key": "rev2_budget_status",
+          "ok": true
+        },
+        {
+          "actual": [
+            35.0,
+            35.0
+          ],
+          "expected": [
+            35.0,
+            35.0
+          ],
+          "key": "rev2_range",
+          "ok": true
+        },
+        {
+          "actual": [
+            115,
+            115
+          ],
+          "expected": [
+            115,
+            115
+          ],
+          "key": "rev2_covered_required",
+          "ok": true
+        },
+        {
+          "actual": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "expected": {
+            "reasons": [],
+            "state": "allow"
+          },
+          "key": "rev2_gate",
+          "ok": true
+        },
+        {
+          "actual": [
+            [
+              25,
+              40
+            ]
+          ],
+          "expected": [
+            [
+              25,
+              40
+            ]
+          ],
+          "key": "contrast_gained_east",
+          "ok": true
+        }
+      ],
+      "tags": [
+        "required",
+        "backfill",
+        "watermark",
+        "real-examples"
+      ],
+      "title": "S3 石桥补采：东岸 [25,40) 缺口补齐后放行",
+      "wid": "stonebridge"
+    }
+  ],
+  "summary": {
+    "corner_grids_checked": 6,
+    "corner_reduction_failures": 0,
+    "hard_codes": [],
+    "hard_findings": 0,
+    "hist_violations": 0,
+    "hist_worlds_checked": 40,
+    "passed_worlds": 6,
+    "pinned_failed": 0,
+    "pinned_total": 38,
+    "precision_flags": 3,
+    "worlds": 6
+  }
+}

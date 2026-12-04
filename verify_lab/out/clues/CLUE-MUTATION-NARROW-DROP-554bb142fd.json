@@ -1,0 +1,205 @@
+{
+  "adapter": {
+    "kind": "mutation",
+    "mode": "narrow-drop"
+  },
+  "clue_id": "CLUE-MUTATION-NARROW-DROP-554bb142fd",
+  "detected_codes": [
+    "BUDGET_STATUS_MISMATCH",
+    "GATE_MISMATCH",
+    "RANGE_MISMATCH"
+  ],
+  "finding_codes": [
+    "RANGE_MISMATCH",
+    "ROUNDING_TRAP"
+  ],
+  "findings": [
+    {
+      "code": "RANGE_MISMATCH",
+      "detail": {
+        "api": 0,
+        "oracle": 960
+      },
+      "locator": {
+        "end": 60,
+        "source": "(aggregate)",
+        "wid": "lab-s1-split",
+        "window": "budget"
+      },
+      "message": "budget.counts.boundary_good 不一致：接口 0 / 参照 960",
+      "severity": "hard"
+    },
+    {
+      "code": "RANGE_MISMATCH",
+      "detail": {
+        "api": 0,
+        "oracle": 40
+      },
+      "locator": {
+        "end": 60,
+        "source": "(aggregate)",
+        "wid": "lab-s1-split",
+        "window": "budget"
+      },
+      "message": "budget.counts.boundary_bad 不一致：接口 0 / 参照 40",
+      "severity": "hard"
+    },
+    {
+      "code": "RANGE_MISMATCH",
+      "detail": {
+        "api": 0,
+        "oracle": 1000
+      },
+      "locator": {
+        "end": 60,
+        "source": "(aggregate)",
+        "wid": "lab-s1-split",
+        "window": "budget"
+      },
+      "message": "budget.counts.total_max 不一致：接口 0 / 参照 1000",
+      "severity": "hard"
+    },
+    {
+      "code": "RANGE_MISMATCH",
+      "detail": {
+        "api": 0.0,
+        "frac": [
+          "-198/5",
+          "48/5"
+        ],
+        "oracle": -39.6
+      },
+      "locator": {
+        "end": 60,
+        "wid": "lab-s1-split",
+        "window": "budget"
+      },
+      "message": "budget.remaining_low 显示范围不一致：接口 0.0 / 参照 -39.6 （精确 -198/5 .. 48/5）",
+      "severity": "hard"
+    },
+    {
+      "code": "RANGE_MISMATCH",
+      "detail": {
+        "api": 0.0,
+        "frac": [
+          "-198/5",
+          "48/5"
+        ],
+        "oracle": 9.6
+      },
+      "locator": {
+        "end": 60,
+        "wid": "lab-s1-split",
+        "window": "budget"
+      },
+      "message": "budget.remaining_high 显示范围不一致：接口 0.0 / 参照 9.6 （精确 -198/5 .. 48/5）",
+      "severity": "hard"
+    },
+    {
+      "code": "ROUNDING_TRAP",
+      "detail": {
+        "display": 0.0,
+        "exact": "-198/5"
+      },
+      "locator": {
+        "end": 60,
+        "wid": "lab-s1-split",
+        "window": "budget"
+      },
+      "message": "budget.remaining_low 显示 0.0 但精确值为 -198/5（四位舍入掩盖零附近余量）",
+      "severity": "info"
+    },
+    {
+      "code": "ROUNDING_TRAP",
+      "detail": {
+        "display": 0.0,
+        "exact": "48/5"
+      },
+      "locator": {
+        "end": 60,
+        "wid": "lab-s1-split",
+        "window": "budget"
+      },
+      "message": "budget.remaining_high 显示 0.0 但精确值为 48/5（四位舍入掩盖零附近余量）",
+      "severity": "info"
+    }
+  ],
+  "kind": "mutation-narrow-drop",
+  "locator": {
+    "end": 60,
+    "source": "(aggregate)",
+    "wid": "lab-s1-split",
+    "window": "budget"
+  },
+  "minimization_steps": [
+    "删除样本 s@0",
+    "删除样本 s@60"
+  ],
+  "minimized_codes": [
+    "RANGE_MISMATCH",
+    "ROUNDING_TRAP"
+  ],
+  "minimized_samples": 2,
+  "repro": "python3 -m verify_lab replay --clue <本文件路径>",
+  "required_codes": [
+    "RANGE_MISMATCH"
+  ],
+  "summary": "模拟接口漏掉最大边界差量，真实位置世界会超出窄界",
+  "title": "变异自检：漏掉最大边界差量（界偏窄）被捕获并缩小",
+  "world": {
+    "contract": {
+      "exemptions": [
+        {
+          "id": "ex-split",
+          "reason": "核对实验室豁免",
+          "source": "s",
+          "span": [
+            25,
+            35
+          ]
+        }
+      ],
+      "id": "lab-s1-split",
+      "policy": {
+        "budget_window": 60,
+        "burn_milli": 2000,
+        "long_window": 30,
+        "max_gap": 40,
+        "min_requests": 1,
+        "short_window": 10,
+        "slo_ppm": 990000
+      },
+      "sources": [
+        {
+          "id": "s",
+          "label": "s",
+          "roster": [
+            [
+              0,
+              120
+            ]
+          ]
+        }
+      ],
+      "title": "S1 一段差量被豁免切成两块"
+    },
+    "end": 60,
+    "samples": [
+      {
+        "bad": 0,
+        "epoch": "e1",
+        "source": "s",
+        "tick": 10,
+        "total": 0
+      },
+      {
+        "bad": 40,
+        "epoch": "e1",
+        "source": "s",
+        "tick": 50,
+        "total": 1000
+      }
+    ],
+    "wid": "lab-s1-split"
+  }
+}

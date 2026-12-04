@@ -1,0 +1,8 @@
+{
+  "campaign_rc": 0,
+  "clue": "差错定位线索（可缩小/可复现）：世界 lab-s1-split，end=60，budget 窗 [0,60)，源 s 的差量段 [10,50)（Δgood=960/Δbad=40）被豁免 [25,35) 切成 eligible=[10,25)+[35,50)；接口范围 [-33.6, 15.6] 与精确参照一致，但同组点的位置世界 s1-all-in-exempt（事件落在豁免带）真实余量 +6、裁决 allow，而接口稳健裁决 review(budget_ambiguous)。复现：python3 -m verify_lab replay --case s1-split；线索文件 verify_lab/out/clues/CLUE-PRECISION-*.json",
+  "exact_rc": 0,
+  "mutation_ok": true,
+  "scale_rc": 0,
+  "scenarios_rc": 0
+}

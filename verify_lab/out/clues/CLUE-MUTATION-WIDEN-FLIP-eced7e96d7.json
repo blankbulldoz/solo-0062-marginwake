@@ -1,0 +1,183 @@
+{
+  "adapter": {
+    "kind": "mutation",
+    "mode": "widen-double"
+  },
+  "clue_id": "CLUE-MUTATION-WIDEN-FLIP-eced7e96d7",
+  "detected_codes": [
+    "BUDGET_STATUS_MISMATCH",
+    "GATE_MISMATCH",
+    "RANGE_MISMATCH"
+  ],
+  "finding_codes": [
+    "BUDGET_STATUS_MISMATCH",
+    "GATE_MISMATCH",
+    "RANGE_MISMATCH"
+  ],
+  "findings": [
+    {
+      "code": "RANGE_MISMATCH",
+      "detail": {
+        "api": 12,
+        "oracle": 6
+      },
+      "locator": {
+        "end": 60,
+        "source": "(aggregate)",
+        "wid": "lab-mut-widenflip",
+        "window": "budget"
+      },
+      "message": "budget.counts.boundary_bad 不一致：接口 12 / 参照 6",
+      "severity": "hard"
+    },
+    {
+      "code": "RANGE_MISMATCH",
+      "detail": {
+        "api": 1112,
+        "oracle": 1106
+      },
+      "locator": {
+        "end": 60,
+        "source": "(aggregate)",
+        "wid": "lab-mut-widenflip",
+        "window": "budget"
+      },
+      "message": "budget.counts.total_max 不一致：接口 1112 / 参照 1106",
+      "severity": "hard"
+    },
+    {
+      "code": "RANGE_MISMATCH",
+      "detail": {
+        "api": -0.88,
+        "frac": [
+          "253/50",
+          "11"
+        ],
+        "oracle": 5.06
+      },
+      "locator": {
+        "end": 60,
+        "wid": "lab-mut-widenflip",
+        "window": "budget"
+      },
+      "message": "budget.remaining_low 显示范围不一致：接口 -0.88 / 参照 5.06 （精确 253/50 .. 11）",
+      "severity": "hard"
+    },
+    {
+      "code": "BUDGET_STATUS_MISMATCH",
+      "detail": {
+        "api": "ambiguous",
+        "oracle": "positive"
+      },
+      "locator": {
+        "end": 60,
+        "wid": "lab-mut-widenflip",
+        "window": "budget"
+      },
+      "message": "budget 状态不一致：接口 ambiguous / 参照 positive",
+      "severity": "hard"
+    },
+    {
+      "code": "GATE_MISMATCH",
+      "detail": {},
+      "locator": {
+        "end": 60,
+        "wid": "lab-mut-widenflip"
+      },
+      "message": "裁决不一致：接口 {'state': 'review', 'reasons': ['budget_ambiguous']} / 参照 {'state': 'allow', 'reasons': []}",
+      "severity": "hard"
+    }
+  ],
+  "kind": "mutation-widen-flip",
+  "locator": {
+    "end": 60,
+    "source": "(aggregate)",
+    "wid": "lab-mut-widenflip",
+    "window": "budget"
+  },
+  "minimization_steps": [],
+  "minimized_codes": [
+    "BUDGET_STATUS_MISMATCH",
+    "GATE_MISMATCH",
+    "RANGE_MISMATCH"
+  ],
+  "minimized_samples": 4,
+  "repro": "python3 -m verify_lab replay --clue <本文件路径>",
+  "required_codes": [
+    "RANGE_MISMATCH",
+    "BUDGET_STATUS_MISMATCH",
+    "GATE_MISMATCH"
+  ],
+  "summary": "模拟边界差量被重复计数，范围异常放宽并可能翻转裁决",
+  "title": "变异自检：异常放宽把可放行窗口翻成待核，裁决差异被捕获",
+  "world": {
+    "contract": {
+      "exemptions": [
+        {
+          "id": "ex-w",
+          "reason": "核对实验室豁免",
+          "source": "w",
+          "span": [
+            25,
+            35
+          ]
+        }
+      ],
+      "id": "lab-mut-widenflip",
+      "policy": {
+        "budget_window": 60,
+        "burn_milli": 2000,
+        "long_window": 30,
+        "max_gap": 40,
+        "min_requests": 1,
+        "short_window": 10,
+        "slo_ppm": 990000
+      },
+      "sources": [
+        {
+          "id": "w",
+          "label": "w",
+          "roster": [
+            [
+              0,
+              120
+            ]
+          ]
+        }
+      ],
+      "title": "变异用：放宽翻转"
+    },
+    "end": 60,
+    "samples": [
+      {
+        "bad": 0,
+        "epoch": "e1",
+        "source": "w",
+        "tick": 0,
+        "total": 0
+      },
+      {
+        "bad": 0,
+        "epoch": "e1",
+        "source": "w",
+        "tick": 10,
+        "total": 1000
+      },
+      {
+        "bad": 6,
+        "epoch": "e1",
+        "source": "w",
+        "tick": 50,
+        "total": 1006
+      },
+      {
+        "bad": 6,
+        "epoch": "e1",
+        "source": "w",
+        "tick": 60,
+        "total": 1106
+      }
+    ],
+    "wid": "lab-mut-widenflip"
+  }
+}

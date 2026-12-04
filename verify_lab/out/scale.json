@@ -1,0 +1,195 @@
+{
+  "elapsed_seconds": 0.15,
+  "result": {
+    "checks": [
+      {
+        "api_budget_range": [
+          -624.8129,
+          -603.6391
+        ],
+        "api_budget_status": "exhausted",
+        "api_gate": {
+          "reasons": [
+            "budget_exhausted",
+            "burn_active"
+          ],
+          "state": "hold"
+        },
+        "contrast": null,
+        "end": 1253,
+        "oracle_budget_status": "exhausted",
+        "oracle_gate": {
+          "reasons": [
+            "budget_exhausted",
+            "burn_active"
+          ],
+          "state": "hold"
+        },
+        "revision": 2
+      }
+    ],
+    "clue_path": null,
+    "elapsed_seconds": 0.12,
+    "enumeration": {
+      "corner": {
+        "checked": false,
+        "closed_high": "-6036391/10000",
+        "closed_low": "-6248129/10000",
+        "nodes": 532024150374006576530952138353556480000000000000,
+        "reason": "grid 532024150374006576530952138353556480000000000000 > budget 200000"
+      },
+      "grid_nodes": 532024150374006576530952138353556480000000000000,
+      "hist_violations": 0,
+      "hist_worlds_checked": 4,
+      "precision_flags": []
+    },
+    "hard_findings": [],
+    "info_findings": [],
+    "named_worlds": {
+      "corner-high#24454": {
+        "eval": {
+          "budget": {
+            "bad": 607,
+            "good": 33002,
+            "remaining_frac": "-6036391/10000",
+            "status": "exhausted"
+          },
+          "burn": "active",
+          "burn_windows": {
+            "long": {
+              "bad": 192,
+              "good": 10133,
+              "ratio_frac": "76800/413",
+              "state": "over"
+            },
+            "short": {
+              "bad": 49,
+              "good": 3526,
+              "ratio_frac": "19600/143",
+              "state": "over"
+            }
+          },
+          "gate": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          }
+        },
+        "expect_gate": null,
+        "gate": "hold"
+      },
+      "corner-low#24454": {
+        "eval": {
+          "budget": {
+            "bad": 628,
+            "good": 31243,
+            "remaining_frac": "-6248129/10000",
+            "status": "exhausted"
+          },
+          "burn": "active",
+          "burn_windows": {
+            "long": {
+              "bad": 197,
+              "good": 9898,
+              "ratio_frac": "394000/2019",
+              "state": "over"
+            },
+            "short": {
+              "bad": 54,
+              "good": 3291,
+              "ratio_frac": "36000/223",
+              "state": "over"
+            }
+          },
+          "gate": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          }
+        },
+        "expect_gate": null,
+        "gate": "hold"
+      },
+      "random#24454-0": {
+        "eval": {
+          "budget": {
+            "bad": 617,
+            "good": 32157,
+            "remaining_frac": "-3068613/5000",
+            "status": "exhausted"
+          },
+          "burn": "active",
+          "burn_windows": {
+            "long": {
+              "bad": 198,
+              "good": 10123,
+              "ratio_frac": "1980000/10321",
+              "state": "over"
+            },
+            "short": {
+              "bad": 55,
+              "good": 3577,
+              "ratio_frac": "34375/227",
+              "state": "over"
+            }
+          },
+          "gate": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          }
+        },
+        "expect_gate": null,
+        "gate": "hold"
+      },
+      "random#24454-1": {
+        "eval": {
+          "budget": {
+            "bad": 620,
+            "good": 32079,
+            "remaining_frac": "-6167301/10000",
+            "status": "exhausted"
+          },
+          "burn": "active",
+          "burn_windows": {
+            "long": {
+              "bad": 197,
+              "good": 10136,
+              "ratio_frac": "1970000/10333",
+              "state": "over"
+            },
+            "short": {
+              "bad": 56,
+              "good": 3553,
+              "ratio_frac": "560000/3609",
+              "state": "over"
+            }
+          },
+          "gate": {
+            "reasons": [
+              "budget_exhausted",
+              "burn_active"
+            ],
+            "state": "hold"
+          }
+        },
+        "expect_gate": null,
+        "gate": "hold"
+      }
+    },
+    "ok": true,
+    "pinned": [],
+    "tags": [
+      "scale",
+      "daily"
+    ],
+    "title": "规模世界 4 源 × 501 点",
+    "wid": "lab-scale"
+  }
+}

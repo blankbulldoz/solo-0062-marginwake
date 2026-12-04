@@ -1,0 +1,323 @@
+{
+  "all_corner_ok": true,
+  "anchors": [
+    {
+      "case": "S1-budget",
+      "checked": true,
+      "closed_high": "78/5",
+      "closed_low": "-168/5",
+      "grid_max": "78/5",
+      "grid_min": "-168/5",
+      "nodes": 39401,
+      "ok": true,
+      "outcomes": 39401
+    },
+    {
+      "case": "lab-s2-zero",
+      "checked": true,
+      "closed_high": "0",
+      "closed_low": "0",
+      "grid_max": "0",
+      "grid_min": "0",
+      "nodes": 1,
+      "ok": true,
+      "outcomes": 1
+    },
+    {
+      "case": "lab-s2-plus1",
+      "checked": true,
+      "closed_high": "1/100",
+      "closed_low": "1/100",
+      "grid_max": "1/100",
+      "grid_min": "1/100",
+      "nodes": 1,
+      "ok": true,
+      "outcomes": 1
+    },
+    {
+      "case": "lab-s2-minus1",
+      "checked": true,
+      "closed_high": "-1/100",
+      "closed_low": "-1/100",
+      "grid_max": "-1/100",
+      "grid_min": "-1/100",
+      "nodes": 1,
+      "ok": true,
+      "outcomes": 1
+    },
+    {
+      "case": "lab-s2-round",
+      "checked": true,
+      "closed_high": "1/1000000",
+      "closed_low": "1/1000000",
+      "grid_max": "1/1000000",
+      "grid_min": "1/1000000",
+      "nodes": 1,
+      "ok": true,
+      "outcomes": 1
+    },
+    {
+      "case": "lab-edge-zero",
+      "checked": true,
+      "closed_high": "0",
+      "closed_low": "0",
+      "grid_max": "0",
+      "grid_min": "0",
+      "nodes": 1,
+      "ok": true,
+      "outcomes": 1
+    },
+    {
+      "case": "lab-edge-overlap",
+      "checked": true,
+      "closed_high": "64/5",
+      "closed_low": "-84/5",
+      "grid_max": "64/5",
+      "grid_min": "-84/5",
+      "nodes": 20601,
+      "ok": true,
+      "outcomes": 20601
+    },
+    {
+      "case": "lab-edge-epoch",
+      "checked": true,
+      "closed_high": "-27/10",
+      "closed_low": "-27/10",
+      "grid_max": "-27/10",
+      "grid_min": "-27/10",
+      "nodes": 1,
+      "ok": true,
+      "outcomes": 1
+    }
+  ],
+  "growth_table": [
+    {
+      "c=1": {
+        "exhaustive": true,
+        "nodes": 4
+      },
+      "c=2": {
+        "exhaustive": true,
+        "nodes": 9
+      },
+      "c=3": {
+        "exhaustive": true,
+        "nodes": 16
+      },
+      "c=5": {
+        "exhaustive": true,
+        "nodes": 36
+      },
+      "c=8": {
+        "exhaustive": true,
+        "nodes": 81
+      },
+      "segments": 1
+    },
+    {
+      "c=1": {
+        "exhaustive": true,
+        "nodes": 16
+      },
+      "c=2": {
+        "exhaustive": true,
+        "nodes": 81
+      },
+      "c=3": {
+        "exhaustive": true,
+        "nodes": 256
+      },
+      "c=5": {
+        "exhaustive": true,
+        "nodes": 1296
+      },
+      "c=8": {
+        "exhaustive": true,
+        "nodes": 6561
+      },
+      "segments": 2
+    },
+    {
+      "c=1": {
+        "exhaustive": true,
+        "nodes": 64
+      },
+      "c=2": {
+        "exhaustive": true,
+        "nodes": 729
+      },
+      "c=3": {
+        "exhaustive": true,
+        "nodes": 4096
+      },
+      "c=5": {
+        "exhaustive": true,
+        "nodes": 46656
+      },
+      "c=8": {
+        "exhaustive": true,
+        "nodes": 531441
+      },
+      "segments": 3
+    },
+    {
+      "c=1": {
+        "exhaustive": true,
+        "nodes": 256
+      },
+      "c=2": {
+        "exhaustive": true,
+        "nodes": 6561
+      },
+      "c=3": {
+        "exhaustive": true,
+        "nodes": 65536
+      },
+      "c=5": {
+        "exhaustive": true,
+        "nodes": 1679616
+      },
+      "c=8": {
+        "exhaustive": false,
+        "nodes": 43046721
+      },
+      "segments": 4
+    },
+    {
+      "c=1": {
+        "exhaustive": true,
+        "nodes": 1024
+      },
+      "c=2": {
+        "exhaustive": true,
+        "nodes": 59049
+      },
+      "c=3": {
+        "exhaustive": true,
+        "nodes": 1048576
+      },
+      "c=5": {
+        "exhaustive": false,
+        "nodes": 60466176
+      },
+      "c=8": {
+        "exhaustive": false,
+        "nodes": 3486784401
+      },
+      "segments": 5
+    },
+    {
+      "c=1": {
+        "exhaustive": true,
+        "nodes": 4096
+      },
+      "c=2": {
+        "exhaustive": true,
+        "nodes": 531441
+      },
+      "c=3": {
+        "exhaustive": true,
+        "nodes": 16777216
+      },
+      "c=5": {
+        "exhaustive": false,
+        "nodes": 2176782336
+      },
+      "c=8": {
+        "exhaustive": false,
+        "nodes": 282429536481
+      },
+      "segments": 6
+    }
+  ],
+  "timing": [
+    {
+      "algebra_seconds": 6e-05,
+      "budget_high": "1/50",
+      "budget_low": "-99/50",
+      "delta_bad": 1,
+      "delta_good": 1,
+      "grid_nodes": 16,
+      "grid_outcomes": 16,
+      "grid_seconds": 3e-05,
+      "grid_skipped": false,
+      "kind": "small-grid",
+      "segments": 2
+    },
+    {
+      "algebra_seconds": 7e-05,
+      "budget_high": "1/25",
+      "budget_low": "-99/25",
+      "delta_bad": 1,
+      "delta_good": 1,
+      "grid_nodes": 256,
+      "grid_outcomes": 256,
+      "grid_seconds": 0.000251,
+      "grid_skipped": false,
+      "kind": "small-grid",
+      "segments": 4
+    },
+    {
+      "algebra_seconds": 7.7e-05,
+      "budget_high": "3/50",
+      "budget_low": "-297/50",
+      "delta_bad": 1,
+      "delta_good": 1,
+      "grid_nodes": 4096,
+      "grid_outcomes": 4096,
+      "grid_seconds": 0.006824,
+      "grid_skipped": false,
+      "kind": "small-grid",
+      "segments": 6
+    },
+    {
+      "algebra_seconds": 0.000112,
+      "budget_high": "2/25",
+      "budget_low": "-198/25",
+      "delta_bad": 2,
+      "delta_good": 2,
+      "grid_nodes": 6561,
+      "grid_outcomes": 6561,
+      "grid_seconds": 0.006918,
+      "grid_skipped": false,
+      "kind": "small-grid",
+      "segments": 4
+    },
+    {
+      "algebra_seconds": 0.000122,
+      "budget_high": "400",
+      "budget_low": "-3960",
+      "delta_bad": 500,
+      "delta_good": 5000,
+      "grid_nodes": 1552947032992040831777289310867755841194462867044001,
+      "grid_seconds": null,
+      "grid_skipped": true,
+      "kind": "large-algebra",
+      "segments": 8
+    },
+    {
+      "algebra_seconds": 9.1e-05,
+      "budget_high": "4000",
+      "budget_low": "-39600",
+      "delta_bad": 5000,
+      "delta_good": 50000,
+      "grid_nodes": 15285665708095779317986861904625904633062173345944353837086700440001,
+      "grid_seconds": null,
+      "grid_skipped": true,
+      "kind": "large-algebra",
+      "segments": 8
+    },
+    {
+      "algebra_seconds": 0.00018,
+      "budget_high": "160000",
+      "budget_low": "-1584000",
+      "delta_bad": 100000,
+      "delta_good": 1000000,
+      "grid_nodes": 100017601468077178869222223308525310126740714334569350920653653007874583109980422012459341622677584577541564354250447588671461817030813608388954910158549142771760146800017600001,
+      "grid_seconds": null,
+      "grid_skipped": true,
+      "kind": "large-algebra",
+      "segments": 16
+    }
+  ]
+}

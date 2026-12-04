@@ -43,3 +43,15 @@ python3 -m marginwake --check all
 ```
 
 可用 `register`、`ingest`、`coverage`、`budget`、`burn`、`compare`、`preview`、`seal`、`trace`、`verify` 单独走查。核验会在临时目录和本机临时端口使用真实生产接口，关闭进程时清理。正式自动化测试暂缓，样例不连接外部系统或生产数据。
+
+## 独立核对实验室（发布值守复验）
+
+`verify_lab/` 是面向值守侧的独立核对工具：用自带的有理数参照器（不导入核算模块）对照真实 HTTP 接口的预算范围与裁决，并以「同一组累计点对应多种事件发生位置」的世界枚举检查界的完备性与范围精度。
+
+```bash
+python3 -m verify_lab daily          # 三类必复演样例 + 53 世界家族 + 精确网格锚点 + 规模计时 + 变异自检
+python3 -m verify_lab scenarios       # 仅跑 S1 豁免切两块 / S2 零附近 / S3 补采消缺口
+python3 -m verify_lab replay --case s1-split
+```
+
+三类钉死样例：一段差量被维护豁免切成两块（`lab-s1-split`，范围 `[-33.6, 15.6]` 与手算一致且存在可放行位置世界）、预算余量精确落在零附近（`lab-s2-zero/plus1/minus1/round`，含 1e-6 被四位显示成 `0.0` 但精确放行的陷阱）、石桥原水位 `[25,40)` 缺口补采后消失（`stonebridge` 水位 1→2，待核→放行，对照 gained `[[25,40]]`）。日常快速办法为「角点代数全量对照 + 种子位置抽样 + 小网格穷举锚」，其证明边界与切回精确对照的条件、可缩小复现的差错线索见 `verify_lab/README.md` 与 `VERIFICATION_REPORT.md`。
