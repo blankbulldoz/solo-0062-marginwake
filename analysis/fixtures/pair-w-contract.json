@@ -1,0 +1,21 @@
+{
+  "id": "pair-w",
+  "title": "决策复演 · 窗口边界两侧（无豁免，同累计、不同归属）",
+  "policy": {
+    "slo_ppm": 990000,
+    "budget_window": 5,
+    "short_window": 2,
+    "long_window": 3,
+    "min_requests": 100,
+    "burn_milli": 2000,
+    "max_gap": 10
+  },
+  "sources": [
+    {
+      "id": "srv",
+      "label": "合成网关",
+      "roster": [[0, 20]]
+    }
+  ],
+  "exemptions": []
+}

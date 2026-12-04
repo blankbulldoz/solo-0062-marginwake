@@ -1,0 +1,581 @@
+{
+  "coarse": {
+    "version": 1,
+    "workspace": "pair-m",
+    "revision": 1,
+    "end": 10,
+    "policy": {
+      "slo_ppm": 990000,
+      "budget_window": 10,
+      "short_window": 2,
+      "long_window": 5,
+      "min_requests": 100,
+      "burn_milli": 1000,
+      "max_gap": 10
+    },
+    "windows": {
+      "budget": {
+        "span": [
+          0,
+          10
+        ],
+        "required_minutes": 8,
+        "covered_minutes": 8,
+        "counts": {
+          "exact_good": 200,
+          "exact_bad": 0,
+          "boundary_good": 990,
+          "boundary_bad": 10,
+          "total_min": 200,
+          "total_max": 1200
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 8,
+            "covered_minutes": 8,
+            "exempt_minutes": 2,
+            "roster": [
+              [
+                0,
+                10
+              ]
+            ],
+            "eligible": [
+              [
+                0,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "covered": [
+              [
+                0,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "missing": [],
+            "exempt": [
+              [
+                7,
+                9
+              ]
+            ]
+          }
+        },
+        "status": "ambiguous",
+        "remaining_low": -7.9,
+        "remaining_high": 11.9
+      },
+      "short": {
+        "span": [
+          8,
+          10
+        ],
+        "required_minutes": 1,
+        "covered_minutes": 1,
+        "counts": {
+          "exact_good": 0,
+          "exact_bad": 0,
+          "boundary_good": 990,
+          "boundary_bad": 10,
+          "total_min": 0,
+          "total_max": 1000
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 1,
+            "covered_minutes": 1,
+            "exempt_minutes": 1,
+            "roster": [
+              [
+                8,
+                10
+              ]
+            ],
+            "eligible": [
+              [
+                9,
+                10
+              ]
+            ],
+            "covered": [
+              [
+                9,
+                10
+              ]
+            ],
+            "missing": [],
+            "exempt": [
+              [
+                8,
+                9
+              ]
+            ]
+          }
+        },
+        "state": "unknown",
+        "low": null,
+        "high": null
+      },
+      "long": {
+        "span": [
+          5,
+          10
+        ],
+        "required_minutes": 3,
+        "covered_minutes": 3,
+        "counts": {
+          "exact_good": 0,
+          "exact_bad": 0,
+          "boundary_good": 990,
+          "boundary_bad": 10,
+          "total_min": 0,
+          "total_max": 1000
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 3,
+            "covered_minutes": 3,
+            "exempt_minutes": 2,
+            "roster": [
+              [
+                5,
+                10
+              ]
+            ],
+            "eligible": [
+              [
+                5,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "covered": [
+              [
+                5,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "missing": [],
+            "exempt": [
+              [
+                7,
+                9
+              ]
+            ]
+          }
+        },
+        "state": "unknown",
+        "low": null,
+        "high": null
+      }
+    },
+    "burn": "unknown",
+    "gate": {
+      "state": "review",
+      "reasons": [
+        "budget_ambiguous",
+        "burn_unknown"
+      ]
+    }
+  },
+  "fine_A": {
+    "version": 1,
+    "workspace": "pair-m",
+    "revision": 1,
+    "end": 10,
+    "policy": {
+      "slo_ppm": 990000,
+      "budget_window": 10,
+      "short_window": 2,
+      "long_window": 5,
+      "min_requests": 100,
+      "burn_milli": 1000,
+      "max_gap": 10
+    },
+    "windows": {
+      "budget": {
+        "span": [
+          0,
+          10
+        ],
+        "required_minutes": 8,
+        "covered_minutes": 8,
+        "counts": {
+          "exact_good": 690,
+          "exact_bad": 0,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 690,
+          "total_max": 690
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 8,
+            "covered_minutes": 8,
+            "exempt_minutes": 2,
+            "roster": [
+              [
+                0,
+                10
+              ]
+            ],
+            "eligible": [
+              [
+                0,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "covered": [
+              [
+                0,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "missing": [],
+            "exempt": [
+              [
+                7,
+                9
+              ]
+            ]
+          }
+        },
+        "status": "positive",
+        "remaining_low": 6.9,
+        "remaining_high": 6.9
+      },
+      "short": {
+        "span": [
+          8,
+          10
+        ],
+        "required_minutes": 1,
+        "covered_minutes": 1,
+        "counts": {
+          "exact_good": 0,
+          "exact_bad": 0,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 0,
+          "total_max": 0
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 1,
+            "covered_minutes": 1,
+            "exempt_minutes": 1,
+            "roster": [
+              [
+                8,
+                10
+              ]
+            ],
+            "eligible": [
+              [
+                9,
+                10
+              ]
+            ],
+            "covered": [
+              [
+                9,
+                10
+              ]
+            ],
+            "missing": [],
+            "exempt": [
+              [
+                8,
+                9
+              ]
+            ]
+          }
+        },
+        "state": "unknown",
+        "low": null,
+        "high": null
+      },
+      "long": {
+        "span": [
+          5,
+          10
+        ],
+        "required_minutes": 3,
+        "covered_minutes": 3,
+        "counts": {
+          "exact_good": 490,
+          "exact_bad": 0,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 490,
+          "total_max": 490
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 3,
+            "covered_minutes": 3,
+            "exempt_minutes": 2,
+            "roster": [
+              [
+                5,
+                10
+              ]
+            ],
+            "eligible": [
+              [
+                5,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "covered": [
+              [
+                5,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "missing": [],
+            "exempt": [
+              [
+                7,
+                9
+              ]
+            ]
+          }
+        },
+        "state": "under",
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "burn": "clear",
+    "gate": {
+      "state": "allow",
+      "reasons": []
+    }
+  },
+  "fine_B": {
+    "version": 1,
+    "workspace": "pair-m",
+    "revision": 1,
+    "end": 10,
+    "policy": {
+      "slo_ppm": 990000,
+      "budget_window": 10,
+      "short_window": 2,
+      "long_window": 5,
+      "min_requests": 100,
+      "burn_milli": 1000,
+      "max_gap": 10
+    },
+    "windows": {
+      "budget": {
+        "span": [
+          0,
+          10
+        ],
+        "required_minutes": 8,
+        "covered_minutes": 8,
+        "counts": {
+          "exact_good": 690,
+          "exact_bad": 10,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 700,
+          "total_max": 700
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 8,
+            "covered_minutes": 8,
+            "exempt_minutes": 2,
+            "roster": [
+              [
+                0,
+                10
+              ]
+            ],
+            "eligible": [
+              [
+                0,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "covered": [
+              [
+                0,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "missing": [],
+            "exempt": [
+              [
+                7,
+                9
+              ]
+            ]
+          }
+        },
+        "status": "exhausted",
+        "remaining_low": -3.0,
+        "remaining_high": -3.0
+      },
+      "short": {
+        "span": [
+          8,
+          10
+        ],
+        "required_minutes": 1,
+        "covered_minutes": 1,
+        "counts": {
+          "exact_good": 0,
+          "exact_bad": 10,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 10,
+          "total_max": 10
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 1,
+            "covered_minutes": 1,
+            "exempt_minutes": 1,
+            "roster": [
+              [
+                8,
+                10
+              ]
+            ],
+            "eligible": [
+              [
+                9,
+                10
+              ]
+            ],
+            "covered": [
+              [
+                9,
+                10
+              ]
+            ],
+            "missing": [],
+            "exempt": [
+              [
+                8,
+                9
+              ]
+            ]
+          }
+        },
+        "state": "unknown",
+        "low": null,
+        "high": null
+      },
+      "long": {
+        "span": [
+          5,
+          10
+        ],
+        "required_minutes": 3,
+        "covered_minutes": 3,
+        "counts": {
+          "exact_good": 490,
+          "exact_bad": 10,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 500,
+          "total_max": 500
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 3,
+            "covered_minutes": 3,
+            "exempt_minutes": 2,
+            "roster": [
+              [
+                5,
+                10
+              ]
+            ],
+            "eligible": [
+              [
+                5,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "covered": [
+              [
+                5,
+                7
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "missing": [],
+            "exempt": [
+              [
+                7,
+                9
+              ]
+            ]
+          }
+        },
+        "state": "over",
+        "low": 2.0,
+        "high": 2.0
+      }
+    },
+    "burn": "unknown",
+    "gate": {
+      "state": "hold",
+      "reasons": [
+        "budget_exhausted",
+        "burn_unknown"
+      ]
+    }
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "coarse": {
+    "version": 1,
+    "workspace": "pair-w",
+    "revision": 1,
+    "end": 13,
+    "policy": {
+      "slo_ppm": 990000,
+      "budget_window": 5,
+      "short_window": 2,
+      "long_window": 3,
+      "min_requests": 100,
+      "burn_milli": 2000,
+      "max_gap": 10
+    },
+    "windows": {
+      "budget": {
+        "span": [
+          8,
+          13
+        ],
+        "required_minutes": 5,
+        "covered_minutes": 5,
+        "counts": {
+          "exact_good": 0,
+          "exact_bad": 0,
+          "boundary_good": 1393,
+          "boundary_bad": 7,
+          "total_min": 0,
+          "total_max": 1400
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 5,
+            "covered_minutes": 5,
+            "exempt_minutes": 0,
+            "roster": [
+              [
+                8,
+                13
+              ]
+            ],
+            "eligible": [
+              [
+                8,
+                13
+              ]
+            ],
+            "covered": [
+              [
+                8,
+                13
+              ]
+            ],
+            "missing": [],
+            "exempt": []
+          }
+        },
+        "status": "insufficient",
+        "remaining_low": -6.93,
+        "remaining_high": 13.93
+      },
+      "short": {
+        "span": [
+          11,
+          13
+        ],
+        "required_minutes": 2,
+        "covered_minutes": 2,
+        "counts": {
+          "exact_good": 0,
+          "exact_bad": 0,
+          "boundary_good": 397,
+          "boundary_bad": 3,
+          "total_min": 0,
+          "total_max": 400
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 2,
+            "covered_minutes": 2,
+            "exempt_minutes": 0,
+            "roster": [
+              [
+                11,
+                13
+              ]
+            ],
+            "eligible": [
+              [
+                11,
+                13
+              ]
+            ],
+            "covered": [
+              [
+                11,
+                13
+              ]
+            ],
+            "missing": [],
+            "exempt": []
+          }
+        },
+        "state": "unknown",
+        "low": null,
+        "high": null
+      },
+      "long": {
+        "span": [
+          10,
+          13
+        ],
+        "required_minutes": 3,
+        "covered_minutes": 3,
+        "counts": {
+          "exact_good": 0,
+          "exact_bad": 0,
+          "boundary_good": 397,
+          "boundary_bad": 3,
+          "total_min": 0,
+          "total_max": 400
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 3,
+            "covered_minutes": 3,
+            "exempt_minutes": 0,
+            "roster": [
+              [
+                10,
+                13
+              ]
+            ],
+            "eligible": [
+              [
+                10,
+                13
+              ]
+            ],
+            "covered": [
+              [
+                10,
+                13
+              ]
+            ],
+            "missing": [],
+            "exempt": []
+          }
+        },
+        "state": "unknown",
+        "low": null,
+        "high": null
+      }
+    },
+    "burn": "unknown",
+    "gate": {
+      "state": "review",
+      "reasons": [
+        "budget_insufficient",
+        "burn_unknown"
+      ]
+    }
+  },
+  "fine_A": {
+    "version": 1,
+    "workspace": "pair-w",
+    "revision": 1,
+    "end": 13,
+    "policy": {
+      "slo_ppm": 990000,
+      "budget_window": 5,
+      "short_window": 2,
+      "long_window": 3,
+      "min_requests": 100,
+      "burn_milli": 2000,
+      "max_gap": 10
+    },
+    "windows": {
+      "budget": {
+        "span": [
+          8,
+          13
+        ],
+        "required_minutes": 5,
+        "covered_minutes": 5,
+        "counts": {
+          "exact_good": 493,
+          "exact_bad": 7,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 500,
+          "total_max": 500
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 5,
+            "covered_minutes": 5,
+            "exempt_minutes": 0,
+            "roster": [
+              [
+                8,
+                13
+              ]
+            ],
+            "eligible": [
+              [
+                8,
+                13
+              ]
+            ],
+            "covered": [
+              [
+                8,
+                13
+              ]
+            ],
+            "missing": [],
+            "exempt": []
+          }
+        },
+        "status": "exhausted",
+        "remaining_low": -2.0,
+        "remaining_high": -2.0
+      },
+      "short": {
+        "span": [
+          11,
+          13
+        ],
+        "required_minutes": 2,
+        "covered_minutes": 2,
+        "counts": {
+          "exact_good": 197,
+          "exact_bad": 3,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 200,
+          "total_max": 200
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 2,
+            "covered_minutes": 2,
+            "exempt_minutes": 0,
+            "roster": [
+              [
+                11,
+                13
+              ]
+            ],
+            "eligible": [
+              [
+                11,
+                13
+              ]
+            ],
+            "covered": [
+              [
+                11,
+                13
+              ]
+            ],
+            "missing": [],
+            "exempt": []
+          }
+        },
+        "state": "under",
+        "low": 1.5,
+        "high": 1.5
+      },
+      "long": {
+        "span": [
+          10,
+          13
+        ],
+        "required_minutes": 3,
+        "covered_minutes": 3,
+        "counts": {
+          "exact_good": 297,
+          "exact_bad": 3,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 300,
+          "total_max": 300
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 3,
+            "covered_minutes": 3,
+            "exempt_minutes": 0,
+            "roster": [
+              [
+                10,
+                13
+              ]
+            ],
+            "eligible": [
+              [
+                10,
+                13
+              ]
+            ],
+            "covered": [
+              [
+                10,
+                13
+              ]
+            ],
+            "missing": [],
+            "exempt": []
+          }
+        },
+        "state": "under",
+        "low": 1.0,
+        "high": 1.0
+      }
+    },
+    "burn": "clear",
+    "gate": {
+      "state": "hold",
+      "reasons": [
+        "budget_exhausted"
+      ]
+    }
+  },
+  "fine_B": {
+    "version": 1,
+    "workspace": "pair-w",
+    "revision": 1,
+    "end": 13,
+    "policy": {
+      "slo_ppm": 990000,
+      "budget_window": 5,
+      "short_window": 2,
+      "long_window": 3,
+      "min_requests": 100,
+      "burn_milli": 2000,
+      "max_gap": 10
+    },
+    "windows": {
+      "budget": {
+        "span": [
+          8,
+          13
+        ],
+        "required_minutes": 5,
+        "covered_minutes": 5,
+        "counts": {
+          "exact_good": 496,
+          "exact_bad": 4,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 500,
+          "total_max": 500
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 5,
+            "covered_minutes": 5,
+            "exempt_minutes": 0,
+            "roster": [
+              [
+                8,
+                13
+              ]
+            ],
+            "eligible": [
+              [
+                8,
+                13
+              ]
+            ],
+            "covered": [
+              [
+                8,
+                13
+              ]
+            ],
+            "missing": [],
+            "exempt": []
+          }
+        },
+        "status": "positive",
+        "remaining_low": 1.0,
+        "remaining_high": 1.0
+      },
+      "short": {
+        "span": [
+          11,
+          13
+        ],
+        "required_minutes": 2,
+        "covered_minutes": 2,
+        "counts": {
+          "exact_good": 200,
+          "exact_bad": 0,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 200,
+          "total_max": 200
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 2,
+            "covered_minutes": 2,
+            "exempt_minutes": 0,
+            "roster": [
+              [
+                11,
+                13
+              ]
+            ],
+            "eligible": [
+              [
+                11,
+                13
+              ]
+            ],
+            "covered": [
+              [
+                11,
+                13
+              ]
+            ],
+            "missing": [],
+            "exempt": []
+          }
+        },
+        "state": "under",
+        "low": 0.0,
+        "high": 0.0
+      },
+      "long": {
+        "span": [
+          10,
+          13
+        ],
+        "required_minutes": 3,
+        "covered_minutes": 3,
+        "counts": {
+          "exact_good": 300,
+          "exact_bad": 0,
+          "boundary_good": 0,
+          "boundary_bad": 0,
+          "total_min": 300,
+          "total_max": 300
+        },
+        "sources": {
+          "srv": {
+            "required_minutes": 3,
+            "covered_minutes": 3,
+            "exempt_minutes": 0,
+            "roster": [
+              [
+                10,
+                13
+              ]
+            ],
+            "eligible": [
+              [
+                10,
+                13
+              ]
+            ],
+            "covered": [
+              [
+                10,
+                13
+              ]
+            ],
+            "missing": [],
+            "exempt": []
+          }
+        },
+        "state": "under",
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "burn": "clear",
+    "gate": {
+      "state": "allow",
+      "reasons": []
+    }
+  }
+}

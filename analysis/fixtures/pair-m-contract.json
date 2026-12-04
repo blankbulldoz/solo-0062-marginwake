@@ -1,0 +1,28 @@
+{
+  "id": "pair-m",
+  "title": "决策复演 · 维护边界两侧（同累计、不同归属）",
+  "policy": {
+    "slo_ppm": 990000,
+    "budget_window": 10,
+    "short_window": 2,
+    "long_window": 5,
+    "min_requests": 100,
+    "burn_milli": 1000,
+    "max_gap": 10
+  },
+  "sources": [
+    {
+      "id": "srv",
+      "label": "合成网关",
+      "roster": [[0, 20]]
+    }
+  ],
+  "exemptions": [
+    {
+      "id": "maint",
+      "source": "srv",
+      "span": [7, 9],
+      "reason": "维护窗口 [7,9) 豁免，落在 5 分钟同步间隔内部"
+    }
+  ]
+}

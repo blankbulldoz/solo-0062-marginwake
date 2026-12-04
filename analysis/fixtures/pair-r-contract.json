@@ -1,0 +1,21 @@
+{
+  "id": "pair-r",
+  "title": "决策复演 · 进程重启跨代（同一观测，两种真实都可能）",
+  "policy": {
+    "slo_ppm": 990000,
+    "budget_window": 10,
+    "short_window": 2,
+    "long_window": 5,
+    "min_requests": 100,
+    "burn_milli": 2000,
+    "max_gap": 10
+  },
+  "sources": [
+    {
+      "id": "srv",
+      "label": "合成网关",
+      "roster": [[0, 20]]
+    }
+  ],
+  "exemptions": []
+}

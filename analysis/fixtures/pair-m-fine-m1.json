@@ -1,0 +1,16 @@
+{
+  "_comment": "M1：争议请求全部落在维护豁免 [7,9) 内；t0/t5/t10 累计与 coarse 完全一致",
+  "samples": [
+    {"source": "srv", "tick": 0, "epoch": "e", "total": 0, "bad": 0},
+    {"source": "srv", "tick": 1, "epoch": "e", "total": 40, "bad": 0},
+    {"source": "srv", "tick": 2, "epoch": "e", "total": 80, "bad": 0},
+    {"source": "srv", "tick": 3, "epoch": "e", "total": 120, "bad": 0},
+    {"source": "srv", "tick": 4, "epoch": "e", "total": 160, "bad": 0},
+    {"source": "srv", "tick": 5, "epoch": "e", "total": 200, "bad": 0},
+    {"source": "srv", "tick": 6, "epoch": "e", "total": 240, "bad": 0},
+    {"source": "srv", "tick": 7, "epoch": "e", "total": 690, "bad": 0},
+    {"source": "srv", "tick": 8, "epoch": "e", "total": 1190, "bad": 5},
+    {"source": "srv", "tick": 9, "epoch": "e", "total": 1200, "bad": 10},
+    {"source": "srv", "tick": 10, "epoch": "e", "total": 1200, "bad": 10}
+  ]
+}

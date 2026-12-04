@@ -1,0 +1,8 @@
+{
+  "_comment": "唯一可观测事实：tick5 进程代次切换，计数器归零；[5,10) 差量跨代不可采信，两种真实世界产生完全相同的本文件",
+  "samples": [
+    {"source": "srv", "tick": 0, "epoch": "boot-1", "total": 0, "bad": 0},
+    {"source": "srv", "tick": 5, "epoch": "boot-1", "total": 500, "bad": 0},
+    {"source": "srv", "tick": 10, "epoch": "boot-2", "total": 0, "bad": 0}
+  ]
+}

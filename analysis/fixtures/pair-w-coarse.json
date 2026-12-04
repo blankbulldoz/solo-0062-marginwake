@@ -1,0 +1,7 @@
+{
+  "samples": [
+    {"source": "srv", "tick": 0, "epoch": "e", "total": 0, "bad": 0},
+    {"source": "srv", "tick": 10, "epoch": "e", "total": 1000, "bad": 4},
+    {"source": "srv", "tick": 14, "epoch": "e", "total": 1400, "bad": 7}
+  ]
+}

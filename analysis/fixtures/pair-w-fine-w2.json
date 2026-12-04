@@ -1,0 +1,13 @@
+{
+  "_comment": "W2：同样 3 个坏请求全部在预算窗 [8,13) 之外的 [13,14)；t10/t14 累计与 coarse、W1 完全相同",
+  "samples": [
+    {"source": "srv", "tick": 0, "epoch": "e", "total": 0, "bad": 0},
+    {"source": "srv", "tick": 8, "epoch": "e", "total": 800, "bad": 0},
+    {"source": "srv", "tick": 9, "epoch": "e", "total": 900, "bad": 0},
+    {"source": "srv", "tick": 10, "epoch": "e", "total": 1000, "bad": 4},
+    {"source": "srv", "tick": 11, "epoch": "e", "total": 1100, "bad": 4},
+    {"source": "srv", "tick": 12, "epoch": "e", "total": 1200, "bad": 4},
+    {"source": "srv", "tick": 13, "epoch": "e", "total": 1300, "bad": 4},
+    {"source": "srv", "tick": 14, "epoch": "e", "total": 1400, "bad": 7}
+  ]
+}
