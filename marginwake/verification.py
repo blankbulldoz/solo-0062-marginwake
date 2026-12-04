@@ -157,8 +157,143 @@ def verify(call):
     call(WS + '/verify', downloaded, 409)
 
 
+CORRECTION_WS = '/watchkeeper'
+
+
+def correction_contract():
+    return {
+        'id': 'watchkeeper', 'title': '值守纠正 · 相邻同代点',
+        'policy': {'slo_ppm': 990000, 'budget_window': 20, 'short_window': 10,
+                   'long_window': 20, 'min_requests': 1, 'burn_milli': 2000, 'max_gap': 10},
+        'sources': [{'id': 'east', 'label': '东岸网关', 'roster': [[0, 240]]}],
+        'exemptions': [],
+    }
+
+
+def correction_base():
+    # 四个相邻同代点；单独修 tick 10 会令好请求倒走，单独修 tick 20 会令坏请求倒走，
+    # 只有两点成组替换后，整条同代序列的好、坏累计才都保持非负增长。
+    return {'samples': [
+        {'source': 'east', 'tick': 0, 'epoch': 'boot-a', 'total': 0, 'bad': 0},
+        {'source': 'east', 'tick': 10, 'epoch': 'boot-a', 'total': 100, 'bad': 1},
+        {'source': 'east', 'tick': 20, 'epoch': 'boot-a', 'total': 102, 'bad': 3},
+        {'source': 'east', 'tick': 30, 'epoch': 'boot-a', 'total': 200, 'bad': 3},
+    ]}
+
+
+def correction_request(revision, *, request_id=None, points=None):
+    body = {
+        'revision': revision, 'reason': '值守把累计坏请求登记反了，按原始凭证成组纠正',
+        'operator': 'duty-chen', 'end': 20,
+        'corrections': points if points is not None else [
+            {'source': 'east', 'tick': 10, 'epoch': 'boot-a', 'total': 100, 'bad': 0},
+            {'source': 'east', 'tick': 20, 'epoch': 'boot-a', 'total': 102, 'bad': 0},
+        ],
+    }
+    if request_id is not None:
+        body['request_id'] = request_id
+    return body
+
+
+def correction(call):
+    call('', correction_contract(), 201)
+    require(call(CORRECTION_WS + '/samples', correction_base())['revision'] == 1, '纠正前应建立初始水位')
+
+    # 封存纠正前的发布依据，验证旧水位与凭证在纠正后仍可复查。
+    sealed = call(CORRECTION_WS + '/evidence',
+                  {'change_ref': 'CHG-551', 'end': 20, 'revision': 1}, 201)
+    require(sealed['report']['gate']['state'] == 'hold', '纠正前的准入应为退回')
+
+    preview = call(CORRECTION_WS + '/corrections/preview', correction_request(1))
+    require(preview['base_revision'] == 1 and preview['revision'] == 2, '预览应给出新水位而不写入')
+    require(call(CORRECTION_WS)['revision'] == 1, '预览不能推进观测水位')
+    require([row['span'] for row in preview['affected_spans']] == [[0, 10], [10, 20], [20, 30]],
+            '受影响区间须越过被修分钟，覆盖两侧相邻差量')
+    require(all(row['changed'] for row in preview['affected_spans']), '受影响差量均应重算')
+    changed_span = next(row for row in preview['affected_spans'] if row['span'] == [10, 20])
+    require((changed_span['before']['good'], changed_span['before']['bad']) == (0, 2),
+            '预览须保留旧水位看到的差量')
+    require((changed_span['after']['good'], changed_span['after']['bad']) == (2, 0),
+            '预览须给出新水位差量')
+    require(preview['points'][0]['before'] == {'total': 100, 'bad': 1}
+            and preview['points'][0]['after'] == {'total': 100, 'bad': 0}, '预览须列出每个点的原值与新值')
+    require(preview['gate_before']['state'] == 'hold' and preview['gate_after']['state'] == 'allow',
+            '预览须同时给出纠正前后的准入')
+    require('burn_active' in preview['gate_before']['reasons']
+            and preview['gate_after']['reasons'] == [], '准入理由变化须可在预览确认')
+
+    # 相邻同代点：单独修任意一个都会让好请求或坏请求倒走，只有成组提交序列才成立。
+    only_first = correction_request(1, points=[
+        {'source': 'east', 'tick': 10, 'epoch': 'boot-a', 'total': 100, 'bad': 0}])
+    call(CORRECTION_WS + '/corrections/preview', only_first, 409)
+    only_second = correction_request(1, points=[
+        {'source': 'east', 'tick': 20, 'epoch': 'boot-a', 'total': 102, 'bad': 0}])
+    call(CORRECTION_WS + '/corrections/preview', only_second, 409)
+    require(call(CORRECTION_WS)['revision'] == 1, '被拒纠正不能改变水位')
+
+    # 确认期间有观测推进时指出冲突。
+    call(CORRECTION_WS + '/samples', {'samples': [
+        {'source': 'east', 'tick': 40, 'epoch': 'boot-a', 'total': 300, 'bad': 4}]})
+    call(CORRECTION_WS + '/corrections/preview', correction_request(1), 409)
+    call(CORRECTION_WS + '/corrections', correction_request(1, request_id='COR-STALE'), 409)
+
+    # 整批含坏点时失败后不能留下一部分替换。
+    tainted = correction_request(2, request_id='COR-BAD', points=[
+        {'source': 'east', 'tick': 10, 'epoch': 'boot-a', 'total': 100, 'bad': 0},
+        {'source': 'east', 'tick': 20, 'epoch': 'boot-a', 'total': 102, 'bad': 102}])
+    call(CORRECTION_WS + '/corrections', tainted, 409)
+    require(call(CORRECTION_WS)['revision'] == 2, '整批失败时不得留下部分替换')
+
+    # 纠正点仍沿用原采集身份，改代次必须拒绝。
+    changed_epoch = correction_request(2, request_id='COR-EPOCH', points=[
+        {'source': 'east', 'tick': 10, 'epoch': 'boot-b', 'total': 100, 'bad': 0},
+        {'source': 'east', 'tick': 20, 'epoch': 'boot-a', 'total': 102, 'bad': 0}])
+    call(CORRECTION_WS + '/corrections', changed_epoch, 409)
+
+    outcome = call(CORRECTION_WS + '/corrections', correction_request(2, request_id='COR-0001'), 201)
+    require(outcome == {'request_id': 'COR-0001', 'revision': 3, 'base_revision': 2,
+                        'replaced': 2, 'reason': correction_request(2)['reason'],
+                        'operator': 'duty-chen'}, '成组纠正应一次推进到新水位')
+    duplicate_id = correction_request(3, request_id='COR-0001', points=[
+        {'source': 'east', 'tick': 20, 'epoch': 'boot-a', 'total': 102, 'bad': 1}])
+    call(CORRECTION_WS + '/corrections', duplicate_id, 409)
+
+    # 修订后从新水位核算，旧水位仍能复查当时看到的内容。
+    old_report = call(CORRECTION_WS + '/assessment?end=20&revision=2')
+    new_report = call(CORRECTION_WS + '/assessment?end=20&revision=3')
+    require(old_report['windows']['budget']['counts']['exact_bad'] == 3, '旧水位须保留纠正前的坏请求')
+    require(new_report['windows']['budget']['counts']['exact_bad'] == 0, '新水位须按纠正后的事实核算')
+    require(old_report['burn'] == 'active' and new_report['burn'] == 'clear', '同一结束分钟的燃烧结论须按水位区分')
+
+    # 同一条晚到观测在修订前后两个水位下的比较。
+    contrast = call(CORRECTION_WS + '/contrast?end=20&origin=2&target=3')
+    require(contrast['before']['revision'] == 2 and contrast['after']['revision'] == 3, '水位对照须固定结束分钟')
+    require(contrast['before']['gate']['state'] == 'hold'
+            and 'burn_active' in contrast['before']['gate']['reasons'], '对照须保留旧水位退回结论')
+    require('burn_active' not in contrast['after']['gate']['reasons'], '对照须呈现纠正后的准入变化')
+    old_trace = call(CORRECTION_WS + '/trace/east?end=20&revision=2')
+    new_trace = call(CORRECTION_WS + '/trace/east?end=20&revision=3')
+    require([row for row in old_trace['segments'] if row['span'] == [10, 20]][0]['bad'] == 2,
+            '旧水位追查须显示原值差量')
+    require([row for row in new_trace['segments'] if row['span'] == [10, 20]][0]['bad'] == 0,
+            '新水位追查须显示纠正后差量')
+    # 已封存凭证按原水位复算，纠正不破坏历史凭证。
+    downloaded = call(CORRECTION_WS + '/evidence/' + sealed['id'])
+    require(downloaded == sealed, '纠正后仍须能下载原凭证')
+    require(call(CORRECTION_WS + '/verify', downloaded)['valid'] is True, '封存凭证须在纠正后按原水位复算通过')
+
+    # 值守记录：是谁在哪个水位确认了哪几处更正，且分钟沿用原采集身份。
+    history = call(CORRECTION_WS + '/corrections')['corrections']
+    require(len(history) == 1 and history[0]['request_id'] == 'COR-0001', '纠正历史应登记成组请求')
+    entry = history[0]
+    require(entry['base_revision'] == 2 and entry['revision'] == 3
+            and entry['operator'] == 'duty-chen' and entry['reason'], '值守记录须保留确认人和理由')
+    require([(point['source'], point['tick'], point['epoch']) for point in entry['points']]
+            == [('east', 10, 'boot-a'), ('east', 20, 'boot-a')], '更正分钟须沿用原采集身份规则')
+
+
 CHECKS = {function.__name__: function for function in
-          (register, ingest, coverage, budget, burn, compare, preview, seal, trace, verify)}
+          (register, ingest, coverage, budget, burn, compare, preview, seal, trace, verify, correction)}
 
 
 def run(name):

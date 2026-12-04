@@ -40,6 +40,10 @@ def handle_route(service, method, path, query, body=None):
             return service.seal(workspace, body), 201, None
         if action == 'verify':
             return service.verify(workspace, body), 200, None
+        if action == 'corrections':
+            return service.correction_commit(workspace, body), 201, None
+        if action == 'corrections/preview':
+            return service.correction_preview(workspace, body), 200, None
     if method == 'GET':
         if action is None:
             return service.details(workspace), 200, None
@@ -47,6 +51,8 @@ def handle_route(service, method, path, query, body=None):
             return service.assessment(workspace, **query_values(query, ('end',), ('revision',))), 200, None
         if action == 'contrast':
             return service.contrast(workspace, **query_values(query, ('end', 'origin', 'target'))), 200, None
+        if action == 'corrections':
+            return service.correction_history(workspace), 200, None
         if action and action.startswith('trace/'):
             params = query_values(query, ('end',), ('revision',))
             return service.explain(workspace, source=action.removeprefix('trace/'), **params), 200, None

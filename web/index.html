@@ -35,6 +35,25 @@
   </section>
   <section id="empty" class="sheet empty" hidden><h2>等待核算输入</h2><p>导入工作区契约和累计观测，或选择已存在的工作区及结束分钟。</p></section>
   <div id="results" hidden>
+    <section class="sheet pad" aria-labelledby="correction-title">
+      <h2 id="correction-title">观测纠正</h2>
+      <p class="section-note">对已登记的同代累计点做有理由的成组替换。先预览受影响采集区间与准入变化，确认后一次提交；写入期间若有新观测会按冲突退回。</p>
+      <form id="correction-form" class="correction-form">
+        <label>确认水位<input name="revision" type="number" min="0" required></label>
+        <label>值守人<input name="operator" maxlength="96" pattern="\S.*" required placeholder="如 duty-chen"></label>
+        <label>纠正请求标识<input name="request_id" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,63}" required placeholder="如 COR-0001"></label>
+        <label class="wide">纠正理由<input name="reason" maxlength="96" required placeholder="说明为何替换旧水位下的观测"></label>
+        <label class="wide">纠正点（每行一个：采集源 分钟 代次 累计请求 累计坏请求）
+          <textarea name="points" rows="3" required placeholder="east 10 boot-a 100 0&#10;east 20 boot-a 102 0"></textarea>
+        </label>
+        <div class="correction-actions">
+          <button type="button" class="metal" id="correction-preview">预览影响</button>
+          <button type="submit" class="dark" id="correction-commit" disabled>确认并成组提交</button>
+        </div>
+      </form>
+      <div id="correction-preview"></div>
+      <div id="correction-history"></div>
+    </section>
     <section id="verdict" class="decision sheet" aria-labelledby="verdict-title"></section>
     <section id="windows" class="window-grid" aria-label="各核算窗口"></section>
     <section class="sheet coverage" aria-labelledby="coverage-title">

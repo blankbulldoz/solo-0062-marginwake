@@ -41,6 +41,16 @@ th { color: #395b4e; background: #e2eee6; position: sticky; top: 0; }
 .evidence-list li { display: flex; justify-content: space-between; gap: 9px; padding: 7px 0; border-top: 1px solid #e2ebe4; }
 .evidence-list strong { overflow: hidden; text-overflow: ellipsis; }
 .evidence-list a { flex-shrink: 0; }
+.correction-form { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 10px 14px; margin-top: 12px; }
+.correction-form .wide { grid-column: 1 / -1; }
+.correction-form textarea { font: 12px/1.6 var(--mono); min-height: 74px; resize: vertical; }
+.correction-actions { grid-column: 1 / -1; display: flex; gap: 10px; }
+.correction-preview { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.correction-preview h3, .correction-preview h4 { margin: 10px 0 6px; }
+.correction-preview h4 { font-size: 13px; color: #395b4e; }
+.correction-preview table { margin-bottom: 8px; }
+#correction-history .evidence-list strong { white-space: normal; }
+#correction-history h3 { margin: 14px 0 4px; font-size: 14px; }
 @media (max-width: 760px) {
   .decision { grid-template-columns: 1fr 1.3fr; padding: 14px; }
   .decision .ref { display: none; }

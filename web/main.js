@@ -1,5 +1,6 @@
 import { showVerdict, showWindows } from './assessment.js';
 import { readFile, request, workspacePath } from './client.js';
+import { correctionBody, showHistory, showPreview, clearPreview } from './correction.js';
 import { showCoverage, showTrace } from './coverage.js';
 import { node, stateName } from './elements.js';
 import { showContrast, showEvidence } from './records.js';
@@ -14,6 +15,10 @@ const intake = document.querySelector('#import-panel');
 const status = document.querySelector('#status');
 const results = document.querySelector('#results');
 const empty = document.querySelector('#empty');
+const correctionForm = document.querySelector('#correction-form');
+const correctionPreview = document.querySelector('#correction-preview');
+const correctionHistory = document.querySelector('#correction-history');
+const correctionCommit = document.querySelector('#correction-commit');
 let details;
 let activeReport;
 let traceButton;
@@ -91,6 +96,10 @@ async function assess() {
   showWindows(report);
   showCoverage(report, details.contract, openTrace);
   showEvidence(details.evidence, workspace.value);
+  correctionForm.elements.revision.value = details.revision;
+  correctionCommit.disabled = true;
+  clearPreview(correctionPreview);
+  showHistory(correctionHistory, details.corrections || [], details.contract.sources);
   seal.querySelector('button').disabled = report.revision !== details.revision;
   results.hidden = false;
   empty.hidden = true;
@@ -160,5 +169,23 @@ document.querySelector('#import-form').addEventListener('submit', run(async even
   form.reset();
   intake.hidden = true;
   document.querySelector('#import-toggle').setAttribute('aria-expanded', 'false');
+}));
+
+document.querySelector('#correction-preview').addEventListener('click', run(async () => {
+  if (!activeReport) throw new Error('请先选择工作区并核算');
+  const body = correctionBody(correctionForm, activeReport.end, false);
+  const preview = await request(workspacePath(workspace.value, 'corrections/preview'), body);
+  showPreview(correctionPreview, preview);
+  correctionCommit.disabled = false;
+  say('纠正预览已生成，确认区间与准入变化后再提交');
+}));
+
+correctionForm.addEventListener('submit', run(async () => {
+  if (!activeReport) throw new Error('请先选择工作区并核算');
+  const body = correctionBody(correctionForm, activeReport.end, true);
+  const outcome = await request(workspacePath(workspace.value, 'corrections'), body);
+  say(`成组纠正已提交 · 水位 ${outcome.base_revision} → ${outcome.revision} · 替换 ${outcome.replaced} 点`);
+  correctionCommit.disabled = true;
+  await selectWorkspace(workspace.value);
 }));
 run(() => selectWorkspace())();

@@ -6,9 +6,15 @@ MAX_POINTS = 24_000
 
 
 def read(conn, workspace, revision):
-    rows = conn.execute('''SELECT source, tick, epoch, total, bad FROM reading
-                          WHERE workspace = ? AND revision <= ? ORDER BY source, tick''',
-                        (workspace, revision))
+    rows = conn.execute('''SELECT r.source, r.tick, r.epoch, r.total, r.bad
+                          FROM reading r
+                          JOIN (SELECT source, tick, MAX(revision) AS visible
+                                FROM reading WHERE workspace = ? AND revision <= ?
+                                GROUP BY source, tick) v
+                            ON r.workspace = ? AND r.source = v.source
+                           AND r.tick = v.tick AND r.revision = v.visible
+                          ORDER BY r.source, r.tick''',
+                        (workspace, revision, workspace))
     return [Reading(*row) for row in rows]
 
 
@@ -22,7 +28,7 @@ def append(conn, contract, current, payload):
     if not added:
         return {'revision': current, 'inserted': 0}
     revision = current + 1
-    conn.executemany('INSERT INTO reading VALUES (?, ?, ?, ?, ?, ?, ?)',
+    conn.executemany('INSERT INTO reading VALUES (?, ?, ?, ?, ?, ?, ?, 0)',
                      [(workspace, r.source, r.tick, r.epoch, r.total, r.bad, revision) for r in added])
     conn.execute('UPDATE workspace SET revision = ? WHERE id = ?', (revision, workspace))
     return {'revision': revision, 'inserted': len(added)}

@@ -347,6 +347,27 @@
         "assessment"
       ],
       "verification": "python3 -m marginwake --check=verify"
+    },
+    {
+      "id": "correction",
+      "name": "成组纠正登记反向的观测",
+      "entry": "POST /workspaces/{id}/corrections",
+      "success": "成组替换指定点并推进到新水位，旧读数封存可复查",
+      "failure": "确认水位过期、代次变更或同代倒走时整批拒绝且不留部分替换",
+      "steps": [
+        "浏览器提交核算上下文或 JSON 输入",
+        "先预览受影响采集区间、差量重算和准入变化，再带理由与值守人一次提交"
+      ],
+      "module_ids": [
+        "http",
+        "application",
+        "storage",
+        "observations",
+        "coverage",
+        "assessment",
+        "screen"
+      ],
+      "verification": "python3 -m marginwake --check=correction"
     }
   ],
   "complexity": {

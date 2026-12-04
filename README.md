@@ -30,11 +30,15 @@ python3 -m marginwake --demo
 |---|---|
 | `GET` · `POST`（直接请求上述路径） | 列出工作区 · 注册契约 |
 | `GET /{id}` · `POST /{id}/samples` | 契约与近期证据 · 追加样本 |
+| `POST /{id}/corrections/preview` | 预览成组观测纠正的受影响区间与准入变化（不写入） |
+| `POST /{id}/corrections` · `GET /{id}/corrections` | 提交有理由的成组纠正 · 查看纠正值守记录 |
 | `GET /{id}/assessment?end=60&revision=2` | 指定分钟和可选水位核算 |
 | `GET /{id}/contrast?end=60&origin=1&target=2` | 固定结束分钟比较两个水位 |
 | `GET /{id}/trace/east?end=60&revision=2` | 采集源的参与、豁免和差量证据 |
 | `POST /{id}/evidence` | 提交 `change_ref`、`end`、`revision` 获得凭证 |
 | `GET /{id}/evidence/{摘要}` · `POST /{id}/verify` | 下载存档 · 提交完整凭证复算 |
+
+观测纠正把同一条原始采集身份（采集源、分钟、进程代次）的累计事实成组替换为新值，并推进到新的观测水位。纠正请求带确认水位、理由、值守人和请求标识；写入期间若有新观测推进则整批按冲突退回，不留下部分替换。纠正点必须沿用原进程代次，且替换后整条同代序列的好、坏累计仍须非负增长，因此相邻同代点通常需要一次成组提交。旧读数不删除而标记封存，任何历史水位、水位对照和已封存凭证仍按当时看到的事实复算。纠正文本区每行一个点：`采集源 分钟 代次 累计请求 累计坏请求`。
 
 ## 工作流核验
 
@@ -42,4 +46,4 @@ python3 -m marginwake --demo
 python3 -m marginwake --check all
 ```
 
-可用 `register`、`ingest`、`coverage`、`budget`、`burn`、`compare`、`preview`、`seal`、`trace`、`verify` 单独走查。核验会在临时目录和本机临时端口使用真实生产接口，关闭进程时清理。正式自动化测试暂缓，样例不连接外部系统或生产数据。
+可用 `register`、`ingest`、`coverage`、`budget`、`burn`、`compare`、`preview`、`seal`、`trace`、`verify`、`correction` 单独走查。核验会在临时目录和本机临时端口使用真实生产接口，关闭进程时清理。正式自动化测试暂缓，样例不连接外部系统或生产数据。

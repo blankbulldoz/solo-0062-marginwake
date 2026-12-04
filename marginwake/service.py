@@ -1,4 +1,4 @@
-from . import compare, evidence, readings, trace, workspaces
+from . import compare, corrections, evidence, readings, trace, workspaces
 from .contract import normalize_contract
 from .database import Database
 from .errors import Problem
@@ -22,12 +22,33 @@ class Service:
     def details(self, workspace):
         with self.db.session() as conn:
             contract, revision = workspaces.get(conn, workspace)
-            return {'contract': contract, 'revision': revision, 'evidence': evidence.recent(conn, workspace)}
+            return {'contract': contract, 'revision': revision, 'evidence': evidence.recent(conn, workspace),
+                    'corrections': corrections.history(conn, workspace)}
 
     def append(self, workspace, body):
         with self.db.session(write=True) as conn:
             contract, revision = workspaces.get(conn, workspace)
             return readings.append(conn, contract, revision, body)
+
+    def correction_preview(self, workspace, body):
+        with self.db.session() as conn:
+            contract, revision = workspaces.get(conn, workspace)
+            request = corrections.parse_request(body, {source['id'] for source in contract['sources']},
+                                                commit=False)
+            preview, _ = corrections.plan(conn, contract, revision, request)
+            return preview
+
+    def correction_commit(self, workspace, body):
+        with self.db.session(write=True) as conn:
+            contract, revision = workspaces.get(conn, workspace)
+            request = corrections.parse_request(body, {source['id'] for source in contract['sources']},
+                                                commit=True)
+            return corrections.commit(conn, contract, revision, request)
+
+    def correction_history(self, workspace):
+        with self.db.session() as conn:
+            workspaces.get(conn, workspace)
+            return {'corrections': corrections.history(conn, workspace)}
 
     def assessment(self, workspace, end, revision=None):
         with self.db.session() as conn:
