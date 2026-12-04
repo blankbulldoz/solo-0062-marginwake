@@ -1,0 +1,17 @@
+{
+  "samples": [
+    { "source": "login", "tick": 0, "epoch": "boot-a", "total": 0, "bad": 0 },
+    { "source": "login", "tick": 5, "epoch": "boot-a", "total": 30, "bad": 4 },
+    { "source": "login", "tick": 55, "epoch": "boot-a", "total": 180, "bad": 10 },
+    { "source": "login", "tick": 65, "epoch": "boot-a", "total": 220, "bad": 16 },
+    { "source": "login", "tick": 70, "epoch": "boot-a", "total": 240, "bad": 20 },
+    { "source": "auth", "tick": 0, "epoch": "boot-a", "total": 0, "bad": 0 },
+    { "source": "auth", "tick": 5, "epoch": "boot-a", "total": 20, "bad": 0 },
+    { "source": "auth", "tick": 60, "epoch": "boot-a", "total": 170, "bad": 10 },
+    { "source": "auth", "tick": 65, "epoch": "boot-a", "total": 185, "bad": 11 },
+    { "source": "main", "tick": 0, "epoch": "boot-a", "total": 0, "bad": 0 },
+    { "source": "main", "tick": 5, "epoch": "boot-a", "total": 10, "bad": 0 },
+    { "source": "main", "tick": 60, "epoch": "boot-a", "total": 150, "bad": 10 },
+    { "source": "main", "tick": 65, "epoch": "boot-a", "total": 160, "bad": 11 }
+  ]
+}

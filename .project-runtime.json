@@ -54,6 +54,22 @@
     {
       "workflow_id": "verify",
       "command": "python3 -m marginwake --check=verify"
+    },
+    {
+      "workflow_id": "journey_overlap",
+      "command": "python3 -m marginwake --check=journey_overlap"
+    },
+    {
+      "workflow_id": "journey_exclusive",
+      "command": "python3 -m marginwake --check=journey_exclusive"
+    },
+    {
+      "workflow_id": "journey_boundary",
+      "command": "python3 -m marginwake --check=journey_boundary"
+    },
+    {
+      "workflow_id": "journey_conflict",
+      "command": "python3 -m marginwake --check=journey_conflict"
     }
   ]
 }

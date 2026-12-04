@@ -12,9 +12,22 @@
 .metric .sub, .section-note { color: var(--muted); font-size: 12px; line-height: 1.5; }
 .section-note { margin-block: 5px 12px; }
 .chip { padding: 2px 7px; background: #edf1e9; color: #3f564a; border-radius: 3px; flex: none; font-size: 11px; font-weight: 700; }
-.chip[data-state=positive], .chip[data-state=under], .chip[data-state=allow] { background: #dcefe2; color: #185442; }
-.chip[data-state=over], .chip[data-state=exhausted], .chip[data-state=hold] { background: #f3ded6; color: #7f3828; }
+.chip[data-state=positive], .chip[data-state=under], .chip[data-state=allow], .chip[data-state=within] { background: #dcefe2; color: #185442; }
+.chip[data-state=over], .chip[data-state=exhausted], .chip[data-state=hold], .chip[data-state=breach], .chip[data-state=contradictory] { background: #f3ded6; color: #7f3828; }
+.chip[data-state=undecided], .chip[data-state=no_entry] { background: #f6ecd4; color: #6f5320; }
 .coverage { margin-block: 13px; }
+.journey { margin-block: 13px; }
+.journey-head { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 15px 19px; border-bottom: 1px solid var(--line); }
+.journey-range strong { display: block; font: 650 clamp(20px, 2.6vw, 30px)/1.2 var(--mono); margin-block: 6px; }
+.journey-budget .chip { margin-top: 7px; display: inline-block; }
+.journey-sub { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.journey-positions, .journey-why, .journey-watch, .journey-conflict { padding: 14px 19px; border-bottom: 1px solid #e2eae2; }
+.journey-conflict { background: #fdf1eb; }
+.journey-conflict h3 { color: #7f3828; }
+.journey-positions table { margin-top: 9px; }
+.journey-why ul, .journey-watch ul, .journey-conflict ul { margin: 8px 0 0; padding-left: 19px; line-height: 1.6; font-size: 12px; }
+.journey-watch { background: #f3f7f4; }
+.journey-watch h3 { color: #245749; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 15px 19px; border-bottom: 1px solid var(--line); }
 .sheet-head p { margin-top: 3px; color: var(--muted); }
 .legend { display: flex; flex-wrap: wrap; gap: 13px; list-style: none; margin: 0; padding: 0; font-size: 12px; }

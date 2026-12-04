@@ -27,6 +27,18 @@ CREATE TABLE IF NOT EXISTS release_evidence (
     PRIMARY KEY (workspace, id),
     UNIQUE (workspace, change_ref, end_tick, revision)
 );
+CREATE TABLE IF NOT EXISTS journey_note (
+    workspace TEXT NOT NULL REFERENCES workspace(id),
+    note_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    span_start INTEGER NOT NULL,
+    span_end INTEGER NOT NULL,
+    revision INTEGER NOT NULL,
+    positions TEXT NOT NULL,
+    low INTEGER,
+    high INTEGER,
+    PRIMARY KEY (workspace, note_id)
+);
 '''
 
 

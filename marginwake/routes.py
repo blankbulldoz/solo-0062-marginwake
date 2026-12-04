@@ -36,6 +36,8 @@ def handle_route(service, method, path, query, body=None):
     if method == 'POST':
         if action == 'samples':
             return service.append(workspace, body), 200, None
+        if action == 'journey-notes':
+            return service.journey_notes(workspace, body), 200, None
         if action == 'evidence':
             return service.seal(workspace, body), 201, None
         if action == 'verify':
@@ -45,6 +47,8 @@ def handle_route(service, method, path, query, body=None):
             return service.details(workspace), 200, None
         if action == 'assessment':
             return service.assessment(workspace, **query_values(query, ('end',), ('revision',))), 200, None
+        if action == 'journey':
+            return service.journey_report(workspace, **query_values(query, ('end',), ('revision',))), 200, None
         if action == 'contrast':
             return service.contrast(workspace, **query_values(query, ('end', 'origin', 'target'))), 200, None
         if action and action.startswith('trace/'):

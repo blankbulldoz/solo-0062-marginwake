@@ -2,6 +2,7 @@ import { showVerdict, showWindows } from './assessment.js';
 import { readFile, request, workspacePath } from './client.js';
 import { showCoverage, showTrace } from './coverage.js';
 import { node, stateName } from './elements.js';
+import { showJourney } from './journey.js';
 import { showContrast, showEvidence } from './records.js';
 
 const assessment = document.querySelector('#assessment-form');
@@ -45,6 +46,7 @@ function clearReport() {
   results.hidden = true;
   empty.hidden = false;
   activeReport = undefined;
+  document.querySelector('#journey').hidden = true;
   trace.hidden = true;
   traceButton = undefined;
   const difference = document.querySelector('#contrast-result');
@@ -89,6 +91,7 @@ async function assess() {
   activeReport = report;
   showVerdict(report);
   showWindows(report);
+  showJourney(report);
   showCoverage(report, details.contract, openTrace);
   showEvidence(details.evidence, workspace.value);
   seal.querySelector('button').disabled = report.revision !== details.revision;
@@ -153,6 +156,10 @@ document.querySelector('#import-form').addEventListener('submit', run(async even
     const outcome = await request(workspacePath(workspace.value, 'samples'), body);
     await setup();
     say(`追加 ${outcome.inserted} 个观测点 · 当前水位 ${outcome.revision}`);
+  } else if (kind === 'journey-notes') {
+    const outcome = await request(workspacePath(workspace.value, 'journey-notes'), body);
+    await assess();
+    say(`登记 ${outcome.inserted} 条旅程约束 · 读数水位 ${outcome.revision}`);
   } else {
     const outcome = await request(workspacePath(workspace.value, 'verify'), body);
     say(`复算一致 · ${outcome.packet.change_ref} · 水位 ${outcome.packet.revision} · ${stateName[outcome.packet.report.gate.state]}`);

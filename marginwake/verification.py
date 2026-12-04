@@ -157,8 +157,93 @@ def verify(call):
     call(WS + '/verify', downloaded, 409)
 
 
+def _journey_workspace(call, suffix, notes):
+    contract = example('lantern-contract')
+    contract['id'] = f'lantern-{suffix}'
+    call('', contract, 201)
+    require(call(f'/lantern-{suffix}/samples', example('lantern-readings'))['revision'] == 1,
+            '旅程工作区未建立读数水位')
+    outcome = call(f'/lantern-{suffix}/journey-notes', notes)
+    require(outcome['inserted'] == len(notes['notes']), '旅程约束应一次登记')
+    return f'/lantern-{suffix}'
+
+
+def journey_overlap(call):
+    path = _journey_workspace(call, 'overlap', example('lantern-overlap-notes'))
+    report = call(path + '/journey?end=60&revision=1')
+    failed = report['failed_journeys']
+    # 三个位置局部失败数完全相同：鉴权与主链路各为 10，登录位置因跨界差量也是 [10, 16]。
+    # 没有互斥分支时，这些失败可以是同一批入口请求，端到端失败可以低至个位数并集。
+    require(tuple(report['positions'][name]['fail_low'] for name in ('login', 'auth', 'main'))
+            == (10, 10, 10), '各位置局部失败下界应完全相同')
+    require((failed['low'], failed['high']) == (14, 33), '允许重合时端到端界应为 14 ～ 33')
+    require(report['budget']['status'] == 'undecided', '允许重合时预算结论应为归属未决')
+    shared = [row for row in report['bound_evidence'] if row['kind'] == 'shared']
+    require(shared and shared[0]['note'] == 'shared-login-auth', '结果须标明收紧下界的共享请求约束')
+    venn = [row for row in report['bound_evidence'] if row['kind'] == 'venn']
+    require(venn and venn[0]['high'] == 33, 'Venn 联立须可见地收紧失败并集上界')
+    capped = [row for row in report['bound_evidence'] if row['kind'] == 'entry_bypass']
+    require(capped and capped[0]['high'] == 180, '旁路条件须参与上界收紧并可见')
+
+def journey_exclusive(call):
+    path = _journey_workspace(call, 'exclusive', example('lantern-exclusive-notes'))
+    report = call(path + '/journey?end=60&revision=1')
+    failed = report['failed_journeys']
+    # 同样的局部失败数，但互斥分支把三个位置分到不相交集合，失败旅程直接相加。
+    require((failed['low'], failed['high']) == (30, 36), '互斥分支应把失败下界固定为各位置之和')
+    require(report['budget']['status'] == 'breach', '互斥分支下端到端预算应可证超限')
+    block = report['blocks'][0]
+    require(block['note'] == 'exclusive-branches' and block['low'] == 30,
+            '结果须标明收紧界的互斥分支约束')
+    # 重复投递保持幂等，不推进读数水位。
+    require(call(path + '/journey-notes', example('lantern-exclusive-notes'))['inserted'] == 0,
+            '重复旅程约束应幂等')
+
+
+def journey_boundary(call):
+    path = _journey_workspace(call, 'exclusive-b', example('lantern-exclusive-notes'))
+    at_sixty = call(path + '/journey?end=60&revision=1')
+    login = at_sixty['positions']['login']
+    require((login['fail_low'], login['fail_high']) == (10, 16) and login['crossed_window_boundary'],
+            '登录位置的可信增量跨越窗口边界时只能给出局部区间')
+    require(at_sixty['failed_journeys']['low'] == 30 and at_sixty['budget']['status'] == 'breach',
+            '跨界归属未定时，由确定下界支持的超限结论仍应成立')
+    watch = [row for row in at_sixty['watch'] if row['kind'] == 'boundary']
+    require(watch and watch[0]['position'] == 'login' and watch[0]['spans'] == [[55, 65]],
+            '值守须能从结果看到去哪里补观测')
+    at_sixty_five = call(path + '/journey?end=65&revision=1')
+    login_exact = at_sixty_five['positions']['login']
+    require((login_exact['fail_low'], login_exact['fail_high']) == (12, 12),
+            '补到窗口结束分钟后跨界差量应完全归属')
+    require(at_sixty_five['budget']['status'] == 'breach', '补观测后超限结论应保持')
+    require(at_sixty_five['failed_journeys']['high'] < at_sixty['failed_journeys']['high'],
+            '固定归属后上界应收窄')
+
+
+def journey_conflict(call):
+    contradictory = example('lantern-exclusive-notes')
+    contradictory['notes'].append({
+        'id': 'clash', 'kind': 'shared', 'span': [0, 60], 'revision': 1,
+        'positions': ['login', 'auth'], 'low': 1, 'high': 2,
+    })
+    clash_workspace = _journey_workspace(call, 'clash', contradictory)
+    report = call(clash_workspace + '/journey?end=60&revision=1')
+    require(report['failed_journeys']['contradictory']
+            and report['conflicts'][0]['code'] == 'shared_inside_exclusive',
+            '互斥分支与共同请求约束冲突须显式标出')
+    require(report['budget']['status'] == 'contradictory', '矛盾输入不得给出正常预算结论')
+    base = _journey_workspace(call, 'badrange', example('lantern-exclusive-notes'))
+    bad = {'notes': [{'id': 'bad-range', 'kind': 'entry', 'span': [0, 60],
+                      'revision': 1, 'low': 30, 'high': 10}]}
+    call(base + '/journey-notes', bad, 400)
+    unknown = {'notes': [{'id': 'unknown-position', 'kind': 'exclusive', 'span': [0, 60],
+                          'revision': 1, 'positions': ['login', 'ghost']}]}
+    call(base + '/journey-notes', unknown, 400)
+
+
 CHECKS = {function.__name__: function for function in
-          (register, ingest, coverage, budget, burn, compare, preview, seal, trace, verify)}
+          (register, ingest, coverage, budget, burn, compare, preview, seal, trace, verify,
+           journey_overlap, journey_exclusive, journey_boundary, journey_conflict)}
 
 
 def run(name):

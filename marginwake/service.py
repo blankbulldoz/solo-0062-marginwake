@@ -1,4 +1,4 @@
-from . import compare, evidence, readings, trace, workspaces
+from . import compare, evidence, journeys, readings, trace, workspaces
 from .contract import normalize_contract
 from .database import Database
 from .errors import Problem
@@ -28,6 +28,17 @@ class Service:
         with self.db.session(write=True) as conn:
             contract, revision = workspaces.get(conn, workspace)
             return readings.append(conn, contract, revision, body)
+
+    def journey_notes(self, workspace, body):
+        with self.db.session(write=True) as conn:
+            contract, current = workspaces.get(conn, workspace)
+            return journeys.append_notes(conn, contract, current, body)
+
+    def journey_report(self, workspace, end, revision=None):
+        with self.db.session() as conn:
+            contract, current = workspaces.get(conn, workspace)
+            at = workspaces.resolve_revision(revision, current)
+            return self._compute(conn, contract, at, end)['journey']
 
     def assessment(self, workspace, end, revision=None):
         with self.db.session() as conn:
@@ -77,4 +88,5 @@ class Service:
     @staticmethod
     def _compute(conn, contract, revision, end):
         end = integer(end, '核算结束分钟', contract['policy']['budget_window'])
-        return compute(contract, readings.read(conn, contract['id'], revision), revision, end)
+        notes = journeys.list_notes(conn, contract['id'], revision)
+        return compute(contract, readings.read(conn, contract['id'], revision), revision, end, notes)

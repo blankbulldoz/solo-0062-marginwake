@@ -1,0 +1,46 @@
+{
+  "id": "lantern",
+  "title": "裕刻旅程 · 入口请求链路",
+  "policy": {
+    "slo_ppm": 900000,
+    "budget_window": 60,
+    "short_window": 10,
+    "long_window": 30,
+    "min_requests": 1,
+    "burn_milli": 2000,
+    "max_gap": 60
+  },
+  "sources": [
+    {
+      "id": "login",
+      "label": "登录位置",
+      "roster": [
+        [
+          0,
+          240
+        ]
+      ]
+    },
+    {
+      "id": "auth",
+      "label": "鉴权位置",
+      "roster": [
+        [
+          0,
+          240
+        ]
+      ]
+    },
+    {
+      "id": "main",
+      "label": "主链路位置",
+      "roster": [
+        [
+          0,
+          240
+        ]
+      ]
+    }
+  ],
+  "exemptions": []
+}

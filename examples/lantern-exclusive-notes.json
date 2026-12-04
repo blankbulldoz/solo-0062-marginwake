@@ -1,0 +1,50 @@
+{
+  "notes": [
+    {
+      "id": "entry-60",
+      "kind": "entry",
+      "span": [0, 60],
+      "revision": 1,
+      "low": 200,
+      "high": 200
+    },
+    {
+      "id": "bypass-60",
+      "kind": "bypass",
+      "span": [0, 60],
+      "revision": 1,
+      "low": 20,
+      "high": 20
+    },
+    {
+      "id": "exclusive-branches",
+      "kind": "exclusive",
+      "span": [0, 60],
+      "revision": 1,
+      "positions": ["login", "auth", "main"]
+    },
+    {
+      "id": "entry-65",
+      "kind": "entry",
+      "span": [5, 65],
+      "revision": 1,
+      "low": 210,
+      "high": 210
+    },
+    {
+      "id": "bypass-65",
+      "kind": "bypass",
+      "span": [5, 65],
+      "revision": 1,
+      "low": 20,
+      "high": 20
+    },
+    {
+      "id": "exclusive-branches-65",
+      "kind": "exclusive",
+      "span": [5, 65],
+      "revision": 1,
+      "positions": ["login", "auth", "main"]
+    }
+  ]
+}

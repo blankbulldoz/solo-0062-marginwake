@@ -19,7 +19,7 @@
   <p id="status" role="status" aria-live="polite" hidden></p>
   <section id="import-panel" class="import-sheet" hidden aria-label="导入数据">
     <form id="import-form">
-      <label>导入类型<select name="kind"><option value="contract">工作区契约</option><option value="samples">累计观测批次</option><option value="verify">发布凭证复算</option></select></label>
+      <label>导入类型<select name="kind"><option value="contract">工作区契约</option><option value="samples">累计观测批次</option><option value="journey-notes">旅程约束批次</option><option value="verify">发布凭证复算</option></select></label>
       <label>JSON 文件<input name="file" type="file" accept=".json,application/json" required></label>
       <button class="dark">读取文件</button>
     </form>
@@ -37,6 +37,13 @@
   <div id="results" hidden>
     <section id="verdict" class="decision sheet" aria-labelledby="verdict-title"></section>
     <section id="windows" class="window-grid" aria-label="各核算窗口"></section>
+    <section id="journey" class="sheet journey" hidden aria-labelledby="journey-title">
+      <div class="sheet-head">
+        <div><h2 id="journey-title">旅程 SLO 核算</h2><p id="journey-caption"></p></div>
+        <ul class="legend" aria-label="旅程图例"><li>端到端失败旅程的可行上下界与约束来源</li></ul>
+      </div>
+      <div id="journey-body"></div>
+    </section>
     <section class="sheet coverage" aria-labelledby="coverage-title">
       <div class="sheet-head"><div><h2 id="coverage-title">采集覆盖</h2><p id="coverage-caption"></p></div><ul class="legend" aria-label="图例"><li><i class="present"></i>已覆盖</li><li><i class="lost"></i>缺测</li><li><i class="exempt"></i>已豁免</li></ul></div>
       <div id="coverage-rows"></div>
