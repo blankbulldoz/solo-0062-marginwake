@@ -58,7 +58,8 @@
       "paths": [
         "marginwake/database.py",
         "marginwake/workspaces.py",
-        "marginwake/readings.py"
+        "marginwake/readings.py",
+        "marginwake/site.py"
       ],
       "responsibility": "一致性水位",
       "owned_facts": "持久化契约、点位、水位和事务边界",
@@ -123,9 +124,15 @@
         "marginwake/service.py",
         "marginwake/__main__.py",
         "marginwake/demo.py",
-        "marginwake/verification.py"
+        "marginwake/verification.py",
+        "marginwake/duty.py",
+        "marginwake/duty_ops.py",
+        "marginwake/enrol.py",
+        "marginwake/drill.py",
+        "marginwake/drill_runner.py",
+        "marginwake/ops_rehearsal.py"
       ],
-      "responsibility": "值守用例",
+      "responsibility": "值守用例与降级值守",
       "owned_facts": "用例入口、运行空间与可复演样例",
       "consumers": [
         "http",

@@ -1,7 +1,13 @@
 import sqlite3
 from contextlib import contextmanager
 
+from . import site
+
 SCHEMA = '''
+CREATE TABLE IF NOT EXISTS site (
+    id TEXT PRIMARY KEY,
+    born TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS workspace (
     id TEXT PRIMARY KEY,
     contract TEXT NOT NULL,
@@ -36,6 +42,8 @@ class Database:
         path.parent.mkdir(parents=True, exist_ok=True)
         with self.session() as conn:
             conn.executescript(SCHEMA)
+        with self.session(write=True) as conn:
+            self.identity = site.ensure(conn)
 
     @contextmanager
     def session(self, *, write=False):

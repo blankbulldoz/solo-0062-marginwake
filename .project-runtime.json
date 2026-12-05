@@ -55,5 +55,23 @@
       "workflow_id": "verify",
       "command": "python3 -m marginwake --check=verify"
     }
-  ]
+  ],
+  "deployment": {
+    "duty_entry": {
+      "command": "python3 -m marginwake.duty --root .marginwake/duty --mode recompute --port 8737",
+      "scripts": [
+        "ops/duty-enrol.sh",
+        "ops/duty-down.sh",
+        "ops/duty-up.sh"
+      ],
+      "drill": [
+        "python3 -m marginwake.drill_runner",
+        "python3 -m marginwake.ops_rehearsal"
+      ],
+      "modes": [
+        "recompute",
+        "download"
+      ]
+    }
+  }
 }

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "workspaces": [
+    {
+      "id": "eastreach",
+      "instance": ".marginwake/replicas/eastreach.sqlite",
+      "anchor_end": 60,
+      "confirmed_end": 64,
+      "latest_end": 64,
+      "vouchers": [
+        "fa72038d605054f3cd90f656911e3e9aff485b205aa937340db0a2646b6d8c26"
+      ]
+    },
+    {
+      "id": "northgate",
+      "instance": ".marginwake/replicas/northgate.sqlite",
+      "anchor_end": 60,
+      "confirmed_end": 64,
+      "latest_end": 64,
+      "vouchers": [
+        "acf1d4f1fa16e867497d1078388fd313c7b68db30f90d62b7629ecd5691eda77"
+      ]
+    }
+  ]
+}

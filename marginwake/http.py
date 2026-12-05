@@ -70,6 +70,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type', mime)
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Cache-Control', 'no-store')
+        identity = getattr(self.server, 'site_identity', None)
+        if identity:
+            self.send_header('X-Marginwake-Site', identity)
         self.send_header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
         if attachment:
             self.send_header('Content-Disposition', f'attachment; filename="{attachment}"')
@@ -81,4 +84,5 @@ class Handler(BaseHTTPRequestHandler):
 def listen(service, port):
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     server.service = service
+    server.site_identity = service.db.identity['site']
     return server

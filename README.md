@@ -43,3 +43,49 @@ python3 -m marginwake --check all
 ```
 
 可用 `register`、`ingest`、`coverage`、`budget`、`burn`、`compare`、`preview`、`seal`、`trace`、`verify` 单独走查。核验会在临时目录和本机临时端口使用真实生产接口，关闭进程时清理。正式自动化测试暂缓，样例不连接外部系统或生产数据。
+
+## 降级值守
+
+主站短时不可达时，用值守入口在两份本地副本前复查已有发布凭证。值守从不把离线材料变成当前放行：凭证按自己的水位在原副本上复算，与原摘要和原报告比对，结论一律标为历史证据。
+
+```bash
+# 1. 离线前：主站仍可读时登记（冻结副本、指定凭证、锚点与确认水位）
+ops/duty-enrol.sh --plan plan.json --primary http://127.0.0.1:8736
+
+# 2. 断连：只读值守入口，声明主站不可达
+ops/duty-down.sh --root .marginwake/duty --mode recompute --port 8737
+
+# 3. 端口恢复：逐工作区核对；若仍因“确认水位过期”暂停，再复核一遍
+ops/duty-up.sh --url http://127.0.0.1:8737 --primary http://127.0.0.1:8736
+ops/duty-up.sh --url http://127.0.0.1:8737 --primary http://127.0.0.1:8736 --confirm-latest
+```
+
+登记计划是逐工作区的 JSON：`instance` 指向本地副本 SQLite，`anchor_end` 是副本水位处用于重联复核的结束分钟，`confirmed_end` 是最近一次已复核的结束分钟，`latest_end` 是主站当前裁决的结束分钟，`vouchers` 列出允许离线读取的已封存凭证摘要。字段含义与样例见 `examples/duty-plan.json`。
+
+值守入口只监听本机环回，后缀位于 `/duty/v1`：
+
+| 方法与后缀 | 含义 |
+|---|---|
+| `GET /status` | 逐工作区：副本水位、锚点、确认水位、凭证能否离线复算、放行与新封存为何暂停 |
+| `GET /workspaces/{id}/evidence/{摘要}` | 下载登记过的凭证原文（响应头标历史材料） |
+| `POST /workspaces/{id}/verify` | 以原摘要和原报告核对凭证；内容不符则拒绝 |
+| `GET /workspaces/{id}/assessment?end=60[&revision=N]` | 只读副本核算，仅作历史复查 |
+| `POST /link/down` · `POST /link/up` | 声明断连 · 探测主站并进入核对 |
+| `POST /reconcile` | 逐工作区证明：实例、锚点、确认水位、指定凭证、副本锚点、主站当前裁决 |
+| `POST /workspaces/{id}/confirm` | 用主站指定水位复核确认水位 |
+
+两种离线办法：
+
+- `--mode recompute`：指定凭证按副本重算。能发现副本水位号相同、观测内容却不同（摘要不符），也能只读复算历史水位。复算能力更强，但要求副本有该段历史。
+- `--mode download`：只开放登记材料的下载与摘要校验，不重算、不核算。读取面最小，但无法发现副本内容被改写，误放行只由“一律标为历史证据、从不放行”挡住。
+
+数字相同不等于当前权限：两份工作区可以落在同一个金额水位（如剩余预算与分钟数完全相同）却来自不同历史或不同观测内容；已封存凭证必须用本工作区原摘要和原报告核对，跨工作区提交会被拒绝。
+
+## 降级演练
+
+```bash
+python3 -m marginwake.drill_runner          # 完整演练：登记、断连、两法对比、三种重联过渡
+python3 -m marginwake.ops_rehearsal         # 只用 ops/ 脚本走一遍断连与重联
+```
+
+演练在临时目录与临时端口启动真实主站，使用合成数据：东岸副本比主站少一版较新证据；北岸与东岸在封存分钟呈现相同数字但历史不同、摘要不同；重联覆盖“确认水位未复核”“复核后恢复”“旧实例或回退水位”。
